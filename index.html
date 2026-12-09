@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SANVAYA — Connecting Bharat Through Sanatana | Unified Spiritual Ecosystem</title>
+  <meta name="description" content="A unified Sanatana Dharma digital ecosystem for Bharat. Astrology & Jyotisha, Temple Darshan, Online Pooja Booking, Sanctified Prasad Delivery, Vastu, Matrimony, Pilgrimages & Heritage. Tamil Nadu first, nationwide expansion.">
+  
+  <!-- Google Fonts: Cinzel, Playfair Display, Noto Serif Tamil, Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="spiritual-mode">
+  <!-- Site-Wide Scroll Progress Indicator -->
+  <div id="site-scroll-progress" class="site-scroll-progress-bar"></div>
+
+  <!-- Floating Sacred Particles Canvas & Background Pattern -->
+  <canvas id="sacred-canvas"></canvas>
+  <div class="vedic-bg-pattern"></div>
+  <div class="spiritual-mandala-bg" aria-hidden="true"></div>
+  <div class="spiritual-ambient-glow" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       02. CLEAN FIGMA HEADER
+       Mandir Logo, Centered Pill Search, Right User Profile & Audio Controls
+       Category Pills: Pujas · Shop All · Karungali · Rudraksha · Services...
+       ===================================================================== -->
+  <header class="figma-header common-single-header">
+    <div class="container">
+      <div class="figma-top-row common-header-row">
+        <!-- Brand Logo -->
+        <a href="#home" class="figma-brand" title="DIVINE BHARAT — Unified Spiritual Ecosystem">
+          <svg class="figma-logo-icon divine-lotus-emblem" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hdrSaffron" x1="15" y1="8" x2="95" y2="70" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F29F3D"/>
+                <stop offset="50%" stop-color="#E0630F"/>
+                <stop offset="100%" stop-color="#C84B09"/>
+              </linearGradient>
+              <linearGradient id="hdrGreen" x1="20" y1="60" x2="90" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#14634C"/>
+                <stop offset="100%" stop-color="#0B4333"/>
+              </linearGradient>
+            </defs>
+            <path d="M55 4 C58 10 60 14 55 19 C50 14 52 10 55 4Z" fill="url(#hdrSaffron)"/>
+            <path d="M53 64 C32 62 18 48 12 31 C24 32 36 42 44 56 Z" fill="url(#hdrSaffron)"/>
+            <path d="M57 64 C78 62 92 48 98 31 C86 32 74 42 66 56 Z" fill="url(#hdrSaffron)"/>
+            <path d="M54 62 C36 52 29 34 32 18 C42 25 49 38 54 54 Z" fill="url(#hdrSaffron)" opacity="0.92"/>
+            <path d="M56 62 C74 52 81 34 78 18 C68 25 61 38 56 54 Z" fill="url(#hdrSaffron)" opacity="0.92"/>
+            <text x="55" y="54" text-anchor="middle" font-family="serif" font-weight="900" font-size="35" fill="#C84B09" stroke="#FFF8EC" stroke-width="1.4" paint-order="stroke">ॐ</text>
+            <path d="M54 68 C39 67 27 61 20 55 C28 69 40 75 54 74 Z" fill="url(#hdrGreen)"/>
+            <path d="M56 68 C71 67 83 61 90 55 C82 69 70 75 56 74 Z" fill="url(#hdrGreen)"/>
+            <circle cx="55" cy="80" r="2.6" fill="#E0630F"/>
+          </svg>
+          <div class="figma-brand-text">
+            <span class="figma-brand-title">DIVINE BHARAT</span>
+            <span class="figma-brand-sub">Sanatana · Wellness · Heritage</span>
+          </div>
+        </a>
+
+        <!-- Single-Row Main Navigation -->
+        <ul class="figma-categories-bar">
+          <li class="figma-cat-item"><a href="#home" class="figma-cat-link active">Home</a></li>
+          <li class="figma-cat-item"><a href="store.html" class="figma-cat-link ">Divine Store</a></li>
+          <li class="figma-cat-item"><a href="trips.html" class="figma-cat-link ">Pilgrimages &amp; Trips</a></li>
+          <li class="figma-cat-item"><a href="#jothidam-portal" class="figma-cat-link">Vedic Jothidam</a></li>
+          <li class="figma-cat-item"><a href="#faq-section" class="figma-cat-link">FAQs</a></li>
+        </ul>
+
+        <!-- Compact Pill Search Bar -->
+        <div class="figma-search-wrap">
+          <form id="header-search-form" class="figma-search-pill" onsubmit="event.preventDefault(); showToast('Searching for: ' + document.getElementById('header-search-input').value);">
+            <svg class="figma-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="header-search-input" class="figma-search-input" placeholder="Search" autocomplete="off">
+          </form>
+          <div id="search-suggest-dropdown" class="search-dropdown"></div>
+        </div>
+
+        <!-- Right Utilities -->
+        <div class="figma-right-actions">
+          <button id="bell-btn" class="figma-audio-btn" title="Chime Temple Bell" onclick="playTempleBell();"><span>🔔</span></button>
+          <button id="om-toggle-btn" class="figma-audio-btn" title="Toggle 432Hz Om Drone" onclick="toggleOmChant();"><span>🕉️</span></button>
+          <button class="figma-profile-btn" title="Login / Register" onclick="openLoginModal('devotee');"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></button>
+          <button id="header-cart-btn" class="figma-cart-btn" title="View Devotional Cart" onclick="openCartModal();"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span id="cart-counter-badge" class="figma-cart-badge">0</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       03. FEATURED HERO BANNER CAROUSEL (5 Grand Divine Posters)
+       Increased Majestic Height (440px), Rich Content, 4.5s Auto Carousel
+       ===================================================================== -->
+  <section class="figma-hero-section" id="home">
+    <div class="container">
+      <!-- Unique Royal Mandir Torana & Sacred Arch 3-Poster Sanctuary Showcase -->
+      <div id="hero-carousel-container" class="sacred-poster-stage" onmouseenter="pauseHeroCarousel();" onmouseleave="resumeHeroCarousel();">
+
+        <!-- Ornamental Corner Filigree Brackets (Spiritual Mode Architectural Frame) -->
+        <span class="poster-corner tl" aria-hidden="true"></span>
+        <span class="poster-corner tr" aria-hidden="true"></span>
+        <span class="poster-corner bl" aria-hidden="true"></span>
+        <span class="poster-corner br" aria-hidden="true"></span>
+
+        <!-- Previous / Next Floating Controls -->
+        <button type="button" class="sacred-nav-arrow prev" title="Previous Sacred Poster" onclick="prevHeroSlide();">&#8249;</button>
+        <button type="button" class="sacred-nav-arrow next" title="Next Sacred Poster" onclick="nextHeroSlide();">&#8250;</button>
+
+        <!-- Slides Viewport -->
+        <div class="sacred-slides-viewport">
+
+          <!-- ===============================================================
+               POSTER 01: ASTROLOGY, JOTHISAM & VEDIC PREDICTION
+               Mood: Deep Temple Emerald Sanctuary with Sacred Saffron Aura
+               =============================================================== -->
+          <div class="hero-slide sacred-poster-slide poster-theme-emerald active" data-slide-index="0">
+            <div class="poster-ambient-orb orb-1" aria-hidden="true"></div>
+            <div class="poster-ambient-orb orb-2" aria-hidden="true"></div>
+
+            <div class="poster-split-grid">
+              <!-- Left: Sacred Editorial Story -->
+              <div class="poster-story-col">
+                <div class="poster-eyebrow-pill">
+                  <span class="eyebrow-pulse-dot"></span>
+                  <span>01 / 03 • वैदिक ज्योतिषम् • VEDIC PREDICTION</span>
+                </div>
+
+                <h1 class="poster-headline">
+                  Sacred Vedic <span class="poster-gold-word">Jothidam</span> &amp; Personal Horoscope
+                </h1>
+
+                <div class="poster-ornament-rule">
+                  <span class="p-bar"></span>
+                  <span class="p-diamond"></span>
+                  <span class="p-bar short"></span>
+                </div>
+
+                <p class="poster-lead-text">
+                  Submit your birth date, time, and place to raise a confidential Jothidam ticket. Our Asthana Astrologers and backend review team compute your 12-Bhava Kundali, Dasa-Bhukti &amp; temple pariharams — sent directly to your WhatsApp.
+                </p>
+
+                <div class="poster-pillars-row">
+                  <span class="poster-pillar-chip">📜 Ticket-Tracked Workflow</span>
+                  <span class="poster-pillar-chip">🪐 12-Bhava &amp; Nadi Accuracy</span>
+                  <span class="poster-pillar-chip">📱 WhatsApp Consecrated PDF</span>
+                </div>
+
+                <div class="poster-cta-bar">
+                  <a href="#jothidam-portal" class="poster-cta-primary">
+                    <span>🪔</span> Raise Jothidam Ticket
+                    <span class="cta-arrow">→</span>
+                  </a>
+                  <a href="#explore-categories" class="poster-cta-secondary">
+                    <span>✨</span> 18 Spiritual Verticals
+                  </a>
+                </div>
+              </div>
+
+              <!-- Right: Sculpted Temple Arch Sacred Visual Stage -->
+              <div class="poster-arch-col">
+                <div class="arch-mandala-halo" aria-hidden="true"></div>
+                <div class="sacred-temple-arch">
+                  <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=900&q=85" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=85';" alt="Celestial Vedic Astrology Sky" class="arch-hero-photo">
+                  <div class="arch-photo-tint"></div>
+                  <div class="arch-crown-emblem" aria-hidden="true">ॐ</div>
+                  <div class="arch-bottom-caption">
+                    <span class="arch-cap-kicker">Asthana Jyotisha Lineage</span>
+                    <span class="arch-cap-title">12-Bhava • Navamsa • Pariharam</span>
+                  </div>
+                </div>
+
+                <!-- Floating Sacred Metric Pills -->
+                <div class="arch-float-badge top-left">
+                  <span class="float-icon">🔮</span>
+                  <div>
+                    <strong>10,000+ Charts</strong>
+                    <span>Audited by Scholars</span>
+                  </div>
+                </div>
+                <div class="arch-float-badge bottom-right">
+                  <span class="float-icon">🔒</span>
+                  <div>
+                    <strong>100% Gotra Privacy</strong>
+                    <span>24–48 Hr Delivery</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               POSTER 02: TEMPLE POOJAS, RITUAL SERVICES & DIVINE STORE
+               Mood: Royal Sacred Saffron & Warm Temple Diya Amber
+               =============================================================== -->
+          <div class="hero-slide sacred-poster-slide poster-theme-saffron" data-slide-index="1">
+            <div class="poster-ambient-orb orb-1" aria-hidden="true"></div>
+            <div class="poster-ambient-orb orb-2" aria-hidden="true"></div>
+
+            <div class="poster-split-grid">
+              <!-- Left: Sacred Editorial Story -->
+              <div class="poster-story-col">
+                <div class="poster-eyebrow-pill">
+                  <span class="eyebrow-pulse-dot"></span>
+                  <span>02 / 03 • अर्चना एवं प्रसादम् • DIVINE STORE &amp; POOJAS</span>
+                </div>
+
+                <h1 class="poster-headline">
+                  Sanctified Temple <span class="poster-gold-word">Poojas</span> &amp; Divine Store
+                </h1>
+
+                <div class="poster-ornament-rule">
+                  <span class="p-bar"></span>
+                  <span class="p-diamond"></span>
+                  <span class="p-bar short"></span>
+                </div>
+
+                <p class="poster-lead-text">
+                  Perform authentic Archana, Abhishekam, and Homam in your Gotra &amp; Nakshatra across South India’s revered shrines. Shop energized Karungali, Rudraksha, and receive temple-sanctified Vibhuti &amp; Prasad at your doorstep.
+                </p>
+
+                <div class="poster-pillars-row">
+                  <span class="poster-pillar-chip">🛕 108+ Ancient Temples</span>
+                  <span class="poster-pillar-chip">🪔 Personal Gotra Sankalpam</span>
+                  <span class="poster-pillar-chip">📦 Doorstep Sanctified Prasad</span>
+                </div>
+
+                <div class="poster-cta-bar">
+                  <a href="store.html" class="poster-cta-primary">
+                    <span>🛍️</span> Explore Divine Store
+                    <span class="cta-arrow">→</span>
+                  </a>
+                  <button type="button" class="poster-cta-secondary" onclick="openModal('pooja-modal');">
+                    <span>🛕</span> Book Temple Pooja
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Sculpted Temple Arch Sacred Visual Stage -->
+              <div class="poster-arch-col">
+                <div class="arch-mandala-halo" aria-hidden="true"></div>
+                <div class="sacred-temple-arch">
+                  <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=900&q=85" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=900&q=85';" alt="Sacred South Indian Temple Gopuram & Pooja" class="arch-hero-photo">
+                  <div class="arch-photo-tint"></div>
+                  <div class="arch-crown-emblem" aria-hidden="true">🪔</div>
+                  <div class="arch-bottom-caption">
+                    <span class="arch-cap-kicker">Direct Archaka Sankalpam</span>
+                    <span class="arch-cap-title">Kanaka Durga • Madurai • Thanjavur</span>
+                  </div>
+                </div>
+
+                <!-- Floating Sacred Metric Pills -->
+                <div class="arch-float-badge top-left">
+                  <span class="float-icon">🌺</span>
+                  <div>
+                    <strong>Verified Shastrigal</strong>
+                    <span>Date Set on WhatsApp</span>
+                  </div>
+                </div>
+                <div class="arch-float-badge bottom-right">
+                  <span class="float-icon">🪔</span>
+                  <div>
+                    <strong>Energized Essentials</strong>
+                    <span>Prasad &amp; Vibhuti Kit</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ===============================================================
+               POSTER 03: PILGRIMAGE, SIDDHA WELLNESS, DIVINE FM & ECOSYSTEM
+               Mood: Illuminated Sacred Parchment Ivory & Deep Temple Green
+               =============================================================== -->
+          <div class="hero-slide sacred-poster-slide poster-theme-parchment" data-slide-index="2">
+            <div class="poster-ambient-orb orb-1" aria-hidden="true"></div>
+            <div class="poster-ambient-orb orb-2" aria-hidden="true"></div>
+
+            <div class="poster-split-grid">
+              <!-- Left: Sacred Editorial Story -->
+              <div class="poster-story-col">
+                <div class="poster-eyebrow-pill">
+                  <span class="eyebrow-pulse-dot"></span>
+                  <span>03 / 03 • तीर्थयात्रा एवं साधना • PILGRIMAGE &amp; WELLNESS</span>
+                </div>
+
+                <h1 class="poster-headline">
+                  Sacred <span class="poster-gold-word">Yatras</span>, Siddha Wellness &amp; Divine FM
+                </h1>
+
+                <div class="poster-ornament-rule">
+                  <span class="p-bar"></span>
+                  <span class="p-diamond"></span>
+                  <span class="p-bar short"></span>
+                </div>
+
+                <p class="poster-lead-text">
+                  Journey to Char Dham, 12 Jyotirlingam, and 51 Shakti Peethas with VIP darshan guidance. Embrace Yoga, Siddha &amp; Ayurvedha healing, sacred Sound &amp; Reiki therapy, 24/7 Divine FM, and soul-stirring Spiritual Music.
+                </p>
+
+                <div class="poster-pillars-row">
+                  <span class="poster-pillar-chip">🏔️ Char Dham &amp; Jyotirlingam</span>
+                  <span class="poster-pillar-chip">🌿 Siddha, Yoga &amp; Healing</span>
+                  <span class="poster-pillar-chip">📻 24/7 Divine FM &amp; Music</span>
+                </div>
+
+                <div class="poster-cta-bar">
+                  <a href="trips.html" class="poster-cta-primary">
+                    <span>🏔️</span> Explore Sacred Yatras
+                    <span class="cta-arrow">→</span>
+                  </a>
+                  <button type="button" class="poster-cta-secondary" onclick="openCategoryDetail('divine-fm');">
+                    <span>📻</span> Tune into Divine FM
+                  </button>
+                </div>
+              </div>
+
+              <!-- Right: Sculpted Temple Arch Sacred Visual Stage -->
+              <div class="poster-arch-col">
+                <div class="arch-mandala-halo" aria-hidden="true"></div>
+                <div class="sacred-temple-arch">
+                  <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=900&q=85" onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=900&q=85';" alt="Sunrise Yoga, Meditation & Pilgrimage Sanctuary" class="arch-hero-photo">
+                  <div class="arch-photo-tint"></div>
+                  <div class="arch-crown-emblem" aria-hidden="true">🧘</div>
+                  <div class="arch-bottom-caption">
+                    <span class="arch-cap-kicker">Holistic Sanatana Living</span>
+                    <span class="arch-cap-title">Yatras • Retreats • Nada Yoga</span>
+                  </div>
+                </div>
+
+                <!-- Floating Sacred Metric Pills -->
+                <div class="arch-float-badge top-left">
+                  <span class="float-icon">🏔️</span>
+                  <div>
+                    <strong>VIP Darshan Passes</strong>
+                    <span>Kshetra Purohit Guided</span>
+                  </div>
+                </div>
+                <div class="arch-float-badge bottom-right">
+                  <span class="float-icon">🎵</span>
+                  <div>
+                    <strong>432Hz Spiritual Mode</strong>
+                    <span>Divine FM &amp; Mantras</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Unique Interactive 3-Poster Sanctuary Navigation Strip (With Synchronized Progress) -->
+        <div class="poster-story-tabs" id="hero-carousel-dots" role="tablist" aria-label="Featured Sacred Posters">
+          <button type="button" class="poster-tab-btn active" data-tab-index="0" onclick="goToHeroSlide(0);" role="tab" aria-selected="true">
+            <div class="poster-tab-top">
+              <span class="poster-tab-num">01</span>
+              <span class="poster-tab-title">Vedic Jothidam &amp; Prediction</span>
+            </div>
+            <span class="poster-tab-sub">Horoscope Ticket • 12-Bhava Audit</span>
+            <div class="poster-tab-progress"><div class="poster-tab-progress-fill"></div></div>
+          </button>
+
+          <button type="button" class="poster-tab-btn" data-tab-index="1" onclick="goToHeroSlide(1);" role="tab" aria-selected="false">
+            <div class="poster-tab-top">
+              <span class="poster-tab-num">02</span>
+              <span class="poster-tab-title">Temple Poojas &amp; Divine Store</span>
+            </div>
+            <span class="poster-tab-sub">Gotra Sankalpam • Sanctified Prasad</span>
+            <div class="poster-tab-progress"><div class="poster-tab-progress-fill"></div></div>
+          </button>
+
+          <button type="button" class="poster-tab-btn" data-tab-index="2" onclick="goToHeroSlide(2);" role="tab" aria-selected="false">
+            <div class="poster-tab-top">
+              <span class="poster-tab-num">03</span>
+              <span class="poster-tab-title">Pilgrimage, Wellness &amp; Divine FM</span>
+            </div>
+            <span class="poster-tab-sub">Char Dham • Siddha • Spiritual Music</span>
+            <div class="poster-tab-progress"><div class="poster-tab-progress-fill"></div></div>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+  <!-- =====================================================================
+       04. "EXPLORE BY CATEGORY" SECTION (8 Cards in 4x2 Grid with Staggered Scroll Animations)
+       ===================================================================== -->
+  <section class="explore-category-section scroll-reveal-section" id="explore-categories">
+    <div class="container">
+      <!-- Authentic Divine Bharat Crest Header (Matching Reference Poster) -->
+      <div class="divine-crest-header scroll-reveal">
+        <div class="divine-crest-lockup">
+          <svg class="divine-crest-lotus" viewBox="0 0 120 96" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <linearGradient id="crestSaffron" x1="15" y1="8" x2="105" y2="78" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F29F3D"/>
+                <stop offset="50%" stop-color="#E0630F"/>
+                <stop offset="100%" stop-color="#C64708"/>
+              </linearGradient>
+              <linearGradient id="crestGreen" x1="18" y1="64" x2="102" y2="88" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#135F49"/>
+                <stop offset="100%" stop-color="#0B4333"/>
+              </linearGradient>
+            </defs>
+            <!-- Top Flame / Bud -->
+            <path d="M60 4 C64 11 66 16 60 22 C54 16 56 11 60 4Z" fill="url(#crestSaffron)"/>
+            <!-- Wide outer petals -->
+            <path d="M58 70 C34 68 18 52 10 34 C24 34 38 45 48 61 Z" fill="url(#crestSaffron)"/>
+            <path d="M62 70 C86 68 102 52 110 34 C96 34 82 45 72 61 Z" fill="url(#crestSaffron)"/>
+            <!-- Mid upward petals -->
+            <path d="M58 68 C38 56 30 37 34 19 C45 27 53 41 58 59 Z" fill="url(#crestSaffron)" opacity="0.94"/>
+            <path d="M62 68 C82 56 90 37 86 19 C75 27 67 41 62 59 Z" fill="url(#crestSaffron)" opacity="0.94"/>
+            <!-- Sacred Om -->
+            <text x="60" y="60" text-anchor="middle" font-family="serif" font-weight="900" font-size="40" fill="#C64708" stroke="#FCEFD8" stroke-width="2" paint-order="stroke">ॐ</text>
+            <!-- Twin Deep Green Lotus Leaves -->
+            <path d="M58 75 C42 74 28 67 20 60 C29 76 43 83 58 82 Z" fill="url(#crestGreen)"/>
+            <path d="M62 75 C78 74 92 67 100 60 C91 76 77 83 62 82 Z" fill="url(#crestGreen)"/>
+            <path d="M60 85 L63 89 L60 93 L57 89 Z" fill="#E0630F"/>
+          </svg>
+          <div class="divine-crest-wordmark">
+            <span class="crest-word-top">DIVINE</span>
+            <span class="crest-word-bottom">BHARAT</span>
+            <div class="divine-ornament-line crest-ornament">
+              <span class="orn-bar"></span>
+              <span class="orn-dot"></span>
+              <span class="orn-diamond"></span>
+              <span class="orn-dot"></span>
+              <span class="orn-bar"></span>
+            </div>
+          </div>
+        </div>
+        <h2 class="section-title">Explore Our 18 Sacred Spiritual Verticals</h2>
+        <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+        <p class="section-subtitle">
+          A complete Sanatana Dharma ecosystem uniting Vedic prediction, sacred pilgrimages, traditional healing, temple rituals, heritage, music, and seva.
+        </p>
+      </div>
+
+      <!-- 18 Divine Bharat Category Cards (6 Rows x 3 Columns) -->
+      <div class="divine-cat-grid">
+
+        <!-- 01. Astrology, Jothisam & Vedic Prediction -->
+        <a href="#jothidam-portal" class="divine-cat-card scroll-reveal stagger-1" data-cat-key="astrology" title="Astrology, Jothisam & Vedic Prediction">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="40" cy="40" r="33" fill="#FFF3DC" stroke="#D96012" stroke-width="2.6"/>
+              <circle cx="40" cy="40" r="24" fill="#FDE6C0" stroke="#D96012" stroke-width="1.6"/>
+              <circle cx="40" cy="40" r="11" fill="#E0630F"/>
+              <circle cx="40" cy="40" r="7" fill="#F7B74E"/>
+              <!-- 12 Zodiac Rays -->
+              <g stroke="#C84B09" stroke-width="1.4">
+                <line x1="40" y1="7" x2="40" y2="16"/><line x1="40" y1="64" x2="40" y2="73"/>
+                <line x1="7" y1="40" x2="16" y2="40"/><line x1="64" y1="40" x2="73" y2="40"/>
+                <line x1="16.6" y1="16.6" x2="23" y2="23"/><line x1="57" y1="57" x2="63.4" y2="63.4"/>
+                <line x1="63.4" y1="16.6" x2="57" y2="23"/><line x1="23" y1="57" x2="16.6" y2="63.4"/>
+                <line x1="23.5" y1="11.4" x2="28" y2="19.2"/><line x1="52" y1="60.8" x2="56.5" y2="68.6"/>
+                <line x1="56.5" y1="11.4" x2="52" y2="19.2"/><line x1="28" y1="60.8" x2="23.5" y2="68.6"/>
+                <line x1="11.4" y1="23.5" x2="19.2" y2="28"/><line x1="60.8" y1="52" x2="68.6" y2="56.5"/>
+                <line x1="68.6" y1="23.5" x2="60.8" y2="28"/><line x1="19.2" y1="52" x2="11.4" y2="56.5"/>
+              </g>
+              <!-- Inner Sun Rays -->
+              <g stroke="#E0630F" stroke-width="1.5" stroke-linecap="round">
+                <line x1="40" y1="20" x2="40" y2="26"/><line x1="40" y1="54" x2="40" y2="60"/>
+                <line x1="20" y1="40" x2="26" y2="40"/><line x1="54" y1="40" x2="60" y2="40"/>
+                <line x1="26" y1="26" x2="30" y2="30"/><line x1="50" y1="50" x2="54" y2="54"/>
+                <line x1="54" y1="26" x2="50" y2="30"/><line x1="30" y1="50" x2="26" y2="54"/>
+              </g>
+              <!-- Cardinal Dots -->
+              <circle cx="40" cy="11.5" r="2" fill="#0E4D3B"/><circle cx="68.5" cy="40" r="2" fill="#0E4D3B"/>
+              <circle cx="40" cy="68.5" r="2" fill="#0E4D3B"/><circle cx="11.5" cy="40" r="2" fill="#0E4D3B"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Astrology, Jothisam &amp; Vedic Prediction</h3>
+            <p class="divine-cat-sub">Janma Kundali • Dasa Bhukti • Remedies</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">01</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 02. Temple Tour and Pilgrimage -->
+        <a href="#spiritual-tourism" class="divine-cat-card scroll-reveal stagger-2" data-cat-key="temple-tour" title="Temple Tour and Pilgrimage">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Ground Arc -->
+              <path d="M8 68 C26 60 54 60 72 68 C54 64 26 64 8 68Z" fill="#0E4D3B"/>
+              <!-- Side Sacred Trees -->
+              <circle cx="17" cy="54" r="6" fill="#0E4D3B"/><circle cx="13" cy="59" r="5" fill="#13614B"/>
+              <rect x="16" y="59" width="2.4" height="6" fill="#8B3D08"/>
+              <circle cx="63" cy="54" r="6" fill="#0E4D3B"/><circle cx="67" cy="59" r="5" fill="#13614B"/>
+              <rect x="61.6" y="59" width="2.4" height="6" fill="#8B3D08"/>
+              <!-- Kalasam Finials -->
+              <circle cx="35" cy="12" r="2" fill="#E0630F"/><circle cx="40" cy="10" r="2.4" fill="#E0630F"/><circle cx="45" cy="12" r="2" fill="#E0630F"/>
+              <!-- Gopuram Tiers -->
+              <path d="M32 15 L48 15 L50 22 L30 22 Z" fill="#E0630F"/>
+              <path d="M28 24 L52 24 L54 32 L26 32 Z" fill="#D96012"/>
+              <path d="M25 34 L55 34 L57 43 L23 43 Z" fill="#E8741E"/>
+              <path d="M22 45 L58 45 L60 63 L20 63 Z" fill="#C84B09"/>
+              <!-- Architectural Niche Details -->
+              <rect x="33" y="17" width="3" height="3.5" rx="1" fill="#FFF3DC"/>
+              <rect x="38.5" y="17" width="3" height="3.5" rx="1" fill="#FFF3DC"/>
+              <rect x="44" y="17" width="3" height="3.5" rx="1" fill="#FFF3DC"/>
+              <rect x="30" y="26" width="3.5" height="4" rx="1" fill="#FFF3DC"/>
+              <rect x="38.2" y="26" width="3.5" height="4" rx="1" fill="#FFF3DC"/>
+              <rect x="46.5" y="26" width="3.5" height="4" rx="1" fill="#FFF3DC"/>
+              <rect x="28" y="36" width="4" height="5" rx="1" fill="#FFF3DC"/>
+              <rect x="38" y="36" width="4" height="5" rx="1" fill="#FFF3DC"/>
+              <rect x="48" y="36" width="4" height="5" rx="1" fill="#FFF3DC"/>
+              <!-- Sanctum Entrance -->
+              <path d="M35 63 V51 C35 48 45 48 45 51 V63 Z" fill="#0E4D3B"/>
+              <rect x="26" y="49" width="4" height="8" rx="1" fill="#FDE6C0"/>
+              <rect x="50" y="49" width="4" height="8" rx="1" fill="#FDE6C0"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Temple Tour and Pilgrimage</h3>
+            <p class="divine-cat-sub">Char Dham • Jyotirlingam • VIP Darshan</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">02</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 03. Yoga, Wellness, Meditation & Lifestyle -->
+        <a href="#spiritual-tourism" class="divine-cat-card scroll-reveal stagger-3" data-cat-key="yoga-wellness" title="Yoga, Wellness, Meditation & Lifestyle">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Radiant Lotus Petals Behind -->
+              <path d="M40 12 C47 22 49 36 40 50 C31 36 33 22 40 12Z" fill="#F5A642"/>
+              <path d="M40 50 C26 42 20 28 24 17 C33 22 40 34 40 50Z" fill="#E8741E"/>
+              <path d="M40 50 C54 42 60 28 56 17 C47 22 40 34 40 50Z" fill="#E8741E"/>
+              <path d="M40 54 C22 52 13 40 13 28 C23 31 33 40 40 54Z" fill="#D96012"/>
+              <path d="M40 54 C58 52 67 40 67 28 C57 31 47 40 40 54Z" fill="#D96012"/>
+              <!-- Meditating Yogi Silhouette in Deep Temple Green -->
+              <circle cx="40" cy="27" r="5.5" fill="#0E4D3B"/>
+              <path d="M40 34 C35 34 32 38 30 44 L23 50 C21.5 51.2 22.5 53.5 24.5 53.5 L33 51 L33 56 L22 58 C18 59 18 63 23 63 L57 63 C62 63 62 59 58 58 L47 56 L47 51 L55.5 53.5 C57.5 53.5 58.5 51.2 57 50 L50 44 C48 38 45 34 40 34Z" fill="#0E4D3B"/>
+              <!-- Green Base Swirl -->
+              <path d="M16 65 C28 71 52 71 64 65 C52 67.5 28 67.5 16 65Z" fill="#13614B"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Yoga, Wellness, Meditation &amp; Lifestyle</h3>
+            <p class="divine-cat-sub">Hatha Yoga • Pranayama • Inner Peace</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">03</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 04. Travel and Retreats -->
+        <a href="#spiritual-tourism" class="divine-cat-card scroll-reveal stagger-1" data-cat-key="travel-retreats" title="Travel and Retreats">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Saffron Airplane Contrail -->
+              <path d="M12 37 C18 35 28 31 38 26" stroke="#E0630F" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M12 31 C16 32 20 31 24 29" stroke="#F29F3D" stroke-width="2" stroke-linecap="round"/>
+              <!-- Airplane Silhouette -->
+              <path d="M36 25 L59 13 C62 11.5 64 14 61.5 16.5 L49 26 L54 34 L50 36 L43 29 L36 33 L37 38 L34 39 L31 33 L26 31 L29 29 L34 29 L39 24 L31 19 L35 17 L43 22 Z" fill="#0E4D3B"/>
+              <!-- Sacred Mountains -->
+              <path d="M12 58 L28 38 L42 54 L54 35 L70 58 Z" fill="#E8741E"/>
+              <path d="M28 38 L33 45 L28 43 L23 46 Z" fill="#FFF3DC"/>
+              <path d="M54 35 L60 44 L54 41 L49 45 Z" fill="#FFF3DC"/>
+              <!-- Winding Green Highway & Hills -->
+              <path d="M8 65 C22 55 46 54 70 67 C50 67 28 60 8 65Z" fill="#0E4D3B"/>
+              <path d="M14 68 C26 61 44 60 60 68" stroke="#FDE6C0" stroke-width="1.8" stroke-dasharray="4 3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Travel and Retreats</h3>
+            <p class="divine-cat-sub">Himalayan Ashrams • Guided Retreats</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">04</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 05. Divine Store -->
+        <a href="#devotional-products" class="divine-cat-card scroll-reveal stagger-2" data-cat-key="divine-store" title="Divine Store">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Bag Handles -->
+              <path d="M31 28 V20 C31 14 49 14 49 20 V28" stroke="#C84B09" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M35 28 V22 C35 18 45 18 45 22 V28" stroke="#F29F3D" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <!-- Saffron Sacred Bag -->
+              <path d="M23 26 H57 L60 61 C60 64 57.5 66 54.5 66 H25.5 C22.5 66 20 64 20 61 Z" fill="#E0630F"/>
+              <path d="M23 26 H57 L58 34 H22 Z" fill="#F29F3D" opacity="0.45"/>
+              <!-- Om Symbol inside Bag -->
+              <text x="40" y="54" text-anchor="middle" font-family="serif" font-weight="800" font-size="25" fill="#FFF8EC">ॐ</text>
+              <!-- Decorative Green Base Leaves -->
+              <path d="M38 68 C25 66 15 58 11 45 C22 50 31 58 38 68Z" fill="#0E4D3B"/>
+              <path d="M42 68 C55 66 65 58 69 45 C58 50 49 58 42 68Z" fill="#0E4D3B"/>
+              <path d="M22 69 C33 72 47 72 58 69" stroke="#13614B" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Divine Store</h3>
+            <p class="divine-cat-sub">Puja Kits • Karungali • Rudraksha</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">05</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 06. Siddha and Ayurvedha -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-3" data-cat-key="siddha-ayurvedha" onclick="openCategoryDetail('siddha-ayurvedha');" title="Siddha and Ayurvedha">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Herbal Leaves Rising -->
+              <path d="M33 41 C24 34 21 21 26 12 C34 18 39 29 36 41Z" fill="#0E4D3B"/>
+              <path d="M30 42 C18 40 12 31 12 22 C20 25 28 32 32 42Z" fill="#176B53"/>
+              <path d="M41 40 C42 29 47 21 53 16 C51 25 48 34 43 41Z" fill="#176B53"/>
+              <!-- Pestle -->
+              <path d="M47 42 L59 17 C60.5 14 64.5 16 63 19 L52 44 Z" fill="#C84B09"/>
+              <circle cx="61" cy="17.5" r="3" fill="#F29F3D"/>
+              <!-- Mortar Bowl -->
+              <path d="M20 41 H60 C60 56 51 64 40 64 C29 64 20 56 20 41Z" fill="#E0630F"/>
+              <rect x="18" y="38" width="44" height="5" rx="2.5" fill="#F29F3D"/>
+              <rect x="29" y="63" width="22" height="4" rx="2" fill="#B84708"/>
+              <!-- Green Base Leaves & Small Glowing Diya -->
+              <path d="M15 66 C24 62 32 63 37 67 C28 69 20 69 15 66Z" fill="#0E4D3B"/>
+              <path d="M65 66 C56 62 48 63 43 67 C52 69 60 69 65 66Z" fill="#0E4D3B"/>
+              <path d="M33 61 H47 C47 65 44 68 40 68 C36 68 33 65 33 61Z" fill="#F5A642" stroke="#0E4D3B" stroke-width="1.2"/>
+              <path d="M40 53 C42.2 56.2 42.2 59 40 60.5 C37.8 59 37.8 56.2 40 53Z" fill="#FFF3DC"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Siddha and Ayurvedha</h3>
+            <p class="divine-cat-sub">Traditional Vaidyas • Herbal Healing</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">06</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 07. Sound, Pranic, Reiki Healing -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-1" data-cat-key="sound-healing" onclick="openCategoryDetail('sound-healing');" title="Sound, Pranic, Reiki Healing">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Concentric Sound Waves -->
+              <path d="M22 36 C22 25 46 25 46 36" stroke="#D96012" stroke-width="1.6" fill="none" opacity="0.8"/>
+              <path d="M16 36 C16 18 52 18 52 36" stroke="#E8741E" stroke-width="1.5" fill="none" opacity="0.65"/>
+              <path d="M10 36 C10 11 58 11 58 36" stroke="#F29F3D" stroke-width="1.4" fill="none" opacity="0.5"/>
+              <!-- Singing Bowl & Mallet -->
+              <line x1="36" y1="44" x2="50" y2="33" stroke="#C84B09" stroke-width="3.2" stroke-linecap="round"/>
+              <path d="M17 42 H51 C51 54 43 60 34 60 C25 60 17 54 17 42Z" fill="#0E4D3B"/>
+              <ellipse cx="34" cy="42" rx="17" ry="4" fill="#F29F3D"/>
+              <ellipse cx="34" cy="42" rx="13" ry="2.2" fill="#14634C"/>
+              <!-- Healing Leaves Under Bowl -->
+              <path d="M34 62 C23 65 14 61 10 53 C20 55 28 58 34 62Z" fill="#176B53"/>
+              <path d="M34 62 C44 66 53 63 57 56 C48 57 41 59 34 62Z" fill="#0E4D3B"/>
+              <!-- Reiki Healing Hand -->
+              <path d="M62 24 C63.5 24 64.5 25 64.5 27 V38 H66 V22 C66 20.5 68.5 20.5 68.5 22 V38 H70 V25 C70 23.5 72.5 23.5 72.5 25 V44 C72.5 52 68 57 63 57 C58.5 57 55.5 52 55.5 46 V35 C55.5 33.5 58 33.5 58 35 V42 H59.5 V27 C59.5 25 60.5 24 62 24Z" fill="#E0630F"/>
+              <circle cx="64" cy="46" r="2.2" fill="#FFF8EC"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Sound, Pranic, Reiki Healing</h3>
+            <p class="divine-cat-sub">432Hz Nada Yoga • Chakra Alignment</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">07</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 08. Mantras and Chanting -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-2" data-cat-key="mantras-chanting" onclick="openCategoryDetail('mantras-chanting');" title="Mantras and Chanting">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sunburst Halo Rays -->
+              <g stroke="#E8741E" stroke-width="1.6" stroke-linecap="round">
+                <line x1="40" y1="6" x2="40" y2="14"/><line x1="40" y1="66" x2="40" y2="74"/>
+                <line x1="6" y1="40" x2="14" y2="40"/><line x1="66" y1="40" x2="74" y2="40"/>
+                <line x1="16" y1="16" x2="22" y2="22"/><line x1="58" y1="58" x2="64" y2="64"/>
+                <line x1="64" y1="16" x2="58" y2="22"/><line x1="22" y1="58" x2="16" y2="64"/>
+                <line x1="27" y1="9" x2="30" y2="16"/><line x1="50" y1="64" x2="53" y2="71"/>
+                <line x1="53" y1="9" x2="50" y2="16"/><line x1="30" y1="64" x2="27" y2="71"/>
+                <line x1="9" y1="27" x2="16" y2="30"/><line x1="64" y1="50" x2="71" y2="53"/>
+                <line x1="71" y1="27" x2="64" y2="30"/><line x1="16" y1="50" x2="9" y2="53"/>
+              </g>
+              <circle cx="40" cy="40" r="24" fill="#FDE6C0"/>
+              <circle cx="40" cy="40" r="20" fill="#E0630F"/>
+              <text x="40" y="50" text-anchor="middle" font-family="serif" font-weight="800" font-size="28" fill="#FFF8EC">ॐ</text>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Mantras and Chanting</h3>
+            <p class="divine-cat-sub">Vedic Stotras • Daily Sankalpam Japa</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">08</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 09. Pooja and Ritual Services -->
+        <a href="#devotional-products" class="divine-cat-card scroll-reveal stagger-3" data-cat-key="pooja-rituals" title="Pooja and Ritual Services">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sacred Flame Aura -->
+              <circle cx="40" cy="20" r="12" fill="#FDE6C0" opacity="0.7"/>
+              <path d="M40 8 C45 16 46 23 40 28 C34 23 35 16 40 8Z" fill="#E0630F"/>
+              <path d="M40 14 C42.5 18 43 22 40 25.5 C37 22 37.5 18 40 14Z" fill="#FFF3DC"/>
+              <!-- Traditional Brass Deepam / Vilakku -->
+              <path d="M25 32 H55 C52 38 47 41 40 41 C33 41 28 38 25 32Z" fill="#C84B09"/>
+              <rect x="37" y="40" width="6" height="16" rx="2" fill="#D96012"/>
+              <ellipse cx="40" cy="48" rx="6" ry="2.2" fill="#F29F3D"/>
+              <path d="M28 57 H52 L55 63 H25 Z" fill="#B84708"/>
+              <!-- Marigold Flowers & Leaves at Base -->
+              <path d="M14 63 C20 57 26 59 29 65 C22 67 17 66 14 63Z" fill="#0E4D3B"/>
+              <path d="M66 63 C60 57 54 59 51 65 C58 67 63 66 66 63Z" fill="#0E4D3B"/>
+              <circle cx="24" cy="61" r="6" fill="#F29F3D" stroke="#C84B09" stroke-width="1.2"/>
+              <circle cx="24" cy="61" r="2.5" fill="#E0630F"/>
+              <circle cx="56" cy="61" r="6" fill="#F29F3D" stroke="#C84B09" stroke-width="1.2"/>
+              <circle cx="56" cy="61" r="2.5" fill="#E0630F"/>
+              <circle cx="40" cy="64" r="5" fill="#E8741E"/>
+              <circle cx="40" cy="64" r="2" fill="#FFF3DC"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Pooja and Ritual Services</h3>
+            <p class="divine-cat-sub">Gotra Archana • Homam • Home Prasad</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">09</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <!-- 10. Education and Spiritual Academy -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-1" data-cat-key="education-academy" onclick="openCategoryDetail('education-academy');" title="Education and Spiritual Academy">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Graduation Cap -->
+              <polygon points="40,12 64,22 40,32 16,22" fill="#0E4D3B"/>
+              <path d="M26 27 V35 C26 38 32 41 40 41 C48 41 54 38 54 35 V27 L40 33 Z" fill="#13614B"/>
+              <line x1="60" y1="24" x2="60" y2="38" stroke="#E0630F" stroke-width="2.2"/>
+              <circle cx="60" cy="39" r="2.5" fill="#E0630F"/>
+              <!-- Open Sacred Book -->
+              <path d="M12 63 L17 44 C26 42 35 45 40 50 C45 45 54 42 63 44 L68 63 C57 60 46 62 40 67 C34 62 23 60 12 63Z" fill="#0E4D3B"/>
+              <path d="M16 59 L20 42 C28 40 35 43 40 48 C45 43 52 40 60 42 L64 59 C55 57 46 59 40 63 C34 59 25 57 16 59Z" fill="#F29F3D"/>
+              <path d="M21 56 L24 41 C30 40 36 42 40 47 C44 42 50 40 56 41 L59 56 C52 54 45 56 40 60 C35 56 28 54 21 56Z" fill="#FFF8EC"/>
+              <line x1="40" y1="47" x2="40" y2="63" stroke="#C84B09" stroke-width="1.6"/>
+              <!-- Book Text Lines -->
+              <line x1="26" y1="46" x2="35" y2="48" stroke="#E0630F" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="25" y1="51" x2="35" y2="53" stroke="#E0630F" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="45" y1="48" x2="54" y2="46" stroke="#E0630F" stroke-width="1.5" stroke-linecap="round"/>
+              <line x1="45" y1="53" x2="55" y2="51" stroke="#E0630F" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Education and Spiritual Academy</h3>
+            <p class="divine-cat-sub">Gita • Sanskrit • Online Gurukulam</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">10</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 11. Know the Spiritual -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-2" data-cat-key="know-spiritual" onclick="openCategoryDetail('know-spiritual');" title="Know the Spiritual">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Divine Radiance Aura -->
+              <circle cx="40" cy="34" r="24" fill="#FDE6C0" opacity="0.8"/>
+              <g stroke="#F29F3D" stroke-width="1.4" stroke-linecap="round" opacity="0.8">
+                <line x1="40" y1="8" x2="40" y2="15"/>
+                <line x1="20" y1="16" x2="25" y2="21"/><line x1="60" y1="16" x2="55" y2="21"/>
+                <line x1="12" y1="34" x2="19" y2="34"/><line x1="68" y1="34" x2="61" y2="34"/>
+              </g>
+              <!-- Enlightened Silhouette -->
+              <circle cx="40" cy="24" r="5" fill="#0E4D3B"/>
+              <path d="M40 31 C35 31 33 35 31 41 L24 47 C22.5 48.2 23.5 50.5 25.5 50.2 L33 48 L33 52 L24 54 C21 55 21 58 25 58 H55 C59 58 59 55 56 54 L47 52 L47 48 L54.5 50.2 C56.5 50.5 57.5 48.2 56 47 L49 41 C47 35 45 31 40 31Z" fill="#0E4D3B"/>
+              <!-- Glowing Saffron Lotus Cushion -->
+              <path d="M40 69 C28 67 16 61 11 53 C23 55 33 59 40 69Z" fill="#E0630F"/>
+              <path d="M40 69 C52 67 64 61 69 53 C57 55 47 59 40 69Z" fill="#E0630F"/>
+              <path d="M40 71 C32 68 27 63 26 57 C32 59 37 62 40 71Z" fill="#F29F3D"/>
+              <path d="M40 71 C48 68 53 63 54 57 C48 59 43 62 40 71Z" fill="#F29F3D"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Know the Spiritual</h3>
+            <p class="divine-cat-sub">Science of Traditions • Mudras • Dharma</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">11</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 12. Culture and Traditional Teachings -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-3" data-cat-key="culture-teachings" onclick="openCategoryDetail('culture-teachings');" title="Culture and Traditional Teachings">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Faint Heritage Temple Silhouette Left -->
+              <path d="M12 63 L15 36 L25 36 L28 63 Z" fill="#F29F3D" opacity="0.45"/>
+              <path d="M16 35 L20 26 L24 35 Z" fill="#E0630F" opacity="0.45"/>
+              <!-- Classical Bharatanatyam Dancer -->
+              <circle cx="44" cy="21" r="4.5" fill="#C84B09"/>
+              <path d="M48 19 C51 19 52 22 50 24" stroke="#0E4D3B" stroke-width="2" stroke-linecap="round"/>
+              <!-- Raised Graceful Arms -->
+              <path d="M43 27 C36 22 33 14 38 11 C41 10 42 12 40 14" stroke="#D96012" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <path d="M46 28 C53 31 60 28 64 23" stroke="#D96012" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Flowing Traditional Silk Saree -->
+              <path d="M41 28 H49 L52 40 L39 40 Z" fill="#0E4D3B"/>
+              <path d="M39 40 L52 40 L63 63 C54 66 36 66 30 61 Z" fill="#E0630F"/>
+              <path d="M42 40 L48 40 L51 64 L41 64 Z" fill="#F29F3D"/>
+              <path d="M43 42 L47 42 L48 62 L44 62 Z" fill="#0E4D3B" opacity="0.75"/>
+              <!-- Green Base Swirl -->
+              <path d="M18 67 C34 71 54 71 67 66 C56 67 36 67 18 67Z" fill="#0E4D3B"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Culture and Traditional Teachings</h3>
+            <p class="divine-cat-sub">Bharatanatyam • Classical Arts • Utsavs</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">12</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 13. Heritage History -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-1" data-cat-key="heritage-history" onclick="openCategoryDetail('heritage-history');" title="Heritage History">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Carved Heritage Monument -->
+              <path d="M40 11 L47 22 H33 Z" fill="#D96012"/>
+              <path d="M30 22 H50 L54 34 H26 Z" fill="#E0630F"/>
+              <path d="M21 34 H59 L63 47 H17 Z" fill="#C84B09"/>
+              <rect x="14" y="47" width="52" height="17" rx="2" fill="#E8741E"/>
+              <!-- Side Mini Domes -->
+              <path d="M16 47 C16 40 24 40 24 47Z" fill="#D96012"/>
+              <path d="M56 47 C56 40 64 40 64 47Z" fill="#D96012"/>
+              <!-- Carved Pillars & Arches -->
+              <rect x="20" y="51" width="5" height="13" rx="2" fill="#FFF3DC"/>
+              <rect x="30" y="51" width="5" height="13" rx="2" fill="#FFF3DC"/>
+              <path d="M37 64 V52 C37 49 43 49 43 52 V64 Z" fill="#0E4D3B"/>
+              <rect x="45" y="51" width="5" height="13" rx="2" fill="#FFF3DC"/>
+              <rect x="55" y="51" width="5" height="13" rx="2" fill="#FFF3DC"/>
+              <!-- Tier Carvings -->
+              <rect x="31" y="26" width="18" height="4" rx="1" fill="#FDE6C0" opacity="0.8"/>
+              <rect x="25" y="38" width="30" height="4.5" rx="1" fill="#FDE6C0" opacity="0.8"/>
+              <!-- Green Heritage Foliage Base -->
+              <path d="M8 67 H72 C65 62 56 62 52 65 C44 63 36 63 28 65 C24 62 15 62 8 67Z" fill="#0E4D3B"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Heritage History</h3>
+            <p class="divine-cat-sub">Ancient Temples • Stone Inscriptions</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">13</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 14. Donation and Seva -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-2" data-cat-key="donation-seva" onclick="openCategoryDetail('donation-seva');" title="Donation and Seva">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Sacred Heart -->
+              <path d="M43 38 C43 38 30 30 30 21.5 C30 16.5 34 13.5 38 13.5 C40.8 13.5 42.3 15.2 43 16.8 C43.7 15.2 45.2 13.5 48 13.5 C52 13.5 56 16.5 56 21.5 C56 30 43 38 43 38Z" fill="#E0630F"/>
+              <path d="M36 18 C34.5 19.2 34 21 34.8 23" stroke="#FFF8EC" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Giving Hand -->
+              <path d="M12 49 C18 44 26 42 35 44 L48 44 C51 44 53 46 53 48 C53 49.5 51.5 51 49 51 H40 L59 42 C62 40.8 65 42.5 64 45.5 C63 48.2 53 56 44 58 C34 60 22 57 12 56 Z" fill="#D96012"/>
+              <!-- Deep Green Seva Wave Underneath -->
+              <path d="M18 64 C30 59 46 61 62 66 C48 70 30 70 18 64Z" fill="#0E4D3B"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Donation and Seva</h3>
+            <p class="divine-cat-sub">Annadanam • Go-Seva • Veda Pathashala</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">14</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 15. Sanatana Media -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-3" data-cat-key="sanatana-media" onclick="openCategoryDetail('sanatana-media');" title="Sanatana Media">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Clapperboard Top Slate (Tilted) -->
+              <g transform="rotate(-14 20 26)">
+                <rect x="17" y="18" width="46" height="10" rx="2.5" fill="#0E4D3B"/>
+                <polygon points="24,18 30,18 27,28 21,28" fill="#FFF8EC"/>
+                <polygon points="36,18 42,18 39,28 33,28" fill="#FFF8EC"/>
+                <polygon points="48,18 54,18 51,28 45,28" fill="#FFF8EC"/>
+              </g>
+              <!-- Clapperboard Main Body -->
+              <rect x="17" y="30" width="46" height="31" rx="4" fill="#0E4D3B"/>
+              <rect x="17" y="30" width="46" height="6" rx="1.5" fill="#14634C"/>
+              <!-- Play Button Triangle -->
+              <polygon points="35,40 35,54 48,47" fill="#FFF8EC"/>
+              <!-- Saffron Flowing Media Wave Underneath -->
+              <path d="M12 63 C25 69 52 69 68 61 C56 64 28 65 12 63Z" fill="#E0630F"/>
+              <path d="M18 67 C34 71 52 70 64 65" stroke="#F29F3D" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Sanatana Media</h3>
+            <p class="divine-cat-sub">Temple Documentaries • Pravachanam</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">15</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 16. Divine FM -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-1" data-cat-key="divine-fm" onclick="openCategoryDetail('divine-fm');" title="Divine FM">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Signal Waves -->
+              <path d="M44 21 C47 17 55 17 58 21" stroke="#E0630F" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <path d="M40 17 C45 11 57 11 62 17" stroke="#F29F3D" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+              <line x1="51" y1="22" x2="51" y2="30" stroke="#0E4D3B" stroke-width="2.2"/>
+              <circle cx="51" cy="21" r="2.2" fill="#E0630F"/>
+              <!-- Small Sacred Flame atop Left -->
+              <path d="M22 15 C25 20 26 24 22 28 C18 24 19 20 22 15Z" fill="#E0630F"/>
+              <path d="M22 19 C23.5 22 23.8 24 22 26 C20.2 24 20.5 22 22 19Z" fill="#FFF3DC"/>
+              <!-- Radio Receiver Body -->
+              <rect x="14" y="29" width="52" height="35" rx="6" fill="#0E4D3B"/>
+              <rect x="19" y="34" width="42" height="9" rx="2.5" fill="#FFF3DC"/>
+              <line x1="23" y1="38.5" x2="57" y2="38.5" stroke="#E0630F" stroke-width="1.8"/>
+              <rect x="35" y="35" width="3" height="7" rx="1" fill="#0E4D3B"/>
+              <!-- Speaker Grille -->
+              <g stroke="#FDE6C0" stroke-width="2" stroke-linecap="round">
+                <line x1="20" y1="49" x2="42" y2="49"/>
+                <line x1="20" y1="54" x2="42" y2="54"/>
+                <line x1="20" y1="59" x2="42" y2="59"/>
+              </g>
+              <!-- Tuning Knob -->
+              <circle cx="54" cy="54" r="6" fill="#E0630F" stroke="#FFF3DC" stroke-width="1.8"/>
+              <circle cx="54" cy="54" r="2" fill="#FFF3DC"/>
+              <!-- Base Accent -->
+              <path d="M18 67 H62" stroke="#E0630F" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Divine FM</h3>
+            <p class="divine-cat-sub">24/7 Devotional Radio • Suprabhatam</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">16</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 17. Spiritual Music -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-2" data-cat-key="spiritual-music" onclick="openCategoryDetail('spiritual-music');" title="Spiritual Music">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Musical Notes -->
+              <path d="M19 32 V19 L29 16 V28" stroke="#E0630F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <circle cx="16.8" cy="32" r="2.8" fill="#E0630F"/><circle cx="26.8" cy="28" r="2.8" fill="#E0630F"/>
+              <path d="M62 28 V17 L68 15" stroke="#0E4D3B" stroke-width="2" stroke-linecap="round" fill="none"/>
+              <circle cx="60" cy="28" r="2.4" fill="#0E4D3B"/>
+              <!-- Classical Veena / Sitar -->
+              <line x1="29" y1="54" x2="61" y2="17" stroke="#8B3D08" stroke-width="6" stroke-linecap="round"/>
+              <line x1="30" y1="53" x2="60" y2="18" stroke="#F29F3D" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="25" cy="58" r="12" fill="#E0630F" stroke="#8B3D08" stroke-width="2"/>
+              <circle cx="25" cy="58" r="7" fill="#FDE6C0"/>
+              <circle cx="25" cy="58" r="2.5" fill="#0E4D3B"/>
+              <circle cx="57" cy="20" r="4.5" fill="#C84B09"/>
+              <!-- Twin Tabla Drums -->
+              <path d="M43 49 H55 L53 64 C53 66 45 66 45 64 Z" fill="#C84B09"/>
+              <ellipse cx="49" cy="49" rx="6" ry="3" fill="#FFF3DC" stroke="#8B3D08" stroke-width="1.2"/>
+              <ellipse cx="49" cy="49" rx="2.6" ry="1.3" fill="#0E4D3B"/>
+              <path d="M57 51 H68 L66 64 C66 66 59 66 59 64 Z" fill="#0E4D3B"/>
+              <ellipse cx="62.5" cy="51" rx="5.5" ry="2.8" fill="#FFF3DC" stroke="#0E4D3B" stroke-width="1.2"/>
+              <ellipse cx="62.5" cy="51" rx="2.3" ry="1.2" fill="#E0630F"/>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Spiritual Music</h3>
+            <p class="divine-cat-sub">Veena • Carnatic • Bhajans & Thevaram</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">17</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+        <!-- 18. Business and Partner Network -->
+        <button type="button" class="divine-cat-card scroll-reveal stagger-3" data-cat-key="business-network" onclick="openCategoryDetail('business-network');" title="Business and Partner Network">
+          <div class="divine-cat-icon">
+            <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Rising Auspicious Sun & Rays -->
+              <path d="M27 38 C27 30 33 25 40 25 C47 25 53 30 53 38 Z" fill="#F29F3D"/>
+              <g stroke="#E0630F" stroke-width="2" stroke-linecap="round">
+                <line x1="40" y1="12" x2="40" y2="20"/>
+                <line x1="25" y1="17" x2="30" y2="23"/><line x1="55" y1="17" x2="50" y2="23"/>
+                <line x1="16" y1="27" x2="23" y2="30"/><line x1="64" y1="27" x2="57" y2="30"/>
+              </g>
+              <!-- Left & Right Cuffs (Deep Temple Green) -->
+              <path d="M10 38 L21 34 L26 52 L14 57 Z" fill="#0E4D3B"/>
+              <path d="M70 38 L59 34 L54 52 L66 57 Z" fill="#0E4D3B"/>
+              <!-- Handshake in Sacred Saffron -->
+              <path d="M21 38 L35 34 L46 42 L59 38 L54 53 L43 62 C40 64 36 64 33 61 L24 53 Z" fill="#E0630F"/>
+              <!-- Finger Clasps -->
+              <g stroke="#FFF3DC" stroke-width="1.8" stroke-linecap="round">
+                <line x1="34" y1="50" x2="41" y2="57"/>
+                <line x1="39" y1="47" x2="46" y2="54"/>
+                <line x1="44" y1="45" x2="50" y2="51"/>
+              </g>
+            </svg>
+          </div>
+          <span class="divine-cat-vsep" aria-hidden="true"></span>
+          <div class="divine-cat-content">
+            <h3 class="divine-cat-title">Business and Partner Network</h3>
+            <p class="divine-cat-sub">Onboard Priests • Scholars • Artisans</p>
+            <div class="divine-ornament-line"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          </div>
+          <span class="divine-cat-num" aria-hidden="true">18</span>
+          <span class="divine-cat-arrow" aria-hidden="true">→</span>
+        </button>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       DEVOTIONAL PRODUCTS & PUJA ESSENTIALS SECTION
+       (Matching Reference Image Layout with "Add to Cart" Button & Carousel)
+       ===================================================================== -->
+  <section id="devotional-products" class="devotional-products-section">
+    <div class="container">
+      <!-- Shop By Category (circular gold-ring category strip) -->
+      <div class="shop-cat-block scroll-reveal">
+        <div class="section-header text-center">
+          <span class="section-badge">✨ SACRED COLLECTIONS</span>
+          <h2 class="section-title">Shop By Category</h2>
+          <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+        </div>
+        <div class="shop-cat-row" role="list">
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="yantras" onclick="selectShopCategory('yantras', 'Yantras And Idols', this);">
+            <span class="shop-cat-circle cat-tone-1">
+              <img src="assets/sri-yantra-gold.svg" alt="Yantras And Idols" class="shop-cat-img shop-cat-img-yantra">
+            </span>
+            <span class="shop-cat-name">Yantras And Idols</span>
+          </button>
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="rudraksha" onclick="selectShopCategory('rudraksha', 'Rudraksha And Conch', this);">
+            <span class="shop-cat-circle cat-tone-2">
+              <img src="https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=300&q=80" alt="Rudraksha And Conch" class="shop-cat-img">
+            </span>
+            <span class="shop-cat-name">Rudraksha And Conch</span>
+          </button>
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="malas" onclick="selectShopCategory('malas', 'Bracelets And Malas', this);">
+            <span class="shop-cat-circle cat-tone-3">
+              <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=300&q=80" alt="Bracelets And Malas" class="shop-cat-img">
+            </span>
+            <span class="shop-cat-name">Bracelets And Malas</span>
+          </button>
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="karungali" onclick="selectShopCategory('karungali', 'Karungali Divine', this);">
+            <span class="shop-cat-circle cat-tone-4">
+              <svg class="shop-cat-img shop-cat-img-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect width="100" height="100" rx="50" fill="#FFFDF8"/>
+                <line x1="20" y1="80" x2="80" y2="20" stroke="#1B1714" stroke-width="11" stroke-linecap="round"/>
+                <line x1="22" y1="78" x2="78" y2="22" stroke="#4A3F37" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+                <circle cx="50" cy="50" r="3.2" fill="#F29F3D"/>
+              </svg>
+            </span>
+            <span class="shop-cat-name">Karungali Divine</span>
+          </button>
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="pyramids" onclick="selectShopCategory('pyramids', 'Pyramids And Meru', this);">
+            <span class="shop-cat-circle cat-tone-5">
+              <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=300&q=80" alt="Pyramids And Meru" class="shop-cat-img">
+            </span>
+            <span class="shop-cat-name">Pyramids And Meru</span>
+          </button>
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="fengshui" onclick="selectShopCategory('fengshui', 'Feng Shui And Vasthu', this);">
+            <span class="shop-cat-circle cat-tone-6">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=300&q=80" alt="Feng Shui And Vasthu" class="shop-cat-img">
+            </span>
+            <span class="shop-cat-name">Feng Shui And Vasthu</span>
+          </button>
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="gemstones" onclick="selectShopCategory('gemstones', 'Gemstones', this);">
+            <span class="shop-cat-circle cat-tone-7">
+              <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=300&q=80" alt="Gemstones" class="shop-cat-img">
+            </span>
+            <span class="shop-cat-name">Gemstones</span>
+          </button>
+          <button type="button" class="shop-cat-item" role="listitem" data-shop-cat="remedies" onclick="selectShopCategory('remedies', 'Astrology Remedies', this);">
+            <span class="shop-cat-circle cat-tone-8">
+              <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=300&q=80" alt="Astrology Remedies" class="shop-cat-img">
+            </span>
+            <span class="shop-cat-name">Astrology Remedies</span>
+          </button>
+          <button type="button" class="shop-cat-item active" role="listitem" data-shop-cat="all" onclick="selectShopCategory('all', 'All Products', this);">
+            <span class="shop-cat-circle cat-tone-9">
+              <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=300&q=80" alt="All Products" class="shop-cat-img">
+            </span>
+            <span class="shop-cat-name">All Products</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="section-header product-section-header text-center scroll-reveal">
+        <span class="section-badge">✨ DIVINE STORE &amp; PUJA ESSENTIALS</span>
+        <h2 class="section-title">Devotional Products &amp; Sacred Essentials</h2>
+        <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+        <p class="section-subtitle">100% authentic, energised and temple-sanctified items; delivered with care to your doorstep</p>
+        <a href="store.html" class="product-see-all-link">View Full Store Page &rsaquo;</a>
+      </div>
+
+      <!-- Products Horizontal Carousel Track with Next Button (E-Commerce Discount + Full-Width Add To Cart Design) -->
+      <div class="products-scroll-container">
+        <div id="products-cards-track" class="products-cards-track">
+          <!-- Product 1: Satyanarayan Ji Puja Kit -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-1" data-shop-cat="remedies yantras">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=650&q=85" alt="Satyanarayan Ji Puja Kit" class="product-img">
+              <span class="store-discount-badge">33% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Satyanarayan Ji Puja Kit</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 1,674.00</span>
+                <span class="store-mrp-price">₹ 2,499.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Satyanarayan Ji Puja Kit', 1674);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 2: Kuber Potli – The Sacred Bundle of Wealth -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-2" data-shop-cat="remedies fengshui">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=650&q=85" alt="Kuber Potli – The Sacred Bundle of Wealth" class="product-img">
+              <span class="store-discount-badge">15% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Kuber Potli – The Sacred Bundle of Wealth</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 2,635.00</span>
+                <span class="store-mrp-price">₹ 3,100.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Kuber Potli – Sacred Bundle of Wealth', 2635);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 3: Resin Burner Kit -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-3" data-shop-cat="remedies fengshui">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=650&q=85" alt="Resin Burner Kit" class="product-img">
+              <span class="store-discount-badge">23% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Resin Burner Kit | Wooden Handle Burner with Palo Santo, Cedar Resin &amp; Charcoal</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 1,499.00</span>
+                <span class="store-mrp-price">₹ 1,950.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Resin Burner Kit (Palo Santo & Cedar)', 1499);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 4: Original Karungali Malai -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-4" data-shop-cat="karungali malas">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=650&q=85" alt="Original Karungali Malai" class="product-img">
+              <span class="store-discount-badge">25% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Original Karungali Malai (108 Beads) – Lab Certified Ebony Wood</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 1,875.00</span>
+                <span class="store-mrp-price">₹ 2,500.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Original Karungali Malai (108 Beads)', 1875);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 5: Panchamukhi Rudraksha Mala -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-5" data-shop-cat="rudraksha malas">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=650&q=85" alt="Panchamukhi Rudraksha Mala" class="product-img">
+              <span class="store-discount-badge">20% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Panchamukhi Rudraksha Japa Mala | Nepal Origin Silver Capped</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 1,850.00</span>
+                <span class="store-mrp-price">₹ 2,315.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Panchamukhi Rudraksha Japa Mala', 1850);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 6: Energized Brass Sri Yantra Meru Pyramid -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-6" data-shop-cat="yantras pyramids fengshui">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=650&q=85" alt="Sri Yantra Meru Pyramid" class="product-img">
+              <span class="store-discount-badge">28% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Energized Brass Sri Yantra Meru Pyramid – Vastu Harmony</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 2,160.00</span>
+                <span class="store-mrp-price">₹ 3,000.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Energized Brass Sri Yantra Meru Pyramid', 2160);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 7: Narmadeshwar Shiva Lingam & Gemstone Set -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-7" data-shop-cat="gemstones yantras">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=650&q=85" alt="Narmadeshwar Gemstone Set" class="product-img">
+              <span class="store-discount-badge">18% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Narmadeshwar Shiva Lingam &amp; Natural Energized Gemstone Set</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 1,640.00</span>
+                <span class="store-mrp-price">₹ 2,000.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Narmadeshwar Shiva Lingam & Gemstone Set', 1640);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+
+          <!-- Product 8: Nachiarkoil Pure Brass Diya & Conch Set -->
+          <div class="product-devotional-card store-product-card scroll-reveal stagger-8" data-shop-cat="rudraksha yantras">
+            <div class="store-img-frame">
+              <img src="https://images.unsplash.com/photo-1609358905581-e5382c09b533?auto=format&fit=crop&w=650&q=85" alt="Nachiarkoil Brass Diya & Conch Set" class="product-img">
+              <span class="store-discount-badge">22% OFF</span>
+            </div>
+            <div class="store-card-body">
+              <h3 class="store-product-title">Nachiarkoil Handcrafted Pure Brass Temple Deepam &amp; Conch Set</h3>
+              <div class="store-price-row">
+                <span class="store-sale-price">₹ 1,250.00</span>
+                <span class="store-mrp-price">₹ 1,600.00</span>
+              </div>
+              <button type="button" class="store-add-btn" onclick="addToCart('Nachiarkoil Brass Deepam & Conch Set', 1250);">
+                Add To Cart
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Next Arrow Button -->
+        <button id="products-scroll-btn" class="products-scroll-next-btn" title="Scroll More Products" onclick="scrollProductCards();">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="9 18 15 12 9 6"></polyline>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       06. SPIRITUAL TOURISM & PILGRIMAGE (Explore Sacred Destinations)
+       Matching the exact card design requested (White rounded card, 
+       image with gold pill tag, bold serif title, checklist, terracotta button)
+       ===================================================================== -->
+  <section id="spiritual-tourism" class="spiritual-tourism-section">
+    <div class="container">
+      <!-- All-in-One Spiritual Travel Platform (Adapted to Divine Bharat Temple-Arch Parchment UI) -->
+      <div class="travel-platform-block scroll-reveal">
+        <div class="section-header text-center">
+          <span class="section-badge">✨ SACRED TRAVEL ECOSYSTEM</span>
+          <h2 class="section-title">All-in-One Spiritual Travel Platform</h2>
+          <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+          <p class="section-subtitle">
+            Seamless sacred stays, guided Char Dham yatras, temple rituals, curated pilgrimage packages, and serene wellness retreats.
+          </p>
+        </div>
+
+        <div class="travel-platform-grid">
+          <!-- Pillar 1: Stays -->
+          <div class="travel-arch-card scroll-reveal stagger-1" onclick="openModal('pooja-modal', 'Sanctified Ashram & Temple Heritage Stay');">
+            <div class="travel-arch-frame">
+              <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" alt="Sanctified Stays" class="travel-arch-img">
+              <span class="travel-arch-icon" aria-hidden="true">🏡</span>
+            </div>
+            <h3 class="travel-arch-title">Stays</h3>
+            <p class="travel-arch-sub">Ashrams &amp; Temple Suites</p>
+            <div class="divine-ornament-line travel-arch-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <button type="button" class="travel-book-pill">
+              <span>Book Now</span>
+              <span class="travel-arrow-circle" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Pillar 2: Chardham Yatra -->
+          <div class="travel-arch-card scroll-reveal stagger-2" onclick="filterTourism('char-dham'); document.querySelector('.tourism-cards-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });">
+            <div class="travel-arch-frame">
+              <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=500&q=80" alt="Chardham Yatra" class="travel-arch-img">
+              <span class="travel-arch-icon" aria-hidden="true">🏔️</span>
+            </div>
+            <h3 class="travel-arch-title">Chardham Yatra</h3>
+            <p class="travel-arch-sub">Sacred Himalayan Circuit</p>
+            <div class="divine-ornament-line travel-arch-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <button type="button" class="travel-book-pill">
+              <span>Book Now</span>
+              <span class="travel-arrow-circle" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Pillar 3: Puja & Rituals -->
+          <div class="travel-arch-card scroll-reveal stagger-3" onclick="openModal('pooja-modal');">
+            <div class="travel-arch-frame">
+              <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=500&q=80" alt="Puja and Rituals" class="travel-arch-img">
+              <span class="travel-arch-icon" aria-hidden="true">🪔</span>
+            </div>
+            <h3 class="travel-arch-title">Puja &amp; Rituals</h3>
+            <p class="travel-arch-sub">Gotra Archana &amp; Homam</p>
+            <div class="divine-ornament-line travel-arch-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <button type="button" class="travel-book-pill">
+              <span>Book Now</span>
+              <span class="travel-arrow-circle" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Pillar 4: Travel Packages -->
+          <div class="travel-arch-card scroll-reveal stagger-4" onclick="filterTourism('all'); document.querySelector('.tourism-cards-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });">
+            <div class="travel-arch-frame">
+              <img src="https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=500&q=80" alt="Spiritual Travel Packages" class="travel-arch-img">
+              <span class="travel-arch-icon" aria-hidden="true">🛕</span>
+            </div>
+            <h3 class="travel-arch-title">Travel Packages</h3>
+            <p class="travel-arch-sub">Jyotirlingam &amp; Peethas</p>
+            <div class="divine-ornament-line travel-arch-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <button type="button" class="travel-book-pill">
+              <span>Book Now</span>
+              <span class="travel-arrow-circle" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Pillar 5: Wellness -->
+          <div class="travel-arch-card scroll-reveal stagger-5" onclick="filterTourism('yoga-retreats'); document.querySelector('.tourism-cards-grid')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });">
+            <div class="travel-arch-frame">
+              <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=80" alt="Spiritual Wellness Retreats" class="travel-arch-img">
+              <span class="travel-arch-icon" aria-hidden="true">🧘</span>
+            </div>
+            <h3 class="travel-arch-title">Wellness</h3>
+            <p class="travel-arch-sub">Yoga &amp; Dhyana Retreats</p>
+            <div class="divine-ornament-line travel-arch-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <button type="button" class="travel-book-pill">
+              <span>Book Now</span>
+              <span class="travel-arrow-circle" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Choose Your Pilgrimage Destination (Adapted to Divine Bharat Parchment & Saffron-Green UI) -->
+      <div class="section-header text-center scroll-reveal">
+        <span class="section-badge">✨ SPIRITUAL TOURISM &amp; PILGRIMAGE</span>
+        <h2 class="section-title">Choose Your Pilgrimage Destination</h2>
+        <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+        <p class="section-subtitle">
+          Discover Bharat’s most sacred Jyotirlingams, Char Dham Kshetras, and ancient temple towns with guided VIP darshan &amp; sanctified stays.
+        </p>
+        <a href="trips.html" class="product-see-all-link">Explore Full Trips &amp; Packages Page &rsaquo;</a>
+      </div>
+
+      <!-- State & Region Filter Pills -->
+      <div class="tourism-filter-pills">
+        <button type="button" class="tourism-filter-btn active" data-filter="popular" onclick="filterTourism('popular');">
+          <span>✨</span> Popular Destinations
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="uttarakhand" onclick="filterTourism('uttarakhand');">
+          <span>🏔️</span> Uttarakhand
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="uttar-pradesh" onclick="filterTourism('uttar-pradesh');">
+          <span>🛕</span> Uttar Pradesh
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="maharashtra" onclick="filterTourism('maharashtra');">
+          <span>🔱</span> Maharashtra
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="gujarat" onclick="filterTourism('gujarat');">
+          <span>🌊</span> Gujarat
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="tamil-nadu" onclick="filterTourism('tamil-nadu');">
+          <span>🪔</span> Tamil Nadu
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="andhra-pradesh" onclick="filterTourism('andhra-pradesh');">
+          <span>🌺</span> Andhra Pradesh
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="madhya-pradesh" onclick="filterTourism('madhya-pradesh');">
+          <span>🕉️</span> Madhya Pradesh
+        </button>
+        <button type="button" class="tourism-filter-btn" data-filter="odisha" onclick="filterTourism('odisha');">
+          <span>☸️</span> Odisha
+        </button>
+      </div>
+
+      <!-- Pilgrimage Destinations 4-Column Divine Bharat Parchment Grid -->
+      <div class="tourism-cards-grid pilgrimage-dest-grid">
+
+        <!-- 1. Srisailam — Andhra Pradesh -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-1" data-tourism-cat="popular andhra-pradesh jyotirlingam" onclick="openModal('pooja-modal', 'Srisailam — Mallikarjuna Jyotirlingam Pilgrimage');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=700&q=80" alt="Srisailam Temple, Andhra Pradesh" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Andhra Pradesh</span>
+            <span class="pilgrimage-kshetra-tag">Jyotirlingam &amp; Shakti Peetha</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Srisailam</h3>
+            <p class="pilgrimage-meta">Sri Mallikarjuna Swamy &amp; Bhramaramba Devi Sanctum</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Darshan • Stay • Pooja</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Dwarka — Gujarat -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-2" data-tourism-cat="popular gujarat char-dham" onclick="openModal('pooja-modal', 'Dwarka — Dwarkadhish Char Dham Yatra');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=700&q=80" alt="Dwarka Temple, Gujarat" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Gujarat</span>
+            <span class="pilgrimage-kshetra-tag">West Char Dham</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Dwarka</h3>
+            <p class="pilgrimage-meta">Dwarkadhish Jagat Mandir &amp; Nageshwar Jyotirlingam</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Darshan • Stay • Yatra</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Haridwar — Uttarakhand -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-3" data-tourism-cat="popular uttarakhand char-dham yoga-retreats" onclick="openModal('pooja-modal', 'Haridwar — Har Ki Pauri Ganga Aarti & Char Dham Gateway');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=80" alt="Haridwar Ganga Aarti, Uttarakhand" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Uttarakhand</span>
+            <span class="pilgrimage-kshetra-tag">Ganga Aarti &amp; Char Dham</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Haridwar</h3>
+            <p class="pilgrimage-meta">Har Ki Pauri Evening Aarti &amp; Himalayan Retreats</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Aarti • Ashram • Retreats</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Rameshwaram — Tamil Nadu -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-4" data-tourism-cat="popular tamil-nadu jyotirlingam char-dham" onclick="openModal('pooja-modal', 'Rameshwaram — Ramanathaswamy Jyotirlingam & 22 Theerthams');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1609358905581-e5382c09b533?auto=format&fit=crop&w=700&q=80" alt="Rameshwaram Temple, Tamil Nadu" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Tamil Nadu</span>
+            <span class="pilgrimage-kshetra-tag">South Char Dham</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Rameshwaram</h3>
+            <p class="pilgrimage-meta">Ramanathaswamy Jyotirlingam &amp; 22 Sacred Theerthams</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Theertham • Stay • Homam</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Jagannath Puri — Odisha -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-1" data-tourism-cat="popular odisha char-dham" onclick="openModal('pooja-modal', 'Jagannath Puri — East Char Dham Darshan & Mahaprasad');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=700&q=80" alt="Jagannath Puri, Odisha" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Odisha</span>
+            <span class="pilgrimage-kshetra-tag">East Char Dham</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Jagannath Puri</h3>
+            <p class="pilgrimage-meta">Shree Jagannath Mandir &amp; Sanctified Mahaprasad</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Darshan • Stay • Prasad</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. Somnath — Gujarat -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-2" data-tourism-cat="popular gujarat jyotirlingam" onclick="openModal('pooja-modal', 'Somnath — First Jyotirlingam Darshan & Rudrabhishekam');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=700&q=80" alt="Somnath Temple, Gujarat" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Gujarat</span>
+            <span class="pilgrimage-kshetra-tag">Aadi Jyotirlingam</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Somnath</h3>
+            <p class="pilgrimage-meta">First of 12 Jyotirlingams on the Prabhas Coast</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Aarti • Stay • Abhishek</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 7. Vrindavan / Mathura — Uttar Pradesh -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-3" data-tourism-cat="popular uttar-pradesh yoga-retreats" onclick="openModal('pooja-modal', 'Vrindavan & Mathura — Braj Dham Yatra');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=700&q=80" alt="Vrindavan and Mathura, Uttar Pradesh" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Uttar Pradesh</span>
+            <span class="pilgrimage-kshetra-tag">Braj Bhoomi Dham</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Vrindavan / Mathura</h3>
+            <p class="pilgrimage-meta">Banke Bihari, Prem Mandir &amp; Krishna Janmabhoomi</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Parikrama • Stay • Seva</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 8. Ujjain — Madhya Pradesh -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-4" data-tourism-cat="popular madhya-pradesh jyotirlingam" onclick="openModal('pooja-modal', 'Ujjain — Mahakaleshwar Jyotirlingam & Bhasma Aarti');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=700&q=80" alt="Ujjain Mahakaleshwar, Madhya Pradesh" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Madhya Pradesh</span>
+            <span class="pilgrimage-kshetra-tag">Mahakal Jyotirlingam</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Ujjain</h3>
+            <p class="pilgrimage-meta">Mahakaleshwar Bhasma Aarti &amp; Shipra Ghat Darshan</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">Bhasma Aarti • Stay</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 9. Trimbakeshwar & Shirdi — Maharashtra (Shown on Maharashtra filter) -->
+        <div class="tourism-dest-card pilgrimage-card scroll-reveal stagger-1" data-tourism-cat="maharashtra jyotirlingam" style="display: none;" onclick="openModal('pooja-modal', 'Trimbakeshwar Jyotirlingam & Shirdi Darshan');">
+          <div class="pilgrimage-img-box">
+            <img src="https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=700&q=80" alt="Trimbakeshwar and Shirdi, Maharashtra" class="dest-img">
+            <span class="pilgrimage-state-pill">📍 Maharashtra</span>
+            <span class="pilgrimage-kshetra-tag">Jyotirlingam &amp; Sai Dham</span>
+          </div>
+          <div class="pilgrimage-card-body">
+            <h3 class="pilgrimage-title">Trimbakeshwar / Shirdi</h3>
+            <p class="pilgrimage-meta">Trimbakeshwar Jyotirlingam &amp; Shirdi Samadhi Mandir</p>
+            <div class="divine-ornament-line pilgrimage-orn" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+            <div class="pilgrimage-card-footer">
+              <span class="pilgrimage-service-tag">VIP Darshan • Stay</span>
+              <span class="pilgrimage-arrow-btn" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- =====================================================================
+       VEDIC JOTHIDAM CONSULTATION & TICKET INTAKE PORTAL
+       Replaces generic expert list with a dedicated sacred Horoscope Intake 
+       portal: Name, DOB, Time, Phone/WhatsApp, Place of Birth, Optional Query.
+       Generates a real-time ticket for Asthana Astrologer & Backend Admin audit, 
+       delivering the comprehensive consecrated report directly to the devotee.
+       ===================================================================== -->
+  <section id="jothidam-portal" class="jothidam-portal-section">
+    <div class="container">
+      <!-- Consistent Centered Section Header -->
+      <div class="section-header text-center scroll-reveal">
+        <span class="section-badge">✨ वैदिक ज्योतिषम् • SACRED JOTHIDAM</span>
+        <h2 class="section-title">Personalized Vedic Jothidam &amp; Horoscope Guidance</h2>
+        <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+        <p class="section-subtitle">
+          Share your birth details to raise a ticket. Our astrologers prepare your chart and send the final Jothidam report to your WhatsApp.
+        </p>
+      </div>
+
+      <!-- Ultra-Simple Single Centered Parchment Card -->
+      <div class="jothidam-simple-card scroll-reveal">
+        <!-- Minimal 1-Line Step Indicator -->
+        <div class="jothidam-mini-steps" aria-label="Jothidam Ticket Steps">
+          <span class="mini-step active"><strong>1</strong> Submit Details</span>
+          <span class="mini-step-sep">→</span>
+          <span class="mini-step"><strong>2</strong> Ticket Raised</span>
+          <span class="mini-step-sep">→</span>
+          <span class="mini-step"><strong>3</strong> Astrologer &amp; Admin Review</span>
+          <span class="mini-step-sep">→</span>
+          <span class="mini-step"><strong>4</strong> WhatsApp Report</span>
+        </div>
+
+        <form id="jothidam-intake-form" onsubmit="submitJothidamTicket(event);">
+          <input type="hidden" id="jot-time-accuracy" value="exact">
+          <div class="jothidam-simple-grid">
+            <div class="jothidam-field-group">
+              <label class="jothidam-label" for="jot-name">Full Name <span class="req-star">*</span></label>
+              <input type="text" id="jot-name" class="jothidam-input" placeholder="Your full name" required>
+            </div>
+
+            <div class="jothidam-field-group">
+              <label class="jothidam-label" for="jot-phone">WhatsApp Number <span class="req-star">*</span></label>
+              <div class="phone-input-wrap">
+                <span class="country-prefix">+91</span>
+                <input type="tel" id="jot-phone" class="jothidam-input phone-field" placeholder="98765 43210" pattern="[0-9]{10}" title="Please enter a valid 10-digit mobile number" required>
+              </div>
+            </div>
+
+            <div class="jothidam-field-group">
+              <label class="jothidam-label" for="jot-dob">Date of Birth <span class="req-star">*</span></label>
+              <input type="date" id="jot-dob" class="jothidam-input" required>
+            </div>
+
+            <div class="jothidam-field-group">
+              <label class="jothidam-label" for="jot-time">Time of Birth <span class="req-star">*</span></label>
+              <input type="time" id="jot-time" class="jothidam-input" required>
+            </div>
+
+            <div class="jothidam-field-group">
+              <label class="jothidam-label" for="jot-place">Place of Birth <span class="req-star">*</span></label>
+              <input type="text" id="jot-place" class="jothidam-input" placeholder="City, State (e.g. Madurai, TN)" required>
+            </div>
+
+            <div class="jothidam-field-group">
+              <label class="jothidam-label">Report Language <span class="req-star">*</span></label>
+              <div class="language-pill-options">
+                <label class="lang-option">
+                  <input type="radio" name="jot-lang" value="Tamil" checked>
+                  <span class="lang-pill">தமிழ்</span>
+                </label>
+                <label class="lang-option">
+                  <input type="radio" name="jot-lang" value="English">
+                  <span class="lang-pill">English</span>
+                </label>
+                <label class="lang-option">
+                  <input type="radio" name="jot-lang" value="Hindi">
+                  <span class="lang-pill">हिन्दी</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="jothidam-field-group full-width">
+              <label class="jothidam-label" for="jot-desc">Description <span class="optional-pill">Optional</span></label>
+              <textarea id="jot-desc" class="jothidam-textarea" rows="2" placeholder="Any specific question (career, marriage, health, remedies)..."></textarea>
+            </div>
+          </div>
+
+          <button type="submit" class="jothidam-submit-btn jothidam-simple-submit" id="jot-submit-btn">
+            <span>🪔</span> Raise Jothidam Ticket
+          </button>
+        </form>
+
+        <!-- Discreet Inline Ticket Tracker -->
+        <div class="jothidam-simple-tracker">
+          <span class="simple-tracker-label">Have a ticket ID?</span>
+          <input type="text" id="track-ticket-input" placeholder="e.g. SAN-JOT-78420" class="simple-tracker-input">
+          <button type="button" class="simple-tracker-btn" onclick="trackExistingTicket();">Track</button>
+        </div>
+        <div id="quick-ticket-status-box" style="display: none;" class="simple-ticket-status"></div>
+      </div>
+    </div>
+  </section>
+
+<!-- =====================================================================
+       05. "EVERYTHING YOU NEED FOR YOUR SPIRITUAL JOURNEY, ALL IN ONE PLACE"
+       Deep Forest Green Background (#143F29) with 6 Feature Cards
+       Matching the Figma Design Exactly with Brand Colors & Typography
+       ===================================================================== -->
+  <section class="value-prop-section">
+    <div class="container">
+      <div class="section-header section-header-dark text-center scroll-reveal">
+        <span class="section-badge section-badge-dark">✨ WHY DIVINE BHARAT</span>
+        <h2 class="section-title section-title-light">
+          Everything you need for your spiritual journey,<br>all in one place.
+        </h2>
+        <div class="divine-ornament-line section-ornament section-ornament-light" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+      </div>
+
+      <div class="value-features-grid">
+        <!-- Feature 1: All-in-One Platform -->
+        <div class="value-feature-card scroll-reveal stagger-1">
+          <div class="feature-icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 17 12 22 22 17"></polyline>
+              <polyline points="2 12 12 17 22 12"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">All-in-One Platform</h3>
+          <p class="feature-card-desc">Multiple spiritual services and experiences under one roof.</p>
+        </div>
+
+        <!-- Feature 2: Verified Experts -->
+        <div class="value-feature-card scroll-reveal stagger-2">
+          <div class="feature-icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <polyline points="9 12 11 14 15 10"></polyline>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Verified Experts</h3>
+          <p class="feature-card-desc">Connect with practitioners whose credentials and profiles are reviewed.</p>
+        </div>
+
+        <!-- Feature 3: Traditional Wisdom -->
+        <div class="value-feature-card scroll-reveal stagger-3">
+          <div class="feature-icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Traditional Wisdom</h3>
+          <p class="feature-card-desc">Explore India's spiritual knowledge, culture and heritage.</p>
+        </div>
+
+        <!-- Feature 4: Personalised Guidance -->
+        <div class="value-feature-card scroll-reveal stagger-4">
+          <div class="feature-icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Personalised Guidance</h3>
+          <p class="feature-card-desc">Find services and consultations suited to your needs.</p>
+        </div>
+
+        <!-- Feature 5: Holistic Growth -->
+        <div class="value-feature-card scroll-reveal stagger-5">
+          <div class="feature-icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"></polygon>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Holistic Growth</h3>
+          <p class="feature-card-desc">Support your spiritual, personal and lifestyle journey.</p>
+        </div>
+
+        <!-- Feature 6: Accessible Everywhere -->
+        <div class="value-feature-card scroll-reveal stagger-6">
+          <div class="feature-icon-badge">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+          </div>
+          <h3 class="feature-card-title">Accessible Everywhere</h3>
+          <p class="feature-card-desc">Explore knowledge, services and experiences from anywhere.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       07. MOST ASKED QUESTIONS (DIVINE BHARAT FAQ ACCORDION)
+       Consistent Centered Header & Warm Parchment Saffron-Gold Accordion
+       ===================================================================== -->
+  <section id="faq-section" class="divine-faq-section">
+    <div class="container">
+      <div class="section-header text-center scroll-reveal">
+        <span class="section-badge">✨ DEVOTEE GUIDANCE &amp; FAQ</span>
+        <h2 class="section-title">Most Asked Questions</h2>
+        <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+        <p class="section-subtitle">
+          Clear answers about Divine Bharat’s Vedic Jothidam ticketing, temple rituals, sacred pilgrimages, and authentic devotional store.
+        </p>
+      </div>
+
+      <div class="divine-faq-list">
+        <!-- FAQ 1 -->
+        <div class="divine-faq-item open scroll-reveal stagger-1">
+          <button type="button" class="divine-faq-trigger" aria-expanded="true" onclick="toggleFaqItem(this);">
+            <span class="faq-q-text">What all services are available on Divine Bharat?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="divine-faq-panel">
+            <div class="divine-faq-answer">
+              Divine Bharat unites 18 sacred Sanatana verticals under one roof — including ticket-tracked Vedic Jothidam &amp; horoscope guidance, remote Temple Poojas &amp; doorstep sanctified Prasad, curated Pilgrimages (Char Dham, 12 Jyotirlingams, Shakti Peethas), sanctified Stays, Siddha &amp; Ayurvedha wellness, Sound/Pranic/Reiki healing, Divine Store essentials, Divine FM, Spiritual Music, and transparent Donation &amp; Seva.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 2 -->
+        <div class="divine-faq-item scroll-reveal stagger-2">
+          <button type="button" class="divine-faq-trigger" aria-expanded="false" onclick="toggleFaqItem(this);">
+            <span class="faq-q-text">How does the Vedic Jothidam ticket &amp; report delivery work?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="divine-faq-panel">
+            <div class="divine-faq-answer">
+              Simply enter your Name, Date of Birth, Birth Time, WhatsApp number, and Place of Birth in our Vedic Jothidam Portal. A unique tracking ticket (e.g., <strong>SAN-JOT-XXXXX</strong>) is generated instantly. Our Asthana Astrologers compute your 12-Bhava Kundali, Navamsa &amp; Dasa-Bhukti, our backend admin team audits the remedies, and your consecrated PDF report is delivered directly to your WhatsApp within 24–48 hours.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 3 -->
+        <div class="divine-faq-item scroll-reveal stagger-3">
+          <button type="button" class="divine-faq-trigger" aria-expanded="false" onclick="toggleFaqItem(this);">
+            <span class="faq-q-text">Why should I book Temple Poojas, Stays &amp; Pilgrimages through Divine Bharat?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="divine-faq-panel">
+            <div class="divine-faq-answer">
+              We partner directly with verified hereditary temple Archakas, vetted ashram/heritage stays, and experienced Kshetra Purohits across India. Every booking includes authentic Gotra &amp; Nakshatra sankalpam, transparent pricing with zero hidden fees, sanctified prasad dispatch, and dedicated devotee helpline assistance.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 4 -->
+        <div class="divine-faq-item scroll-reveal stagger-4">
+          <button type="button" class="divine-faq-trigger" aria-expanded="false" onclick="toggleFaqItem(this);">
+            <span class="faq-q-text">Why is advance booking recommended for Char Dham, Jyotirlingam &amp; Special Pujas?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="divine-faq-panel">
+            <div class="divine-faq-answer">
+              Auspicious dates such as Pournami, Ekadashi, Pradosham, Bhasma Aarti at Ujjain, and peak Char Dham yatra seasons have limited sanctum darshan passes and nearby ashram rooms. Booking ahead ensures confirmed VIP darshan coordination, preferred archana timings, and peaceful stays close to the temple.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 5 -->
+        <div class="divine-faq-item scroll-reveal stagger-5">
+          <button type="button" class="divine-faq-trigger" aria-expanded="false" onclick="toggleFaqItem(this);">
+            <span class="faq-q-text">Are Divine Store products like Karungali, Rudraksha &amp; Puja Kits authentic?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="divine-faq-panel">
+            <div class="divine-faq-answer">
+              Yes. All Karungali malas, Nepal-origin Rudraksha beads, Brass Sri Yantras, and Satyanarayan Puja Kits are 100% genuine, lab-certified where applicable, crafted by traditional artisans, and ritually energized before being carefully packaged and shipped to your home.
+            </div>
+          </div>
+        </div>
+
+        <!-- FAQ 6 -->
+        <div class="divine-faq-item scroll-reveal stagger-6">
+          <button type="button" class="divine-faq-trigger" aria-expanded="false" onclick="toggleFaqItem(this);">
+            <span class="faq-q-text">Is my birth chart data and Gotra information kept completely confidential?</span>
+            <span class="faq-chevron" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </span>
+          </button>
+          <div class="divine-faq-panel">
+            <div class="divine-faq-answer">
+              Absolutely. Under Divine Bharat’s Sacred Privacy &amp; Gotra Protection Charter, all birth details, phone numbers, and family sankalpam records are strictly encrypted and accessed solely by your assigned Asthana Astrologer and temple Archaka — never sold or shared with third parties.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       08. ROYAL DIVINE BHARAT SACRED FOOTER
+       Deep Temple Forest Green (#0E4D3B), Saffron-Gold Accents (#F29F3D),
+       Daily Panchangam Alerts Strip, 4-Column Ecosystem Links & Trust Bar
+       ===================================================================== -->
+  <footer class="divine-footer">
+    <div class="divine-footer-top-border" aria-hidden="true">
+      <span class="footer-border-diamond">◆</span>
+    </div>
+
+    <div class="container">
+      <!-- Sacred Daily Panchangam & Muhurtham Alerts Bar -->
+      <div class="footer-newsletter-banner scroll-reveal">
+        <div class="footer-news-text">
+          <span class="footer-news-eyebrow">✨ DAILY SANATANA ALERTS</span>
+          <h3 class="footer-news-title">Receive Daily Panchangam, Muhurtham &amp; Temple Utsav Blessings</h3>
+          <p class="footer-news-sub">Join 50,000+ devotees receiving auspicious Nalla Neram, Ekadashi reminders &amp; sacred festival guides.</p>
+        </div>
+        <form class="footer-news-form" onsubmit="event.preventDefault(); playTempleBell(); showToast('🪔 Namaste! You are subscribed to Divine Bharat Daily Panchangam alerts.'); this.reset();">
+          <input type="text" class="footer-news-input" placeholder="Enter WhatsApp number or email..." required>
+          <button type="submit" class="footer-news-btn">
+            <span>🪔</span> Subscribe
+          </button>
+        </form>
+      </div>
+
+      <!-- Main 4-Column Footer Grid -->
+      <div class="divine-footer-grid">
+        <!-- Column 1: Divine Bharat Brand & Contact -->
+        <div class="footer-brand-col">
+          <a href="#home" class="footer-brand-lockup">
+            <svg class="footer-lotus-svg" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M55 4 C58 10 60 14 55 19 C50 14 52 10 55 4Z" fill="#F29F3D"/>
+              <path d="M53 64 C32 62 18 48 12 31 C24 32 36 42 44 56 Z" fill="#E0630F"/>
+              <path d="M57 64 C78 62 92 48 98 31 C86 32 74 42 66 56 Z" fill="#E0630F"/>
+              <path d="M54 62 C36 52 29 34 32 18 C42 25 49 38 54 54 Z" fill="#F29F3D" opacity="0.92"/>
+              <path d="M56 62 C74 52 81 34 78 18 C68 25 61 38 56 54 Z" fill="#F29F3D" opacity="0.92"/>
+              <text x="55" y="54" text-anchor="middle" font-family="serif" font-weight="900" font-size="35" fill="#FFF8EC" stroke="#093528" stroke-width="1.2" paint-order="stroke">ॐ</text>
+              <path d="M54 68 C39 67 27 61 20 55 C28 69 40 75 54 74 Z" fill="#86EFAC" opacity="0.8"/>
+              <path d="M56 68 C71 67 83 61 90 55 C82 69 70 75 56 74 Z" fill="#86EFAC" opacity="0.8"/>
+              <circle cx="55" cy="80" r="2.6" fill="#F29F3D"/>
+            </svg>
+            <div>
+              <span class="footer-brand-name">DIVINE BHARAT</span>
+              <span class="footer-brand-tagline">Sanatana · Wellness · Heritage</span>
+            </div>
+          </a>
+          <p class="footer-brand-desc">
+            A unified Sanatana Dharma digital ecosystem connecting Bharat through authentic Vedic Jothidam, sanctified temple rituals, sacred pilgrimages, Siddha wellness, and living heritage.
+          </p>
+          <div class="footer-contact-list">
+            <a href="tel:18007268292" class="footer-contact-item"><span>📞</span> Helpline: 1800-SANVAYA (Toll Free)</a>
+            <a href="mailto:namaste@divinebharat.in" class="footer-contact-item"><span>✉️</span> namaste@divinebharat.in</a>
+            <span class="footer-contact-item"><span>📍</span> Rooted in Tamil Nadu • Serving All Bharat</span>
+          </div>
+        </div>
+
+        <!-- Column 2: Sacred Verticals -->
+        <div class="footer-links-col">
+          <h4 class="footer-col-heading">Sacred Verticals</h4>
+          <ul class="footer-link-list">
+            <li><a href="#jothidam-portal">Astrology &amp; Vedic Jothidam</a></li>
+            <li><a href="#spiritual-tourism">Temple Tour &amp; Pilgrimage</a></li>
+            <li><a href="#devotional-products">Divine Store &amp; Puja Kits</a></li>
+            <li><a href="#explore-categories" onclick="openCategoryDetail('siddha-ayurvedha');">Siddha &amp; Ayurvedha</a></li>
+            <li><a href="#explore-categories" onclick="openCategoryDetail('sound-healing');">Sound, Pranic &amp; Reiki Healing</a></li>
+            <li><a href="#explore-categories" onclick="openCategoryDetail('divine-fm');">Divine FM &amp; Spiritual Music</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 3: Pilgrimages & Store -->
+        <div class="footer-links-col">
+          <h4 class="footer-col-heading">Pilgrimages &amp; Store</h4>
+          <ul class="footer-link-list">
+            <li><a href="#spiritual-tourism" onclick="filterTourism('andhra-pradesh');">Srisailam &amp; South Kshetras</a></li>
+            <li><a href="#spiritual-tourism" onclick="filterTourism('gujarat');">Dwarka &amp; Somnath Dham</a></li>
+            <li><a href="#spiritual-tourism" onclick="filterTourism('uttarakhand');">Haridwar &amp; Char Dham Yatra</a></li>
+            <li><a href="#spiritual-tourism" onclick="filterTourism('tamil-nadu');">Rameshwaram &amp; Chola Temples</a></li>
+            <li><a href="#devotional-products">Yantras, Rudraksha &amp; Karungali</a></li>
+            <li><a href="#explore-categories" onclick="openCategoryDetail('donation-seva');">Donation &amp; Annadanam Seva</a></li>
+          </ul>
+        </div>
+
+        <!-- Column 4: Devotee Services & Trust -->
+        <div class="footer-links-col">
+          <h4 class="footer-col-heading">Devotee Services</h4>
+          <ul class="footer-link-list">
+            <li><a href="#jothidam-portal">Raise &amp; Track Jothidam Ticket</a></li>
+            <li><a href="#pooja" onclick="event.preventDefault(); openModal('pooja-modal');">Book Temple Archana &amp; Prasad</a></li>
+            <li><a href="#partner" onclick="event.preventDefault(); openLoginModal('partner');">Partner &amp; Astrologer Network</a></li>
+            <li><a href="#login" onclick="event.preventDefault(); openLoginModal('devotee');">Devotee Account Login</a></li>
+          </ul>
+          <div class="footer-trust-badges">
+            <span class="footer-trust-pill">🔒 100% Gotra Privacy</span>
+            <span class="footer-trust-pill">✓ Verified Vedic Scholars</span>
+            <span class="footer-trust-pill">🪔 Sanctified Doorstep Prasad</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Sacred Copyright & Quick Ambience Controls -->
+      <div class="divine-footer-bottom">
+        <p class="footer-copy">
+          © 2026 <strong>DIVINE BHARAT</strong> • SANVAYA Spiritual Ecosystem. Preserving Sanatana Heritage Across Bharat.
+        </p>
+        <div class="footer-quick-controls">
+          <button type="button" class="footer-ctrl-btn" onclick="toggleSpiritualMode();">✨ Spiritual Mode</button>
+          <button type="button" class="footer-ctrl-btn" onclick="playTempleBell();">🔔 Temple Bell</button>
+          <button type="button" class="footer-ctrl-btn" onclick="toggleOmChant();">🕉️ 432Hz Om</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       MODALS: Pooja Booking, Astrologer Consultation & Booking Receipts
+       ===================================================================== -->
+
+  <!-- Floating Back to Top Button -->
+  <button id="scroll-to-top-btn" class="scroll-to-top-fab" title="Scroll to Top of Sacred Portal" onclick="window.scrollTo({top: 0, behavior: 'smooth'});">
+    <span>🪔</span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <!-- 1. Pooja Booking Modal -->
+  <div id="pooja-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeModal('pooja-modal')">&times;</button>
+      <div style="font-size: 0.8rem; font-weight:700; color:var(--saffron-primary); text-transform:uppercase; margin-bottom: 0.25rem;">
+        Sacred Sankalpam
+      </div>
+      <h3 style="font-size: 1.5rem; color:var(--gold-primary); margin-bottom: 1.25rem;" data-i18n="modal_pooja_title">
+        Book Temple Archana & Sanctified Prasad
+      </h3>
+
+      <form id="pooja-booking-form">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Select Temple & Deity</label>
+          <select id="pooja-temple-select" class="form-control" required>
+            <option value="Thanjavur Brihadeeswarar Temple — Maha Rudrabhishekam">Thanjavur Brihadeeswarar Temple (Peruvudaiyar)</option>
+            <option value="Madurai Meenakshi Amman Temple — Swayamvara Parvathi Pooja">Madurai Meenakshi Amman Temple</option>
+            <option value="Rameswaram Ramanathaswamy — Pitri Shanti & Archana">Rameswaram Ramanathaswamy (Sethu Jyotirlingam)</option>
+            <option value="Tiruchendur Subramanya Swamy — Shatru Samhara Trishati">Tiruchendur Murugan Seashore Temple</option>
+            <option value="Tiruvannamalai Arunachaleswarar — Deeparadhana">Tiruvannamalai Arunachaleswarar (Agni Sthalam)</option>
+            <option value="Chidambaram Natarajar — Rahasya Archana">Chidambaram Nataraja Temple (Aakash Sthalam)</option>
+            <option value="Kumbakonam Navagraha Sthalams — Planetary Shanti">Kumbakonam Navagraha Sthalams (9 Temples)</option>
+          </select>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Devotee Full Name</label>
+            <input type="text" id="pooja-devotee-name" class="form-control" placeholder="e.g. Vignesh" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Gotra (கோத்திரம்)</label>
+            <input type="text" id="pooja-gotra" class="form-control" placeholder="e.g. Shiva / Kashyapa / Bharadwaja" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Nakshatra & Pada</label>
+            <input type="text" id="pooja-nakshatra" class="form-control" placeholder="e.g. Rohini - Pada 2" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Rasi (ராசி)</label>
+            <input type="text" id="pooja-rasi" class="form-control" placeholder="e.g. Rishabham" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Sankalpam Intention / Prayer</label>
+          <input type="text" id="pooja-sankalpam-text" class="form-control" placeholder="e.g. Career elevation, family wellbeing & longevity">
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.5rem;">
+          <label class="form-label">Prasad Delivery Shipping Address</label>
+          <textarea id="pooja-address" class="form-control" rows="2" placeholder="Complete postal address with Pincode for sacred Vibhuti & Prasad box dispatch" required></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          <span>🪔</span> Confirm Divine Booking & Sankalpam (₹751)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Astrologer Consultation Modal -->
+  <div id="astrologer-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeModal('astrologer-modal')">&times;</button>
+      <div style="font-size: 0.8rem; font-weight:700; color:var(--saffron-primary); text-transform:uppercase; margin-bottom: 0.25rem;">
+        Vedic Consultation
+      </div>
+      <h3 style="font-size: 1.5rem; color:var(--gold-primary); margin-bottom: 1.25rem;" data-i18n="modal_astrologer_title">
+        Book Astrologer Consultation
+      </h3>
+
+      <form id="astro-booking-form">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Preferred Consultation Type</label>
+          <select id="astro-service-type" class="form-control">
+            <option>Comprehensive Kundali & Dasa Bhukti Analysis</option>
+            <option>Vaitheeswaran Koil Nadi Astrology Reading</option>
+            <option>Prasanna Jothidam (Immediate Question)</option>
+            <option>Tamil Panchapatchi Biorhythm Optimization</option>
+            <option>Marriage Horoscope & 10 Porutham Compatibility</option>
+            <option>Vastu Shastra Home Energy Audit</option>
+          </select>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 1rem;">
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input type="text" class="form-control" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp Mobile Number</label>
+            <input type="tel" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label class="form-label">Specific Questions / Notes for Astrologer</label>
+          <textarea id="astro-notes" class="form-control" rows="3" placeholder="Enter specific questions regarding career, marriage, health, or spiritual growth..."></textarea>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          <span>⭐</span> Confirm Astrologer Slot Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Certified Priest Discovery Modal -->
+  <div id="priest-modal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close-btn" onclick="closeModal('priest-modal')">&times;</button>
+      <div style="font-size: 0.8rem; font-weight:700; color:var(--saffron-primary); text-transform:uppercase; margin-bottom: 0.25rem;">
+        Vedic Vadhyar Network
+      </div>
+      <h3 style="font-size: 1.5rem; color:var(--gold-primary); margin-bottom: 1.25rem;">
+        Book Certified Vedic Priest at Your Home
+      </h3>
+
+      <div style="display:flex; flex-direction:column; gap: 1rem; margin-bottom: 1.5rem;">
+        <div style="padding: 1rem; background: rgba(217,119,6,0.08); border: 1px solid var(--border-sacred); border-radius: 12px;">
+          <h4 style="font-weight:700; color:var(--gold-primary);">Ganapathi & Navagraha Homam Package</h4>
+          <p style="font-size: 0.85rem; color:var(--text-secondary);">Includes 2 certified Vedic priests, sacred samidhas, homam kundam setup, and complete pooja samagri.</p>
+        </div>
+        <div style="padding: 1rem; background: rgba(217,119,6,0.08); border: 1px solid var(--border-sacred); border-radius: 12px;">
+          <h4 style="font-weight:700; color:var(--gold-primary);">Grihapravesham (House Warming) Shanti</h4>
+          <p style="font-size: 0.85rem; color:var(--text-secondary);">Go-Pooja, Vastu Homam, Punyahavachanam, and Lakshmi Kuberar invocations for peaceful dwelling.</p>
+        </div>
+      </div>
+
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="closeModal('priest-modal'); showToast('Priest scheduling representative will call you within 15 minutes.');">
+        Request Priest Schedule Call
+      </button>
+    </div>
+  </div>
+
+  <!-- 4. Booking Receipt Modal -->
+  <div id="booking-receipt-modal" class="modal-overlay">
+    <div class="modal-card" style="text-align: center;">
+      <button class="modal-close-btn" onclick="closeModal('booking-receipt-modal')">&times;</button>
+      <div style="font-size: 3rem; margin-bottom: 0.5rem;">🪔</div>
+      <h3 style="font-size: 1.6rem; color: var(--gold-primary); margin-bottom: 0.5rem;">
+        Sacred Sankalpam Confirmed
+      </h3>
+      <p style="font-size: 0.92rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+        Your pooja has been scheduled with the temple archakas. May the blessings of the Divine grace your family.
+      </p>
+
+      <div style="background: rgba(217, 119, 6, 0.08); border: 1px dashed var(--gold-primary); border-radius: 16px; padding: 1.25rem; text-align: left; font-size: 0.88rem; margin-bottom: 1.5rem; line-height: 1.7;">
+        <div><strong>Booking ID:</strong> <span id="receipt-booking-id" style="color:var(--saffron-primary); font-weight:700;">SNV-849201</span></div>
+        <div><strong>Temple:</strong> <span id="receipt-temple">Thanjavur Brihadeeswarar</span></div>
+        <div><strong>Devotee:</strong> <span id="receipt-devotee">Vignesh Ramanathan</span></div>
+        <div><strong>Sankalpam:</strong> <span id="receipt-sankalpam">Health & Prosperity</span></div>
+        <div><strong>Prasad Status:</strong> <span style="color:#16A34A; font-weight:700;">Packaged with Vibhuti & Kumkum (Dispatches via India Post)</span></div>
+      </div>
+
+      <button class="btn-primary" style="width: 100%; justify-content: center;" onclick="closeModal('booking-receipt-modal')">
+        Download Divine Receipt (PDF)
+      </button>
+    </div>
+  </div>
+
+  <!-- 5. Login / Register Modal (Devotee & Partner Access) -->
+  <div id="login-modal" class="login-modal-overlay">
+    <div class="login-modal-card">
+      <button class="login-modal-close" onclick="closeLoginModal();">&times;</button>
+      <div style="font-size: 0.8rem; font-weight: 700; color: var(--secondary-default); text-transform: uppercase; margin-bottom: 0.35rem;">
+        Divine Access
+      </div>
+      <h3 style="font-size: 1.5rem; color: var(--primary-default); margin-bottom: 1.25rem;">
+        Welcome to SANVAYA
+      </h3>
+
+      <div class="login-modal-tabs">
+        <button class="login-tab-btn active" data-tab="devotee" onclick="switchLoginTab('devotee');">Devotee Login</button>
+        <button class="login-tab-btn" data-tab="partner" onclick="switchLoginTab('partner');">Partner / Expert</button>
+      </div>
+
+      <!-- Devotee Form -->
+      <form id="devotee-login-form" onsubmit="event.preventDefault(); closeLoginModal(); showToast('🙏 Welcome back, Devotee! Logged in successfully.');">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Mobile Number / WhatsApp</label>
+          <input type="tel" class="form-control" placeholder="+91 98765 43210" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label class="form-label">Full Name</label>
+          <input type="text" class="form-control" placeholder="e.g. Vignesh Ramanathan">
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          <span>🪔</span> Request Sacred OTP
+        </button>
+        <p style="font-size: 0.75rem; color: var(--text-secondary); text-align: center; margin-top: 0.85rem;">
+          By continuing, you agree to SANVAYA's sacred privacy & Gotra protection charter.
+        </p>
+      </form>
+
+      <!-- Partner Form -->
+      <form id="partner-login-form" style="display: none;" onsubmit="event.preventDefault(); closeLoginModal(); showToast('✨ Astrologer / Priest credentials verified.');">
+        <div class="form-group" style="margin-bottom: 1rem;">
+          <label class="form-label">Partner Registration ID / Email</label>
+          <input type="text" class="form-control" placeholder="partner@sanvaya.in" required>
+        </div>
+        <div class="form-group" style="margin-bottom: 1.25rem;">
+          <label class="form-label">Password / Security Key</label>
+          <input type="password" class="form-control" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          <span>☸️</span> Access Partner Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Devotional Products Cart Modal -->
+  <div id="cart-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 520px;">
+      <button class="modal-close-btn" onclick="closeCartModal();">&times;</button>
+      <div style="font-size: 0.8rem; font-weight: 700; color: var(--secondary-default); text-transform: uppercase; margin-bottom: 0.35rem; display: flex; align-items: center; gap: 0.4rem;">
+        <span>🛒</span> Sacred Devotional Cart
+      </div>
+      <h3 style="font-size: 1.5rem; color: var(--primary-default); margin-bottom: 1.25rem;">
+        Your Selected Pujas & Essentials
+      </h3>
+
+      <!-- Cart Items List Container -->
+      <div id="cart-modal-items" style="max-height: 280px; overflow-y: auto; margin-bottom: 1.25rem; padding-right: 0.35rem;">
+        <!-- Populated via app.js -->
+      </div>
+
+      <!-- Cart Summary Block -->
+      <div id="cart-modal-summary" style="background: var(--neutral-alternate); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.15rem; margin-bottom: 1.25rem; font-size: 0.9rem;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem; color: var(--text-secondary);">
+          <span>Subtotal</span>
+          <span id="cart-subtotal-val" style="font-weight: 700; color: var(--text-primary);">₹0</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-bottom: 0.4rem; color: var(--text-secondary);">
+          <span>Temple Packaging & Sanctification</span>
+          <span style="color: #16A34A; font-weight: 600;">FREE</span>
+        </div>
+        <div style="display: flex; justify-content: space-between; padding-top: 0.6rem; border-top: 1px dashed var(--border-subtle); font-size: 1.15rem; font-weight: 800; color: var(--primary-default);">
+          <span>Total Payable</span>
+          <span id="cart-total-val" style="color: var(--secondary-default);">₹0</span>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display: flex; gap: 0.75rem;">
+        <button class="btn-primary" style="flex: 2; justify-content: center;" onclick="proceedToCheckout();">
+          <span>🛍️</span> Complete Sacred Booking
+        </button>
+        <button class="btn-outline" style="flex: 1; justify-content: center;" onclick="clearDevotionalCart();">
+          Clear
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Jothidam Ticket Confirmation Modal -->
+  <div id="jothidam-ticket-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 620px; border-color: var(--secondary-default);">
+      <button class="modal-close-btn" onclick="closeJothidamTicketModal();">&times;</button>
+      
+      <div style="text-align: center; margin-bottom: 1.25rem;">
+        <div style="font-size: 2.8rem; margin-bottom: 0.35rem; animation: floatDiya 3s ease-in-out infinite;">🪔</div>
+        <div style="font-size: 0.8rem; font-weight: 700; color: var(--secondary-default); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.25rem;">
+          वैदिक ज्योतिषम् • TICKET GENERATED
+        </div>
+        <h3 style="font-size: 1.6rem; color: var(--primary-default); margin-bottom: 0.35rem;">
+          Jothidam Ticket Raised Successfully
+        </h3>
+        <p style="font-size: 0.88rem; color: var(--text-secondary); max-width: 460px; margin: 0 auto;">
+          Your birth coordinates have been encrypted and queued for Asthana Astrologer calculation and backend administrative review.
+        </p>
+      </div>
+
+      <!-- Ticket Badge & Copy Block -->
+      <div style="background: linear-gradient(135deg, rgba(20, 63, 41, 0.06), rgba(185, 83, 30, 0.08)); border: 1.5px dashed var(--secondary-default); border-radius: 16px; padding: 1.15rem 1.35rem; margin-bottom: 1.25rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem;">
+        <div>
+          <div style="font-size: 0.75rem; text-transform: uppercase; font-weight: 700; color: var(--text-secondary);">Your Sacred Ticket ID</div>
+          <div id="modal-ticket-id" style="font-family: var(--font-serif); font-size: 1.45rem; font-weight: 800; color: var(--secondary-default); letter-spacing: 0.05em;">SAN-JOT-78420</div>
+        </div>
+        <div style="display: flex; gap: 0.5rem; align-items: center;">
+          <span style="display: inline-flex; align-items: center; gap: 0.35rem; background: #DCFCE7; color: #15803D; font-size: 0.76rem; font-weight: 700; padding: 0.35rem 0.75rem; border-radius: 9999px;">
+            <span style="width: 8px; height: 8px; border-radius: 50%; background: #16A34A; display: inline-block;"></span> Active in Queue
+          </span>
+          <button type="button" class="btn-outline" style="padding: 0.38rem 0.85rem; font-size: 0.78rem;" onclick="copyTicketNumber();">
+            Copy ID
+          </button>
+        </div>
+      </div>
+
+      <!-- 4-Stage Stepper Preview -->
+      <div style="background: var(--neutral-alternate); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1rem 1.25rem; margin-bottom: 1.25rem;">
+        <div style="font-size: 0.76rem; font-weight: 700; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 0.85rem;">Lifecycle Progress</div>
+        <div style="display: flex; justify-content: space-between; position: relative;">
+          <div style="text-align: center; flex: 1;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: #16A34A; color: #fff; font-weight: 700; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.3rem;">✓</div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: var(--primary-default);">Logged</div>
+          </div>
+          <div style="text-align: center; flex: 1;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: #B9531E; color: #fff; font-weight: 700; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.3rem;">02</div>
+            <div style="font-size: 0.72rem; font-weight: 700; color: #B9531E;">Astrologer</div>
+          </div>
+          <div style="text-align: center; flex: 1;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--border-subtle); color: var(--text-secondary); font-weight: 700; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.3rem;">03</div>
+            <div style="font-size: 0.72rem; font-weight: 600; color: var(--text-secondary);">Admin Audit</div>
+          </div>
+          <div style="text-align: center; flex: 1;">
+            <div style="width: 28px; height: 28px; border-radius: 50%; background: var(--border-subtle); color: var(--text-secondary); font-weight: 700; font-size: 0.78rem; display: flex; align-items: center; justify-content: center; margin: 0 auto 0.3rem;">04</div>
+            <div style="font-size: 0.72rem; font-weight: 600; color: var(--text-secondary);">WhatsApp Send</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Devotee Details Summary Grid -->
+      <div id="modal-ticket-details" style="font-size: 0.85rem; line-height: 1.8; color: var(--text-primary); margin-bottom: 1.25rem; background: #FFFFFF; border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem 1.15rem;">
+        <!-- Filled dynamically by JavaScript -->
+      </div>
+
+      <!-- Notice & Dispatch Target -->
+      <div style="font-size: 0.82rem; color: #15803D; background: #F0FDF4; border: 1px solid #BBF7D0; border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.5rem;">
+        <span>📱</span> <span>Comprehensive consecrated report with remedies will be dispatched to your WhatsApp within <strong>24 to 48 hours</strong>.</span>
+      </div>
+
+      <!-- Action Buttons -->
+      <div style="display: flex; gap: 0.75rem; flex-wrap: wrap;">
+        <button type="button" class="btn-primary" style="flex: 2; justify-content: center;" onclick="downloadTicketSummary();">
+          <span>📜</span> Download Ticket Receipt (PDF/Text)
+        </button>
+        <button type="button" class="btn-outline" style="flex: 1; justify-content: center;" onclick="closeJothidamTicketModal();">
+          Done
+        </button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- 8. Sacred Category Detail & Exploration Modal -->
+  <div id="category-detail-modal" class="modal-overlay">
+    <div class="modal-card category-modal-card">
+      <button class="modal-close-btn" onclick="closeModal('category-detail-modal');">&times;</button>
+      <div class="cat-modal-badge" id="cat-modal-badge">✨ DIVINE BHARAT VERTICAL</div>
+      <h3 class="cat-modal-title" id="cat-modal-title">Sacred Vertical</h3>
+      <div class="divine-ornament-line" style="margin: 0.65rem 0 1rem;"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+      <p class="cat-modal-desc" id="cat-modal-desc"></p>
+      <ul class="cat-modal-highlights" id="cat-modal-highlights"></ul>
+      <div class="cat-modal-actions">
+        <button type="button" class="btn-primary" id="cat-modal-primary-btn" style="flex: 2; justify-content: center;">
+          <span>🪔</span> Explore &amp; Connect
+        </button>
+        <button type="button" class="btn-outline" style="flex: 1; justify-content: center;" onclick="closeModal('category-detail-modal');">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="app.js"></script>
+</body>
+</html>

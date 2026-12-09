@@ -1,0 +1,21 @@
+{
+  "name": "sanvaya-spiritual-ecosystem",
+  "version": "1.0.0",
+  "description": "SANVAYA — Unified Sanatana Spiritual Ecosystem for Bharat (Tamil Nadu first, nationwide expansion)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "sanvaya",
+    "sanatana-dharma",
+    "spiritual-tech",
+    "astrology",
+    "temples",
+    "pooja",
+    "pilgrimage",
+    "tamil-nadu"
+  ],
+  "author": "SANVAYA Team",
+  "license": "ISC"
+}

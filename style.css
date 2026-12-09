@@ -1,0 +1,6184 @@
+/* ==========================================================================
+   SANVAYA — DIVINE BHARAT STYLESHEET
+   Rooted in warmth. Led by green.
+   Color System from DIVINE BHARAT / BRAND FOUNDATIONS
+   Divine Mode Layout: 36px left/right padding, Grand Category Posters with
+   silky animated hover reveal, and glowing celestial aura.
+   ========================================================================== */
+
+:root {
+  /* 01 Primary Deep Temple Forest Greens (From Divine Bharat Reference Image) */
+  --primary-default: #0E4D3B;
+  --primary-hover: #0A3C2E;
+  --primary-pressed: #072E22;
+  --primary-subtle: #E7F0EA;
+
+  /* 02 Sacred Saffron & Golden Accents (From Divine Bharat Reference Image) */
+  --secondary-default: #D96012;
+  --secondary-hover: #B84C0A;
+  --secondary-bright: #E0630F;
+  --secondary-subtle: #FDEBD2;
+  --saffron-primary: #D96012;
+  --saffron-gold: #F29F3D;
+  --accent-sage: #D8EBD9;
+  --accent-foreground: #2A5745;
+
+  /* 03 Warm Sacred Parchment & Sandalwood Foundations (From Reference Image) */
+  --parchment-bg: #FCEFD8;
+  --parchment-light: #FFF8EC;
+  --parchment-card: #FEF6E6;
+  --parchment-deep: #F5E1BE;
+  --neutral-bg: #FCEFD8;
+  --neutral-surface: #FFF8EC;
+  --neutral-alternate: #F7E5C6;
+  --neutral-dark: #0E4D3B;
+  --bg-primary: #FCEFD8;
+  --border-parchment: #E2B47E;
+  --border-subtle: rgba(217, 96, 18, 0.28);
+  --border-sacred: rgba(217, 96, 18, 0.36);
+  --border-strong: #C68A4B;
+
+  /* 04 Typography */
+  --text-primary: #0E4D3B;
+  --text-secondary: #4D5E52;
+  --text-inverse: #FEF6E6;
+  --text-white: #FFFFFF;
+
+  /* 05 Semantic feedback */
+  --success: #166534;
+  --success-subtle: #E7F5EC;
+  --warning: #92400E;
+  --warning-subtle: #FEF3C7;
+  --error: #B23032;
+  --error-subtle: #FCEDE9;
+
+  /* Divine Gold & Solar Accents */
+  --gold-primary: #D96012;
+  --gold-light: #FDE6B8;
+  --gold-radiance: #F29F3D;
+  --gold-gradient: linear-gradient(135deg, #D96012 0%, #E0630F 50%, #F29F3D 100%);
+  --gold-foil: linear-gradient(45deg, #C84B09, #F29F3D, #E0630F, #FDE6B8, #A03B06);
+  --divine-glow: 0 0 38px rgba(242, 159, 61, 0.36), 0 0 18px rgba(217, 96, 18, 0.24);
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Playfair Display', 'Cinzel', 'Noto Serif Tamil', Georgia, serif;
+}
+
+/* Base Reset */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--parchment-bg);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, #FFF8EC 0%, #FCEFD8 48%, #F6E2BE 100%);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  transition: background-color 0.8s ease, filter 0.8s ease;
+}
+
+/* Spiritual Mode Enhanced Atmosphere */
+body.spiritual-mode {
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(242, 159, 61, 0.18) 0%, transparent 45%),
+    radial-gradient(circle at 82% 24%, rgba(217, 96, 18, 0.11) 0%, transparent 48%),
+    radial-gradient(circle at 50% 80%, rgba(14, 77, 59, 0.06) 0%, transparent 55%),
+    linear-gradient(180deg, #FFF7E7 0%, #FCEFD8 38%, #FAE7C6 78%, #F7DFB8 100%);
+}
+
+/* Background Sacred Geometry & Particle Canvas */
+#sacred-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+body.spiritual-mode #sacred-canvas {
+  opacity: 0.72;
+}
+
+.vedic-bg-pattern {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(217, 96, 18, 0.055) 1.2px, transparent 1.2px),
+    radial-gradient(rgba(14, 77, 59, 0.035) 1px, transparent 1px);
+  background-size: 36px 36px, 72px 72px;
+  background-position: 0 0, 18px 18px;
+  z-index: 0;
+  opacity: 0.85;
+}
+
+/* Subtle Rotating Sacred Mandala Watermark in Spiritual Mode */
+.spiritual-mandala-bg {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 920px;
+  height: 920px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  /* Sri Yantra chakra (transparent PNG-style SVG, no paper background) */
+  background-image: url("assets/sri-yantra.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  animation: spiritualMandalaSpin 90s linear infinite;
+}
+
+body.spiritual-mode .spiritual-mandala-bg {
+  opacity: 0.17;
+}
+
+@keyframes spiritualMandalaSpin {
+  0% { transform: translate(-50%, -50%) rotate(0deg); }
+  100% { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* Soft Warm Breathing Diya Aura at Top & Edges in Spiritual Mode */
+.spiritual-ambient-glow {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 50% -10%, rgba(242, 159, 61, 0.22) 0%, transparent 55%);
+  transition: opacity 1s ease;
+}
+
+body.spiritual-mode .spiritual-ambient-glow {
+  opacity: 1;
+  animation: spiritualBreathAura 9s ease-in-out infinite;
+}
+
+@keyframes spiritualBreathAura {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+/* Strict User Requirement: 36px Padding Left & Right */
+.container {
+  width: 100%;
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 36px;
+  padding-right: 36px;
+  position: relative;
+  z-index: 10;
+}
+
+/* ==========================================================================
+   01. ANNOUNCEMENT / TOP BAR
+   ========================================================================== */
+.announcement-bar {
+  background-color: var(--primary-pressed);
+  color: var(--text-inverse);
+  font-size: 0.82rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+  z-index: 101;
+}
+
+.announcement-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.announcement-left {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-weight: 500;
+}
+
+.announcement-welcome {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--neutral-surface);
+  font-weight: 600;
+}
+
+.announcement-sep {
+  opacity: 0.35;
+  color: var(--border-subtle);
+}
+
+.announcement-tithi {
+  color: var(--accent-sage);
+  font-size: 0.78rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.announcement-right {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.divine-mode-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.24rem 0.78rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-family: var(--font-sans);
+  border-radius: 9999px;
+  background: rgba(242, 159, 61, 0.2);
+  border: 1px solid rgba(242, 159, 61, 0.55);
+  color: #FEF08A;
+  box-shadow: 0 0 12px rgba(242, 159, 61, 0.32);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.divine-mode-pill:hover {
+  background: rgba(217, 96, 18, 0.42);
+  border-color: #FDE6B8;
+  transform: translateY(-1px);
+  box-shadow: 0 0 18px rgba(242, 159, 61, 0.5);
+}
+
+.divine-mode-pill:not(.active) {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: #D8EBD9;
+  box-shadow: none;
+}
+
+.announcement-contact {
+  color: var(--text-inverse);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  transition: color 0.2s ease;
+}
+
+.announcement-contact:hover {
+  color: var(--accent-sage);
+}
+
+.announcement-lang {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 0.15rem 0.4rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: var(--text-inverse);
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.lang-btn:hover {
+  color: var(--neutral-surface);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.lang-btn.active {
+  background: var(--secondary-default);
+  color: var(--neutral-surface);
+}
+
+/* ==========================================================================
+   02. CLEAN FIGMA HEADER
+   Logo on left, Centered pill search bar, Profile icon on right
+   ========================================================================== */
+.figma-header {
+  background: linear-gradient(180deg, rgba(255, 248, 236, 0.94) 0%, rgba(252, 239, 216, 0.92) 100%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1.05rem 0 0.45rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1.5px solid rgba(217, 96, 18, 0.24);
+  box-shadow: 0 6px 24px rgba(154, 78, 18, 0.06);
+}
+
+.figma-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 0.95rem;
+}
+
+/* Brand Logo */
+.figma-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.figma-logo-icon {
+  width: 54px;
+  height: 44px;
+  color: var(--primary-default);
+  filter: drop-shadow(0 3px 8px rgba(217, 96, 18, 0.28));
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1);
+  flex-shrink: 0;
+}
+
+.figma-brand:hover .figma-logo-icon {
+  transform: scale(1.07);
+}
+
+.figma-brand-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.figma-brand-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--primary-default);
+  letter-spacing: 0.05em;
+}
+
+.figma-brand-sub {
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--secondary-default);
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+/* Search Bar (Centered Pill) */
+.figma-search-wrap {
+  flex: 1;
+  max-width: 520px;
+  position: relative;
+}
+
+.figma-search-pill {
+  display: flex;
+  align-items: center;
+  background: #FFF9EE;
+  border: 1.5px solid #E2B47E;
+  border-radius: 9999px;
+  padding: 0.5rem 1.15rem;
+  box-shadow: inset 0 1px 3px rgba(217, 96, 18, 0.08), 0 2px 10px rgba(154, 78, 18, 0.05);
+  transition: all 0.3s ease;
+}
+
+.figma-search-pill:focus-within {
+  background: #FFFDF8;
+  border-color: var(--secondary-default);
+  box-shadow: 0 0 0 3px rgba(217, 96, 18, 0.14), 0 4px 14px rgba(154, 78, 18, 0.1);
+}
+
+.figma-search-icon {
+  width: 18px;
+  height: 18px;
+  color: var(--secondary-default);
+  margin-right: 0.75rem;
+  flex-shrink: 0;
+}
+
+.figma-search-input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+.figma-search-input::placeholder {
+  color: #877661;
+}
+
+.figma-mic-btn {
+  background: none;
+  border: none;
+  color: var(--secondary-default);
+  cursor: pointer;
+  padding: 0.3rem;
+  display: flex;
+  align-items: center;
+  border-radius: 50%;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.figma-mic-btn:hover {
+  color: var(--primary-default);
+  transform: scale(1.1);
+}
+
+/* Header Right Utilities */
+.figma-right-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.figma-audio-btn {
+  background: #FFF9EE;
+  border: 1.5px solid #E2B47E;
+  border-radius: 50%;
+  width: 39px;
+  height: 39px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--primary-default);
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(154, 78, 18, 0.08);
+}
+
+.figma-audio-btn:hover,
+.figma-audio-btn.active {
+  background: #FDEBD2;
+  transform: scale(1.08);
+  border-color: var(--secondary-default);
+  box-shadow: 0 0 14px rgba(242, 159, 61, 0.45);
+}
+
+.figma-profile-btn {
+  background: #FFF9EE;
+  border: 1.5px solid #E2B47E;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: var(--primary-default);
+  transition: all 0.25s ease;
+  box-shadow: 0 2px 8px rgba(154, 78, 18, 0.08);
+}
+
+.figma-profile-btn:hover {
+  background: #FDEBD2;
+  border-color: var(--secondary-default);
+  color: var(--secondary-default);
+  transform: scale(1.06);
+}
+
+/* Categories Bar (Horizontal Pills & Dropdowns) */
+.figma-categories-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  list-style: none;
+  overflow-x: auto;
+  padding: 0.4rem 0 0.75rem;
+  scrollbar-width: none;
+}
+
+.figma-categories-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.figma-cat-item {
+  flex-shrink: 0;
+}
+
+.figma-cat-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-decoration: none;
+  padding: 0.35rem 0.65rem;
+  border-radius: 9999px;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.figma-cat-link:hover {
+  color: var(--primary-default);
+  background: var(--primary-subtle);
+}
+
+.figma-cat-link.badge-pill {
+  background: #E8F1EA;
+  color: var(--primary-default);
+  padding: 0.35rem 0.95rem;
+  border: 1px solid rgba(24, 81, 64, 0.2);
+  font-weight: 700;
+}
+
+.figma-cat-link.badge-pill:hover {
+  background: var(--primary-default);
+  color: #FFFFFF;
+}
+
+.figma-cat-link.active {
+  color: var(--secondary-default);
+  font-weight: 700;
+  position: relative;
+}
+
+.figma-cat-link.active::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 20px;
+  height: 2.5px;
+  background: var(--secondary-default);
+  border-radius: 9999px;
+}
+
+/* ==========================================================================
+   03. FEATURED HERO CAROUSEL BANNER (5 Grand Divine Posters)
+   Increased Majestic Height (450px), Rich Content, 4.5s Auto Carousel
+   ========================================================================== */
+.figma-hero-section {
+  padding: 1.5rem 0 3.25rem;
+  position: relative;
+  z-index: 10;
+}
+
+.figma-hero-banner.figma-hero-carousel {
+  max-width: 100%;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #081B14;
+  border: 2px solid rgba(245, 158, 11, 0.4);
+  box-shadow: 0 24px 60px -10px rgba(13, 43, 28, 0.6), var(--divine-glow);
+  position: relative;
+  min-height: 450px;
+  display: flex;
+  align-items: center;
+  color: var(--text-white);
+  padding: 0;
+}
+
+/* Individual Slides (Fade & Scale Transition) */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1), transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: scale(1.02);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3rem 4rem;
+  z-index: 1;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  z-index: 2;
+}
+
+/* Slide 1 Background (Emerald Cosmic) */
+.hero-slide[data-slide-index="0"] {
+  background: radial-gradient(ellipse at 50% 35%, #185140 0%, #10322D 45%, #05140F 100%);
+}
+
+.hero-slide[data-slide-index="0"]::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(185, 83, 30, 0.35) 0%, transparent 45%),
+    radial-gradient(circle at 80% 25%, rgba(147, 51, 234, 0.28) 0%, transparent 50%),
+    radial-gradient(circle at 50% 10%, rgba(251, 191, 36, 0.2) 0%, transparent 60%),
+    radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 32px 32px;
+  pointer-events: none;
+}
+
+/* Slide 2 Background: Ancient Karungali (Amber & Murugan Sacred Fire) */
+.hero-slide.slide-karungali {
+  background: radial-gradient(ellipse at 50% 35%, #451A03 0%, #290E04 55%, #110501 100%);
+}
+
+.hero-slide.slide-karungali::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 75% 30%, rgba(245, 158, 11, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 25% 65%, rgba(185, 83, 30, 0.35) 0%, transparent 55%),
+    radial-gradient(rgba(254, 240, 138, 0.2) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 36px 36px;
+  pointer-events: none;
+}
+
+/* Slide 3 Background: Temple Poojas (Sanctified Dawn & Temple Stone) */
+.hero-slide.slide-temples {
+  background: radial-gradient(ellipse at 50% 35%, #3B1808 0%, #1A2E26 60%, #0B1612 100%);
+}
+
+.hero-slide.slide-temples::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 50% 20%, rgba(217, 119, 6, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 85% 70%, rgba(22, 163, 74, 0.25) 0%, transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.18) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 32px 32px;
+  pointer-events: none;
+}
+
+/* Slide 4 Background: Vedic Jothidam (Celestial Indigo & Stars) */
+.hero-slide.slide-jothidam {
+  background: radial-gradient(ellipse at 50% 35%, #1E1B4B 0%, #0F172A 60%, #030712 100%);
+}
+
+.hero-slide.slide-jothidam::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 30% 30%, rgba(168, 85, 247, 0.32) 0%, transparent 50%),
+    radial-gradient(circle at 70% 60%, rgba(245, 158, 11, 0.25) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.22) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 28px 28px;
+  pointer-events: none;
+}
+
+/* Slide 5 Background: Spiritual Tourism (Himalayan Dawn & River Blue) */
+.hero-slide.slide-tourism {
+  background: radial-gradient(ellipse at 50% 35%, #1C2D37 0%, #0F2027 60%, #050D11 100%);
+}
+
+.hero-slide.slide-tourism::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: 
+    radial-gradient(circle at 75% 25%, rgba(56, 189, 248, 0.28) 0%, transparent 55%),
+    radial-gradient(circle at 20% 70%, rgba(217, 119, 6, 0.25) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.2) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 32px 32px;
+  pointer-events: none;
+}
+
+/* Slide Grid Content */
+.slide-content-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.8fr 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 992px) {
+  .slide-content-grid {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 1.75rem;
+  }
+}
+
+/* Column Left (Headings, Badges, CTAs) */
+.banner-col-left {
+  position: relative;
+  z-index: 2;
+  max-width: 480px;
+}
+
+.banner-badge-no1 {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #B9531E 0%, #EA580C 100%);
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 0.4rem 1.15rem;
+  border-radius: 12px;
+  border: 1.5px solid rgba(254, 240, 138, 0.6);
+  box-shadow: 0 6px 20px rgba(185, 83, 30, 0.5), 0 0 15px rgba(245, 158, 11, 0.4);
+  margin-bottom: 0.95rem;
+  letter-spacing: -0.01em;
+}
+
+.banner-badge-no1.badge-terracotta {
+  background: linear-gradient(135deg, #B9531E 0%, #984216 100%);
+}
+
+.banner-badge-no1.badge-gold {
+  background: linear-gradient(135deg, #D97706 0%, #B45309 100%);
+  border-color: #FEF08A;
+}
+
+.banner-badge-no1.badge-violet {
+  background: linear-gradient(135deg, #7C3AED 0%, #4C1D95 100%);
+  border-color: #DDD6FE;
+}
+
+.banner-badge-no1.badge-teal {
+  background: linear-gradient(135deg, #0D9488 0%, #115E59 100%);
+  border-color: #99F6E4;
+}
+
+.banner-title-text {
+  font-family: var(--font-serif);
+  font-size: 2.65rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: #FFFFFF;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.banner-desc-text {
+  font-size: 0.96rem;
+  color: #E8F1EA;
+  line-height: 1.6;
+  margin: 0.85rem 0 1.5rem 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.banner-cta-group {
+  display: flex;
+  gap: 0.85rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.banner-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #B9531E;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 700;
+  padding: 0.75rem 1.6rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(185, 83, 30, 0.45);
+  transition: all 0.25s ease;
+}
+
+.banner-btn-primary:hover {
+  background: #984216;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(185, 83, 30, 0.6);
+}
+
+.banner-btn-glass {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.72rem 1.35rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(8px);
+  transition: all 0.25s ease;
+}
+
+.banner-btn-glass:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Center Emblem Visuals */
+.banner-col-center {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.trophy-stage,
+.karungali-emblem-wrap,
+.gopuram-emblem-wrap,
+.kundali-wheel-visual,
+.himalaya-emblem-wrap {
+  position: relative;
+  width: 180px;
+  height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trophy-glow-halo,
+.divine-solar-halo,
+.gopuram-glow-halo,
+.kundali-spin-halo,
+.mountain-glow-halo {
+  position: absolute;
+  width: 210px;
+  height: 210px;
+  background: radial-gradient(circle, rgba(251, 191, 36, 0.55) 0%, rgba(185, 83, 30, 0.28) 50%, transparent 75%);
+  border-radius: 50%;
+  filter: blur(18px);
+  animation: pulseAura 3.5s infinite alternate ease-in-out;
+}
+
+.kundali-spin-halo {
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.6) 0%, rgba(59, 130, 246, 0.3) 50%, transparent 75%);
+}
+
+.mountain-glow-halo {
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.55) 0%, rgba(217, 119, 6, 0.3) 50%, transparent 75%);
+}
+
+.trophy-svg-graphic {
+  width: 125px;
+  height: 165px;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 12px 25px rgba(0, 0, 0, 0.7)) drop-shadow(0 0 20px rgba(245, 158, 11, 0.6));
+}
+
+.temple-diya-visual,
+.zodiac-chakra-icon,
+.yatra-icon-symbol {
+  font-size: 5rem;
+  line-height: 1;
+  position: relative;
+  z-index: 3;
+  filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 16px rgba(245, 158, 11, 0.6));
+}
+
+/* Right Side Cards */
+.banner-col-right {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.65rem;
+}
+
+.banner-col-right.text-right-card {
+  align-items: stretch;
+}
+
+.spiritual-quote-box {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 18px;
+  padding: 1.5rem 1.65rem;
+  backdrop-filter: blur(10px);
+  text-align: left;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+}
+
+.quote-om {
+  font-size: 1.8rem;
+  display: block;
+  margin-bottom: 0.4rem;
+  filter: drop-shadow(0 0 10px rgba(254, 240, 138, 0.7));
+}
+
+.quote-title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #FEF08A;
+  margin-bottom: 0.35rem;
+}
+
+.quote-desc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #E2E8F0;
+  margin: 0 0 0.65rem 0;
+}
+
+.quote-author {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #86EFAC;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.mandala-yugantar-logo {
+  width: 68px;
+  height: 68px;
+  color: #FFFFFF;
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.75)) drop-shadow(0 0 10px rgba(245, 158, 11, 0.5));
+}
+
+.yugantar-brand-text {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #FFFFFF;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+  text-shadow: 0 4px 14px rgba(0, 0, 0, 0.5);
+}
+
+.yugantar-sub-text {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--accent-sage);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+/* Carousel Side Navigation Arrows */
+.carousel-nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  border: 1.5px solid rgba(255, 255, 255, 0.38);
+  color: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all 0.25s ease;
+  backdrop-filter: blur(8px);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.carousel-nav-btn:hover {
+  background: #B9531E;
+  border-color: #B9531E;
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 0 20px rgba(185, 83, 30, 0.7);
+}
+
+.carousel-nav-btn.prev {
+  left: 1.25rem;
+}
+
+.carousel-nav-btn.next {
+  right: 1.25rem;
+}
+
+/* Carousel Indicator Dots */
+.hero-carousel-dots {
+  position: absolute;
+  bottom: 1.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  z-index: 10;
+}
+
+.carousel-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  padding: 0;
+}
+
+.carousel-dot:hover {
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.carousel-dot.active {
+  width: 32px;
+  background: linear-gradient(135deg, #B9531E, #F59E0B);
+  border-color: #FEF08A;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.6);
+}
+
+/* Auto-Progress Bar */
+.carousel-progress-track {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3.5px;
+  background: rgba(255, 255, 255, 0.12);
+  z-index: 10;
+}
+
+.carousel-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #B9531E 0%, #D97706 50%, #FEF08A 100%);
+  box-shadow: 0 0 8px rgba(245, 158, 11, 0.8);
+}
+/* ==========================================================================
+   04. "DIVINE BHARAT — 18 SACRED CATEGORIES" SECTION
+   Exact Parchment Cream (#FEF6E6), Saffron Gold Borders (#E2B47E),
+   Deep Temple Forest Green (#0E4D3B), & Sacred Saffron (#D96012) aesthetic
+   matching the user's Divine Bharat poster with Spiritual Mode aura.
+   ========================================================================== */
+.explore-category-section {
+  padding: 3.5rem 0 5.5rem;
+  position: relative;
+  z-index: 10;
+  background: transparent;
+}
+
+/* Divine Bharat Crest Lockup above the 18 Categories */
+.divine-crest-header {
+  text-align: center;
+  margin-bottom: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.divine-crest-lockup {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.1rem;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+
+.divine-crest-lotus {
+  width: 110px;
+  height: 88px;
+  filter: drop-shadow(0 6px 16px rgba(217, 96, 18, 0.25));
+  animation: sacredLotusFloat 6s ease-in-out infinite;
+}
+
+@keyframes sacredLotusFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+.divine-crest-wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.crest-word-top {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: 0.34em;
+  color: #0E4D3B;
+  line-height: 1.1;
+  padding-left: 0.34em;
+}
+
+.crest-word-bottom {
+  font-family: var(--font-serif);
+  font-size: 2.55rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: #0E4D3B;
+  line-height: 1.05;
+  padding-left: 0.14em;
+}
+
+.explore-section-title {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 2.3rem;
+  font-weight: 700;
+  color: #0E4D3B;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.01em;
+}
+
+/* Signature Saffron-Gold Diamond Ornament Line (─── ◆ ───) */
+.divine-ornament-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  max-width: 170px;
+  margin: 0.55rem auto 0;
+}
+
+.divine-ornament-line.crest-ornament {
+  max-width: 210px;
+  margin-top: 0.35rem;
+}
+
+.divine-ornament-line .orn-bar {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, rgba(217, 96, 18, 0.15) 0%, #D96012 50%, rgba(217, 96, 18, 0.15) 100%);
+  border-radius: 999px;
+}
+
+.divine-ornament-line .orn-diamond {
+  width: 8px;
+  height: 8px;
+  background: #E0630F;
+  transform: rotate(45deg);
+  flex-shrink: 0;
+  box-shadow: 0 0 8px rgba(224, 99, 15, 0.45);
+}
+
+.divine-ornament-line .orn-dot {
+  width: 3.5px;
+  height: 3.5px;
+  border-radius: 50%;
+  background: #E0630F;
+  flex-shrink: 0;
+}
+
+/* 18 Category Cards Grid: 3 Columns x 6 Rows on Desktop */
+.divine-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.35rem 1.5rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+@media (max-width: 1080px) {
+  .divine-cat-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.15rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .divine-cat-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* Individual Divine Bharat Parchment Category Card */
+.divine-cat-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+  min-height: 112px;
+  padding: 0.95rem 1.25rem;
+  border-radius: 20px;
+  background: linear-gradient(155deg, #FFF9EE 0%, #FEF4E2 55%, #FCECD2 100%);
+  border: 1.5px solid #DFB07A;
+  box-shadow:
+    0 6px 18px rgba(168, 92, 24, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  font-family: inherit;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+              border-color 0.45s ease,
+              background 0.45s ease;
+}
+
+/* Soft Spiritual Golden Glow Sweep on Hover */
+.divine-cat-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 18% 50%, rgba(242, 159, 61, 0.22) 0%, transparent 62%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.divine-cat-card:hover {
+  transform: translateY(-5px) scale(1.012);
+  border-color: #D96012;
+  background: linear-gradient(155deg, #FFFBF3 0%, #FEF3DE 60%, #FDE5BF 100%);
+  box-shadow:
+    0 16px 34px rgba(176, 84, 16, 0.18),
+    0 0 22px rgba(242, 159, 61, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.divine-cat-card:hover::before {
+  opacity: 1;
+}
+
+.divine-cat-icon {
+  width: 78px;
+  height: 78px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), filter 0.5s ease;
+}
+
+.divine-cat-icon svg {
+  width: 76px;
+  height: 76px;
+  filter: drop-shadow(0 3px 6px rgba(168, 92, 24, 0.14));
+}
+
+.divine-cat-card:hover .divine-cat-icon {
+  transform: scale(1.08);
+  filter: drop-shadow(0 5px 12px rgba(217, 96, 18, 0.28));
+}
+
+/* Vertical Saffron Separator Line (Matching Reference Image) */
+.divine-cat-vsep {
+  width: 1.5px;
+  height: 68px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, rgba(217, 96, 18, 0.08) 0%, rgba(217, 96, 18, 0.5) 50%, rgba(217, 96, 18, 0.08) 100%);
+  border-radius: 999px;
+  position: relative;
+  z-index: 2;
+}
+
+.divine-cat-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.15rem 0.25rem;
+  position: relative;
+  z-index: 2;
+}
+
+.divine-cat-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0E4D3B;
+  margin: 0;
+  letter-spacing: -0.005em;
+  transition: color 0.35s ease;
+}
+
+.divine-cat-card:hover .divine-cat-title {
+  color: #093528;
+}
+
+.divine-cat-card:hover .divine-ornament-line .orn-diamond {
+  transform: rotate(225deg) scale(1.18);
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* ==========================================================================
+   SITE-WIDE SCROLL ANIMATION SYSTEM (Silky Scroll Reveal Engine)
+   ========================================================================== */
+/* Top Page Scroll Progress Line */
+.site-scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: 0%;
+  background: linear-gradient(90deg, #B9531E 0%, #D97706 50%, #FEF08A 100%);
+  z-index: 99999;
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.8);
+  transition: width 0.1s ease-out;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   CINEMATIC SLOW MOTION SCROLL ENGINE
+   Ultra-luxurious, slow, smooth floating entrance on scroll
+   ========================================================================== */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Base slow-motion reveal state */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(52px) scale(0.97);
+  transition: 
+    opacity 1.85s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+/* Activated slow-motion state */
+.scroll-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Stagger Delays for Grid Children (Flowing Cascade in Slow Motion) */
+.stagger-1 { transition-delay: 0.08s; }
+.stagger-2 { transition-delay: 0.16s; }
+.stagger-3 { transition-delay: 0.24s; }
+.stagger-4 { transition-delay: 0.32s; }
+.stagger-5 { transition-delay: 0.40s; }
+.stagger-6 { transition-delay: 0.48s; }
+.stagger-7 { transition-delay: 0.56s; }
+.stagger-8 { transition-delay: 0.64s; }
+
+/* Fallback: if user prefers reduced motion, show immediately */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* Floating Back to Top Button */
+.scroll-to-top-fab {
+  position: fixed;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #143F29;
+  border: 2px solid #D97706;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 999;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) scale(0.9);
+  transition: all 0.65s cubic-bezier(0.19, 1, 0.22, 1);
+  box-shadow: 0 10px 28px rgba(20, 63, 41, 0.45), 0 0 18px rgba(217, 119, 6, 0.35);
+}
+
+.scroll-to-top-fab.is-active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  animation: fabFloatSlow 5s ease-in-out infinite;
+}
+
+.scroll-to-top-fab:hover {
+  background: #B9531E;
+  border-color: #FEF08A;
+  transform: translateY(-5px) scale(1.08);
+  box-shadow: 0 16px 34px rgba(185, 83, 30, 0.55), 0 0 22px rgba(245, 158, 11, 0.55);
+}
+
+.scroll-to-top-fab span {
+  font-size: 1rem;
+  line-height: 1;
+  margin-bottom: -2px;
+}
+
+/* ==========================================================================
+   SACRED AMBIENT ANIMATIONS (Slow, Divine & Elegant)
+   ========================================================================== */
+
+/* Ken Burns Slow Pan & Zoom for Hero Carousel Slides */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1) translate(0, 0);
+  }
+  50% {
+    transform: scale(1.06) translate(-1%, -0.8%);
+  }
+  100% {
+    transform: scale(1) translate(0, 0);
+  }
+}
+
+.figma-hero-slide.active .hero-slide-bg {
+  animation: kenBurnsSlow 18s ease-in-out infinite alternate;
+}
+
+/* Ambient Breathing Sheen for Category Cards */
+@keyframes divineSheenPulseSlow {
+  0%, 100% {
+    opacity: 0.18;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.04);
+  }
+}
+
+.category-photo-card .card-divine-sheen {
+  animation: divineSheenPulseSlow 6.5s ease-in-out infinite;
+}
+
+/* Floating Diya / FAB Ambient Animation */
+@keyframes fabFloatSlow {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* Stepper Connector Line Flow (Slow Glowing Gradient Flow) */
+@keyframes stepperLineFlowSlow {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.jothidam-stepper::before {
+  background-size: 100% 200%;
+  animation: stepperLineFlowSlow 8s linear infinite;
+}
+
+/* Value Feature Icon Shimmer */
+@keyframes iconShimmerSlow {
+  0%, 100% {
+    box-shadow: 0 4px 14px rgba(217, 119, 6, 0.25);
+    border-color: rgba(217, 119, 6, 0.4);
+  }
+  50% {
+    box-shadow: 0 8px 24px rgba(245, 158, 11, 0.65), 0 0 14px rgba(245, 158, 11, 0.35);
+    border-color: rgba(245, 158, 11, 0.85);
+  }
+}
+
+.value-prop-icon {
+  animation: iconShimmerSlow 4.5s ease-in-out infinite;
+}
+
+/* Sacred Golden Pulse on Jothidam Badge */
+@keyframes sacredOmPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 10px rgba(245, 158, 11, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 22px rgba(245, 158, 11, 0.7);
+  }
+}
+
+.jothidam-badge-icon {
+  animation: sacredOmPulse 4s ease-in-out infinite;
+}
+
+/* Slow, Silky Hover Transitions for All Main Cards */
+.category-photo-card,
+.product-devotional-card,
+.tourism-dest-card,
+.value-prop-card {
+  transition: transform 0.65s cubic-bezier(0.19, 1, 0.22, 1), 
+              box-shadow 0.65s cubic-bezier(0.19, 1, 0.22, 1), 
+              border-color 0.65s ease;
+}
+
+/* ==========================================================================
+   VEDIC JOTHIDAM CONSULTATION & TICKET INTAKE PORTAL
+   Unique Divine Dual-Chamber Design
+   - Left: Deep Forest Green (#143F29) Lifecycle Tracker & Assurance Panel
+   - Right: Clean White Surface (#FFFFFF) Sacred Birth Coordinates Intake
+   Strictly adheres to 36px lateral padding & brand foundations.
+   ========================================================================== */
+.jothidam-portal-section {
+  padding: 5rem 0 6rem;
+  background-color: var(--neutral-bg);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(185, 83, 30, 0.04) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(20, 63, 41, 0.05) 0%, transparent 40%);
+  position: relative;
+  z-index: 10;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.jothidam-portal-wrapper {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 2.5rem;
+  align-items: stretch;
+  margin-top: 1rem;
+}
+
+@media (max-width: 992px) {
+  .jothidam-portal-wrapper {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Left Chamber: Workflow & Trust Journey (Deep Forest Green)
+   -------------------------------------------------------------------------- */
+.jothidam-flow-chamber {
+  background: linear-gradient(165deg, #143F29 0%, #0D2B1C 100%);
+  border: 1.5px solid rgba(217, 119, 6, 0.35);
+  border-radius: 26px;
+  padding: 2.75rem 2.25rem;
+  color: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(13, 43, 28, 0.25);
+}
+
+.jothidam-flow-chamber::before {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(217, 119, 6, 0.18) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.flow-chamber-header {
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.chamber-om-badge {
+  font-size: 2.2rem;
+  line-height: 1;
+  margin-bottom: 0.65rem;
+  text-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+.chamber-title {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.3;
+}
+
+.chamber-desc {
+  font-size: 0.88rem;
+  color: #D8EEDC;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* 4-Stage Vertical Stepper */
+.jothidam-lifecycle-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.jothidam-lifecycle-stepper::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 15px;
+  bottom: 25px;
+  width: 2px;
+  background: linear-gradient(180deg, #D97706 0%, rgba(217, 119, 6, 0.2) 100%);
+  z-index: 1;
+}
+
+.lifecycle-step {
+  display: flex;
+  gap: 1.15rem;
+  align-items: flex-start;
+  position: relative;
+  z-index: 2;
+}
+
+.step-num-bubble {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #143F29;
+  border: 2px solid #D97706;
+  color: #FDE68A;
+  font-size: 0.78rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 0 12px rgba(217, 119, 6, 0.3);
+  transition: all 0.3s ease;
+}
+
+.lifecycle-step.active .step-num-bubble {
+  background: #D97706;
+  color: #FFFFFF;
+  box-shadow: 0 0 16px rgba(245, 158, 11, 0.6);
+}
+
+.step-text-content {
+  flex-grow: 1;
+}
+
+.step-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin-bottom: 0.25rem;
+}
+
+.step-desc {
+  font-size: 0.8rem;
+  color: #A3C9AE;
+  line-height: 1.5;
+}
+
+/* Features Included Card */
+.chamber-features-card {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(217, 119, 6, 0.25);
+  border-radius: 16px;
+  padding: 1.25rem;
+  margin-bottom: 2rem;
+}
+
+.chamber-features-title {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #FDE68A;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.75rem;
+}
+
+.chamber-features-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem 0.75rem;
+}
+
+.feature-item {
+  font-size: 0.78rem;
+  color: #E8F1EA;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+/* Quick Ticket Tracker Tool */
+.quick-ticket-tracker {
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px dashed rgba(217, 119, 6, 0.4);
+  border-radius: 14px;
+  padding: 1.15rem;
+}
+
+.tracker-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #FDE68A;
+  margin-bottom: 0.5rem;
+}
+
+.tracker-input-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tracker-field {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.82rem;
+  color: #FFFFFF;
+}
+
+.tracker-field::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.tracker-field:focus {
+  outline: none;
+  border-color: #F59E0B;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.tracker-btn {
+  background: #D97706;
+  border: none;
+  border-radius: 8px;
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.tracker-btn:hover {
+  background: #B9531E;
+}
+
+.ticket-status-preview {
+  margin-top: 0.75rem;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 8px;
+  padding: 0.75rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: #FFFFFF;
+}
+
+/* --------------------------------------------------------------------------
+   Right Chamber: Intake Form (Pure White Surface & Golden Accents)
+   -------------------------------------------------------------------------- */
+.jothidam-form-chamber {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(185, 83, 30, 0.25);
+  border-radius: 26px;
+  padding: 2.75rem 2.5rem;
+  box-shadow: 0 16px 48px rgba(20, 63, 41, 0.08), 0 2px 6px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex-direction: column;
+}
+
+@media (max-width: 576px) {
+  .jothidam-form-chamber {
+    padding: 1.75rem 1.25rem;
+  }
+}
+
+.form-chamber-top {
+  margin-bottom: 2rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.form-kavach-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background: #EAF2EC;
+  color: #286441;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  margin-bottom: 0.65rem;
+}
+
+.form-chamber-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 700;
+  color: var(--primary-default);
+  margin: 0 0 0.35rem 0;
+}
+
+.form-chamber-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Fields Grid */
+.jothidam-fields-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.35rem 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .jothidam-fields-grid {
+    grid-template-columns: 1fr;
+    gap: 1.15rem;
+  }
+}
+
+.jothidam-field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.jothidam-field-group.full-width {
+  grid-column: 1 / -1;
+}
+
+.jothidam-label {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.45rem;
+}
+
+.req-star {
+  color: #DC2626;
+  font-weight: 800;
+}
+
+.optional-pill {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: var(--neutral-alternate);
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  margin-left: 0.35rem;
+}
+
+.jothidam-input,
+.jothidam-textarea {
+  width: 100%;
+  padding: 0.72rem 0.95rem;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+  background: var(--neutral-bg);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+.jothidam-input:focus,
+.jothidam-textarea:focus {
+  outline: none;
+  background: #FFFFFF;
+  border-color: var(--secondary-default);
+  box-shadow: 0 0 0 3px rgba(185, 83, 30, 0.12);
+}
+
+.phone-input-wrap {
+  display: flex;
+  align-items: center;
+  background: var(--neutral-bg);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: all 0.25s ease;
+}
+
+.phone-input-wrap:focus-within {
+  background: #FFFFFF;
+  border-color: var(--secondary-default);
+  box-shadow: 0 0 0 3px rgba(185, 83, 30, 0.12);
+}
+
+.country-prefix {
+  padding: 0 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  border-right: 1px solid var(--border-subtle);
+}
+
+.phone-input-wrap .phone-field {
+  border: none;
+  background: transparent;
+  padding: 0.72rem 0.85rem;
+}
+
+.phone-input-wrap .phone-field:focus {
+  box-shadow: none;
+}
+
+.time-input-wrap {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.time-input-wrap .jothidam-input {
+  flex: 1;
+}
+
+.time-accuracy-select {
+  flex: 1.2;
+  padding: 0.72rem 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  background: var(--neutral-bg);
+  border: 1.5px solid var(--border-subtle);
+  border-radius: 12px;
+  outline: none;
+  cursor: pointer;
+}
+
+.time-accuracy-select:focus {
+  border-color: var(--secondary-default);
+  background: #FFFFFF;
+}
+
+.field-hint {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  margin-top: 0.35rem;
+}
+
+/* Language Pill Radio Selector */
+.language-pill-options {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.lang-option {
+  cursor: pointer;
+}
+
+.lang-option input {
+  display: none;
+}
+
+.lang-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.45rem 1.15rem;
+  border-radius: 9999px;
+  background: var(--neutral-bg);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  font-weight: 600;
+  transition: all 0.25s ease;
+}
+
+.lang-option input:checked + .lang-pill {
+  background: var(--primary-default);
+  color: #FFFFFF;
+  border-color: var(--primary-default);
+  box-shadow: 0 4px 12px rgba(24, 81, 64, 0.25);
+}
+
+.jothidam-textarea {
+  resize: vertical;
+  min-height: 80px;
+}
+
+/* Action Submit Row */
+.form-action-row {
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.jothidam-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  background: linear-gradient(135deg, #B9531E 0%, #D97706 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 0.95rem 2rem;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(185, 83, 30, 0.35);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.jothidam-submit-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(185, 83, 30, 0.45);
+  background: linear-gradient(135deg, #984216 0%, #B9531E 100%);
+}
+
+.form-guarantee-note {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+}
+
+/* ==========================================================================
+   05. "EVERYTHING YOU NEED FOR YOUR SPIRITUAL JOURNEY, ALL IN ONE PLACE"
+   Deep Forest Green (#143F29) Background with 6 Feature Value Cards
+   ========================================================================== */
+.value-prop-section {
+  padding: 5rem 0 6rem;
+  background: #143F29;
+  color: #FFFFFF;
+  position: relative;
+  overflow: hidden;
+}
+
+.value-prop-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(217, 119, 6, 0.15) 0%, transparent 45%),
+    radial-gradient(circle at 90% 80%, rgba(34, 197, 94, 0.12) 0%, transparent 50%),
+    radial-gradient(rgba(255, 255, 255, 0.1) 1.5px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 32px 32px;
+  pointer-events: none;
+}
+
+.value-prop-title {
+  text-align: center;
+  font-family: var(--font-serif);
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #FFFFFF;
+  margin: 0 auto 3.5rem;
+  max-width: 780px;
+  letter-spacing: -0.01em;
+  position: relative;
+  z-index: 2;
+}
+
+.value-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+@media (max-width: 992px) {
+  .value-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .value-features-grid {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+
+.value-feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  padding: 2.25rem 2rem;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(8px);
+}
+
+.value-feature-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(217, 119, 6, 0.5);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25), 0 0 20px rgba(217, 119, 6, 0.2);
+}
+
+.feature-icon-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgba(185, 83, 30, 0.25);
+  border: 1px solid rgba(245, 158, 11, 0.4);
+  color: #FEF08A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.value-feature-card:hover .feature-icon-badge {
+  transform: scale(1.1) rotate(4deg);
+  background: #B9531E;
+  color: #FFFFFF;
+}
+
+.feature-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  margin: 0 0 0.55rem 0;
+}
+
+.feature-card-desc {
+  font-size: 0.92rem;
+  color: #D8EEDC;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* ==========================================================================
+   DEVOTIONAL PRODUCTS & PUJA ESSENTIALS SECTION (Matching Reference Image)
+   ========================================================================== */
+.devotional-products-section {
+  padding: 4.5rem 0 5rem;
+  background: #FFFFFF;
+  position: relative;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.product-section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.product-section-title {
+  font-family: var(--font-serif);
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.product-section-sub {
+  font-size: 0.98rem;
+  color: var(--text-secondary);
+  margin-top: 0.4rem;
+}
+
+.product-see-all-link {
+  color: #B9531E;
+  font-size: 0.98rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.product-see-all-link:hover {
+  color: #8A370E;
+  transform: translateX(4px);
+}
+
+/* Products Scroll Container */
+.products-scroll-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.products-cards-track {
+  display: flex;
+  gap: 1.6rem;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 0.75rem 0.25rem 1.75rem;
+  scrollbar-width: none;
+  width: 100%;
+}
+
+.products-cards-track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Product Devotional Card (Matching Reference Layout) */
+.product-devotional-card {
+  flex: 0 0 270px;
+  background: #FFFFFF;
+  border-radius: 20px;
+  border: 1.5px solid #E5E7EB;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-devotional-card:hover {
+  transform: translateY(-8px);
+  border-color: #B9531E;
+  box-shadow: 0 16px 36px rgba(185, 83, 30, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.product-img-wrap {
+  width: 100%;
+  height: 185px;
+  position: relative;
+  overflow: hidden;
+  background: #143F29;
+}
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-devotional-card:hover .product-img {
+  transform: scale(1.08);
+}
+
+.product-card-body {
+  padding: 1.25rem 1.25rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* Peach/Terracotta Pill Badge (e.g. "Personal puja") */
+.product-pill-badge {
+  display: inline-block;
+  background: #FFF1EB;
+  color: #B9531E;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 0.22rem 0.65rem;
+  border-radius: 9999px;
+  width: fit-content;
+  margin-bottom: 0.65rem;
+}
+
+.product-item-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.3;
+}
+
+.product-item-origin {
+  font-size: 0.84rem;
+  color: #6B7280;
+  margin: 0 0 0.5rem 0;
+  line-height: 1.4;
+}
+
+.product-status-tag {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #16A34A;
+  margin-bottom: 1.1rem;
+}
+
+/* Card Footer with Price and Add to Cart Button */
+.product-card-footer {
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px dashed #E5E7EB;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.product-price {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #111827;
+}
+
+.product-add-cart-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #B9531E;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.52rem 1.05rem;
+  border-radius: 9999px;
+  border: none;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 12px rgba(185, 83, 30, 0.28);
+  white-space: nowrap;
+}
+
+.product-add-cart-btn:hover {
+  background: #984216;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(185, 83, 30, 0.42);
+}
+
+/* Scroll Next Button */
+.products-scroll-next-btn {
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  border: 1.5px solid #E5E7EB;
+  color: #111827;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.16);
+  cursor: pointer;
+  z-index: 15;
+  transition: all 0.25s ease;
+}
+
+.products-scroll-next-btn:hover {
+  background: #143F29;
+  color: #FFFFFF;
+  border-color: #143F29;
+  transform: translateY(-50%) scale(1.1);
+}
+
+/* Header Cart Button */
+.figma-cart-btn {
+  position: relative;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--neutral-surface);
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.figma-cart-btn:hover {
+  border-color: var(--secondary-default);
+  color: var(--secondary-default);
+  transform: scale(1.05);
+}
+
+.figma-cart-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  background: #B9531E;
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 800;
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+  box-shadow: 0 2px 6px rgba(185, 83, 30, 0.4);
+  transition: transform 0.2s ease;
+}
+
+.cart-badge-bounce {
+  animation: badgePop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes badgePop {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.45); background: #16A34A; }
+  100% { transform: scale(1); }
+}
+
+/* ==========================================================================
+   06. SPIRITUAL TOURISM & PILGRIMAGE SECTION (Matching Reference Image)
+   ========================================================================== */
+.spiritual-tourism-section {
+  padding: 4.5rem 0 5rem;
+  background: var(--bg-primary);
+  position: relative;
+}
+
+.tourism-filter-pills {
+  display: flex;
+  gap: 0.65rem;
+  overflow-x: auto;
+  padding: 0.5rem 0 1.5rem;
+  scrollbar-width: none;
+  margin-bottom: 1.5rem;
+}
+
+.tourism-filter-pills::-webkit-scrollbar {
+  display: none;
+}
+
+.tourism-filter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.tourism-filter-btn:hover {
+  border-color: var(--primary-default);
+  color: var(--primary-default);
+}
+
+.tourism-filter-btn.active {
+  background: var(--primary-default);
+  color: #FFFFFF;
+  border-color: var(--primary-default);
+  box-shadow: 0 4px 14px rgba(24, 81, 64, 0.28);
+}
+
+/* Tourism Destination Cards Grid (3 Columns) */
+.tourism-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+}
+
+/* Destination Card (Matching exact user image design) */
+.tourism-dest-card {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1.5px solid rgba(217, 223, 215, 0.85);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 28px rgba(33, 59, 52, 0.06);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.tourism-dest-card:hover {
+  transform: translateY(-8px);
+  border-color: #B9531E;
+  box-shadow: 0 22px 50px rgba(24, 81, 64, 0.14), 0 0 22px rgba(185, 83, 30, 0.14);
+}
+
+/* Top Image Banner with Location Pill */
+.dest-image-banner {
+  position: relative;
+  width: 100%;
+  height: 205px;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 1.35rem;
+  background: #10322D;
+}
+
+.dest-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tourism-dest-card:hover .dest-img {
+  transform: scale(1.06);
+}
+
+/* Top-Right Location Tag (Dark Translucent Pill with Gold Text) */
+.dest-location-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(18, 22, 20, 0.82);
+  backdrop-filter: blur(6px);
+  color: #F59E0B;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.32rem 0.85rem;
+  border-radius: 9999px;
+  letter-spacing: 0.02em;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dest-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #185140;
+  margin-bottom: 0.65rem;
+  line-height: 1.28;
+}
+
+.dest-card-desc {
+  font-size: 0.92rem;
+  color: #526059;
+  line-height: 1.55;
+  margin-bottom: 1.25rem;
+}
+
+.dest-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.5rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dest-feature-item {
+  font-size: 0.88rem;
+  color: #374151;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  line-height: 1.42;
+}
+
+/* Full-Width Terracotta Action Button */
+.dest-cta-btn {
+  margin-top: auto;
+  width: 100%;
+  border-radius: 9999px;
+  background: #B9531E;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.96rem;
+  padding: 0.88rem 1.25rem;
+  border: none;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.25s ease;
+  box-shadow: 0 4px 14px rgba(185, 83, 30, 0.28);
+}
+
+.dest-cta-btn:hover {
+  background: #984216;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(185, 83, 30, 0.42);
+}
+
+/* Responsive Grid for Tourism */
+@media (max-width: 992px) {
+  .tourism-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .tourism-cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .container {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .value-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .figma-hero-banner {
+    flex-direction: column;
+    text-align: center;
+    padding: 2.25rem 20px;
+    gap: 1.75rem;
+  }
+  .banner-col-left {
+    max-width: 100%;
+  }
+  .figma-categories-bar {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+  .value-features-grid {
+    grid-template-columns: 1fr;
+  }
+  .category-photo-card {
+    width: 100%;
+    height: 390px;
+    border-radius: 22px;
+  }
+  .explore-section-title {
+    font-size: 1.85rem;
+  }
+  .value-prop-title {
+    font-size: 1.85rem;
+  }
+  .banner-title-text {
+    font-size: 2.1rem;
+  }
+}
+
+
+/* ==========================================================================
+   SITE-WIDE DIVINE BHARAT PARCHMENT, SAFFRON & TEMPLE GREEN HARMONIZATION
+   Applies the exact reference image palette across the ENTIRE website with
+   serene Spiritual Mode glow, sacred typography, and polished UI components.
+   ========================================================================== */
+
+/* Shared Section Headers & Sacred Badges */
+.section-header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+.section-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: linear-gradient(135deg, #FFF8EC 0%, #FDEBD2 100%);
+  color: #D96012;
+  border: 1.5px solid #DFB07A;
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 0.38rem 1.05rem;
+  border-radius: 9999px;
+  margin-bottom: 0.85rem;
+  box-shadow: 0 3px 10px rgba(217, 96, 18, 0.1);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  line-height: 1.2;
+  margin: 0 0 0.65rem 0;
+  letter-spacing: -0.01em;
+}
+
+.section-subtitle {
+  font-size: 0.98rem;
+  color: #4D5E52;
+  max-width: 720px;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* Harmonize Announcement Bar & Header Nav */
+.announcement-bar {
+  background: linear-gradient(90deg, #093528 0%, #0E4D3B 50%, #093528 100%);
+  border-bottom: 1.5px solid rgba(242, 159, 61, 0.35);
+}
+
+.figma-cat-link {
+  color: #0E4D3B;
+}
+
+.figma-cat-link:hover {
+  color: #D96012;
+  background: #FDEBD2;
+}
+
+.figma-cat-link.active {
+  color: #D96012;
+}
+
+.figma-cat-link.active::after {
+  background: linear-gradient(90deg, #D96012, #F29F3D);
+}
+
+.figma-cart-btn {
+  background: #FFF9EE;
+  border: 1.5px solid #E2B47E;
+  color: #0E4D3B;
+}
+
+.figma-cart-btn:hover {
+  background: #FDEBD2;
+  border-color: #D96012;
+  color: #D96012;
+}
+
+.figma-cart-badge {
+  background: #D96012;
+}
+
+/* Hero Banner Harmonization with Divine Bharat Palette */
+.figma-hero-banner.figma-hero-carousel {
+  background: #0B3A2C;
+  border: 2px solid #E2B47E;
+  box-shadow: 0 24px 56px -12px rgba(14, 77, 59, 0.42), 0 0 32px rgba(242, 159, 61, 0.28);
+}
+
+.hero-slide[data-slide-index="0"] {
+  background: radial-gradient(ellipse at 50% 35%, #125C46 0%, #0E4D3B 48%, #072B20 100%);
+}
+
+.hero-slide.slide-karungali {
+  background: radial-gradient(ellipse at 50% 35%, #5C2406 0%, #3A1504 55%, #1C0A02 100%);
+}
+
+.hero-slide.slide-temples {
+  background: radial-gradient(ellipse at 50% 35%, #4A2108 0%, #0E4D3B 62%, #082B20 100%);
+}
+
+.hero-slide.slide-jothidam {
+  background: radial-gradient(ellipse at 50% 35%, #144A3A 0%, #0D3428 60%, #061D16 100%);
+}
+
+.hero-slide.slide-tourism {
+  background: radial-gradient(ellipse at 50% 35%, #165240 0%, #0E3A2D 60%, #072219 100%);
+}
+
+.banner-btn-primary {
+  background: linear-gradient(135deg, #E0630F 0%, #D96012 100%);
+  box-shadow: 0 6px 20px rgba(217, 96, 18, 0.48);
+}
+
+.banner-btn-primary:hover {
+  background: linear-gradient(135deg, #C84B09 0%, #A63C06 100%);
+}
+
+.banner-badge-no1 {
+  background: linear-gradient(135deg, #D96012 0%, #F29F3D 100%);
+  border-color: #FEF3C7;
+}
+
+.carousel-nav-btn:hover {
+  background: #D96012;
+  border-color: #FDE6B8;
+}
+
+.carousel-dot.active {
+  background: linear-gradient(135deg, #D96012, #F29F3D);
+}
+
+.carousel-progress-fill,
+.site-scroll-progress-bar {
+  background: linear-gradient(90deg, #0E4D3B 0%, #D96012 52%, #F29F3D 100%);
+}
+
+/* Vedic Jothidam Portal — Parchment & Saffron-Green Harmony */
+.jothidam-portal-section {
+  background-color: transparent;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(242, 159, 61, 0.14) 0%, transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(14, 77, 59, 0.08) 0%, transparent 45%);
+  border-top: 1.5px solid rgba(217, 96, 18, 0.22);
+  border-bottom: 1.5px solid rgba(217, 96, 18, 0.22);
+}
+
+.jothidam-flow-chamber {
+  background: linear-gradient(165deg, #0E4D3B 0%, #083327 100%);
+  border: 1.5px solid #DFB07A;
+  box-shadow: 0 18px 44px rgba(14, 77, 59, 0.26), 0 0 24px rgba(242, 159, 61, 0.14);
+}
+
+.step-num-bubble {
+  background: #0E4D3B;
+  border-color: #F29F3D;
+  color: #FEF3C7;
+}
+
+.lifecycle-step.active .step-num-bubble {
+  background: #E0630F;
+  border-color: #FDE6B8;
+}
+
+.tracker-btn {
+  background: #E0630F;
+}
+
+.tracker-btn:hover {
+  background: #C44D08;
+}
+
+.jothidam-form-chamber {
+  background: linear-gradient(160deg, #FFF9EE 0%, #FEF5E3 100%);
+  border: 1.5px solid #DFB07A;
+  box-shadow: 0 16px 42px rgba(168, 92, 24, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.form-chamber-top {
+  border-bottom-color: rgba(217, 96, 18, 0.2);
+}
+
+.form-kavach-pill {
+  background: #E7F0EA;
+  color: #0E4D3B;
+  border: 1px solid rgba(14, 77, 59, 0.18);
+}
+
+.jothidam-input,
+.jothidam-textarea,
+.phone-input-wrap,
+.time-accuracy-select {
+  background: #FFFDF8;
+  border-color: #DFB07A;
+  color: #0E4D3B;
+}
+
+.jothidam-input:focus,
+.jothidam-textarea:focus,
+.phone-input-wrap:focus-within,
+.time-accuracy-select:focus {
+  border-color: #D96012;
+  background: #FFFFFF;
+  box-shadow: 0 0 0 3px rgba(217, 96, 18, 0.14);
+}
+
+.lang-pill {
+  background: #FFFDF8;
+  border-color: #DFB07A;
+  color: #0E4D3B;
+}
+
+.lang-option input:checked + .lang-pill {
+  background: #0E4D3B;
+  border-color: #0E4D3B;
+  color: #FFF8EC;
+}
+
+.jothidam-submit-btn {
+  background: linear-gradient(135deg, #D96012 0%, #E8741E 50%, #F29F3D 100%);
+  box-shadow: 0 8px 24px rgba(217, 96, 18, 0.35);
+}
+
+.jothidam-submit-btn:hover {
+  background: linear-gradient(135deg, #C24D09 0%, #D96012 100%);
+  box-shadow: 0 12px 28px rgba(217, 96, 18, 0.45);
+}
+
+/* Value Prop Section — Deep Temple Forest Green with Warm Parchment Accents */
+.value-prop-section {
+  background: linear-gradient(160deg, #0E4D3B 0%, #093528 100%);
+  border-top: 2px solid #DFB07A;
+  border-bottom: 2px solid #DFB07A;
+}
+
+.value-prop-title {
+  color: #FFF8EC;
+}
+
+.value-feature-card {
+  background: rgba(255, 248, 236, 0.06);
+  border: 1px solid rgba(242, 159, 61, 0.28);
+}
+
+.value-feature-card:hover {
+  background: rgba(255, 248, 236, 0.11);
+  border-color: #F29F3D;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.26), 0 0 22px rgba(242, 159, 61, 0.25);
+}
+
+.feature-icon-badge {
+  background: rgba(224, 99, 15, 0.26);
+  border-color: rgba(242, 159, 61, 0.55);
+  color: #FDE6B8;
+}
+
+.value-feature-card:hover .feature-icon-badge {
+  background: #E0630F;
+  color: #FFF8EC;
+}
+
+/* Devotional Products Section — Warm Sacred Parchment Surface */
+.devotional-products-section {
+  background: transparent;
+  border-top: none;
+  border-bottom: 1.5px solid rgba(217, 96, 18, 0.22);
+}
+
+.product-section-title {
+  color: #0E4D3B;
+}
+
+.product-see-all-link {
+  color: #D96012;
+}
+
+.product-devotional-card {
+  background: linear-gradient(165deg, #FFF9EE 0%, #FEF4E2 100%);
+  border: 1.5px solid #DFB07A;
+  box-shadow: 0 8px 24px rgba(168, 92, 24, 0.09);
+}
+
+.product-devotional-card:hover {
+  border-color: #D96012;
+  box-shadow: 0 18px 38px rgba(176, 84, 16, 0.18), 0 0 20px rgba(242, 159, 61, 0.22);
+}
+
+.product-pill-badge {
+  background: #FDEBD2;
+  color: #D96012;
+  border: 1px solid rgba(217, 96, 18, 0.22);
+}
+
+.product-item-title {
+  color: #0E4D3B;
+}
+
+.product-item-origin {
+  color: #5A655C;
+}
+
+.product-status-tag {
+  color: #0E4D3B;
+}
+
+.product-card-footer {
+  border-top-color: rgba(217, 96, 18, 0.25);
+}
+
+.product-price {
+  color: #0E4D3B;
+}
+
+.product-add-cart-btn {
+  background: linear-gradient(135deg, #D96012 0%, #E8741E 100%);
+  box-shadow: 0 4px 14px rgba(217, 96, 18, 0.28);
+}
+
+.product-add-cart-btn:hover {
+  background: linear-gradient(135deg, #BA4A08 0%, #D96012 100%);
+}
+
+.products-scroll-next-btn {
+  background: #FFF9EE;
+  border: 1.5px solid #DFB07A;
+  color: #0E4D3B;
+}
+
+.products-scroll-next-btn:hover {
+  background: #0E4D3B;
+  border-color: #0E4D3B;
+  color: #FFF8EC;
+}
+
+/* Spiritual Tourism Section — Warm Sacred Parchment Surface */
+.spiritual-tourism-section {
+  background: transparent;
+}
+
+.tourism-filter-btn {
+  background: #FFF9EE;
+  border: 1.5px solid #DFB07A;
+  color: #0E4D3B;
+}
+
+.tourism-filter-btn:hover {
+  border-color: #D96012;
+  color: #D96012;
+  background: #FDEBD2;
+}
+
+.tourism-filter-btn.active {
+  background: #0E4D3B;
+  border-color: #0E4D3B;
+  color: #FFF8EC;
+  box-shadow: 0 6px 16px rgba(14, 77, 59, 0.28);
+}
+
+.tourism-dest-card {
+  background: linear-gradient(165deg, #FFF9EE 0%, #FEF4E2 100%);
+  border: 1.5px solid #DFB07A;
+  box-shadow: 0 10px 28px rgba(168, 92, 24, 0.09);
+}
+
+.tourism-dest-card:hover {
+  border-color: #D96012;
+  box-shadow: 0 22px 48px rgba(176, 84, 16, 0.18), 0 0 22px rgba(242, 159, 61, 0.24);
+}
+
+.dest-card-title {
+  color: #0E4D3B;
+}
+
+.dest-card-desc {
+  color: #4D5E52;
+}
+
+.dest-feature-item {
+  color: #2A4035;
+}
+
+.dest-cta-btn {
+  background: linear-gradient(135deg, #D96012 0%, #E8741E 100%);
+  box-shadow: 0 6px 16px rgba(217, 96, 18, 0.3);
+}
+
+.dest-cta-btn:hover {
+  background: linear-gradient(135deg, #B84C0A 0%, #D96012 100%);
+  box-shadow: 0 10px 24px rgba(217, 96, 18, 0.42);
+}
+
+/* Back to Top FAB */
+.scroll-to-top-fab {
+  background: #0E4D3B;
+  border-color: #F29F3D;
+}
+
+.scroll-to-top-fab:hover {
+  background: #D96012;
+  border-color: #FFF8EC;
+}
+
+/* ==========================================================================
+   SHARED BUTTONS, MODALS, SEARCH DROPDOWN & TOASTS (DIVINE PARCHMENT STYLE)
+   ========================================================================== */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #D96012 0%, #E8741E 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  padding: 0.8rem 1.5rem;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(217, 96, 18, 0.32);
+  transition: all 0.25s ease;
+}
+
+.btn-primary:hover {
+  background: linear-gradient(135deg, #B84C0A 0%, #D96012 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(217, 96, 18, 0.42);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: #FFF9EE;
+  color: #0E4D3B;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 0.78rem 1.25rem;
+  border-radius: 12px;
+  border: 1.5px solid #DFB07A;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn-outline:hover {
+  background: #FDEBD2;
+  border-color: #D96012;
+  color: #D96012;
+}
+
+/* Modals Overlay & Card */
+.modal-overlay,
+.login-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 43, 32, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  z-index: 9999;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.modal-overlay.open,
+.login-modal-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.modal-card,
+.login-modal-card {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: linear-gradient(160deg, #FFF9EE 0%, #FEF4E2 100%);
+  border: 1.5px solid #DFB07A;
+  border-radius: 24px;
+  padding: 2.15rem 2rem;
+  position: relative;
+  box-shadow: 0 28px 70px rgba(7, 36, 27, 0.42), 0 0 30px rgba(242, 159, 61, 0.25);
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.modal-overlay.open .modal-card,
+.login-modal-overlay.open .login-modal-card {
+  transform: translateY(0) scale(1);
+}
+
+.modal-close-btn,
+.login-modal-close {
+  position: absolute;
+  top: 1.15rem;
+  right: 1.15rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #FDEBD2;
+  border: 1px solid #DFB07A;
+  color: #0E4D3B;
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.modal-close-btn:hover,
+.login-modal-close:hover {
+  background: #D96012;
+  color: #FFFFFF;
+  border-color: #D96012;
+}
+
+.login-modal-tabs {
+  display: flex;
+  gap: 0.5rem;
+  background: #F7E5C6;
+  padding: 0.3rem;
+  border-radius: 12px;
+  margin-bottom: 1.25rem;
+}
+
+.login-tab-btn {
+  flex: 1;
+  border: none;
+  background: transparent;
+  color: #0E4D3B;
+  font-weight: 700;
+  font-size: 0.86rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.login-tab-btn.active {
+  background: #0E4D3B;
+  color: #FFF8EC;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.9rem;
+}
+
+@media (max-width: 576px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.form-label {
+  display: block;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0E4D3B;
+  margin-bottom: 0.38rem;
+}
+
+.form-control {
+  width: 100%;
+  padding: 0.68rem 0.9rem;
+  background: #FFFDF8;
+  border: 1.5px solid #DFB07A;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  color: #0E4D3B;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus {
+  border-color: #D96012;
+  box-shadow: 0 0 0 3px rgba(217, 96, 18, 0.14);
+}
+
+/* Sacred Category Detail Modal Content */
+.cat-modal-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: #D96012;
+  background: #FDEBD2;
+  border: 1px solid #DFB07A;
+  padding: 0.25rem 0.8rem;
+  border-radius: 9999px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 0.65rem;
+}
+
+.cat-modal-title {
+  font-family: var(--font-serif);
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  line-height: 1.25;
+}
+
+.cat-modal-desc {
+  font-size: 0.94rem;
+  color: #425449;
+  line-height: 1.65;
+  margin-bottom: 1.15rem;
+}
+
+.cat-modal-highlights {
+  list-style: none;
+  padding: 1rem 1.15rem;
+  margin: 0 0 1.4rem 0;
+  background: rgba(255, 253, 248, 0.85);
+  border: 1px dashed #DFB07A;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.cat-modal-highlights li {
+  font-size: 0.88rem;
+  color: #0E4D3B;
+  font-weight: 600;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.cat-modal-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Search Auto-Suggest Dropdown */
+.search-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #FFF9EE;
+  border: 1.5px solid #DFB07A;
+  border-radius: 16px;
+  box-shadow: 0 16px 36px rgba(14, 77, 59, 0.16);
+  z-index: 500;
+  overflow: hidden;
+  display: none;
+}
+
+.search-dropdown.active,
+.search-dropdown.show {
+  display: block;
+}
+
+/* Toast Notification */
+.toast-notice {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(24px);
+  background: linear-gradient(135deg, #0E4D3B 0%, #093528 100%);
+  color: #FFF8EC;
+  border: 1.5px solid #F29F3D;
+  padding: 0.82rem 1.45rem;
+  border-radius: 9999px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  box-shadow: 0 12px 32px rgba(7, 36, 27, 0.35), 0 0 18px rgba(242, 159, 61, 0.3);
+  z-index: 10000;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.toast-notice.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+
+/* ==========================================================================
+   UNIQUE 3-POSTER HERO SHOWCASE: ROYAL MANDIR TORANA & SACRED ARCH STAGE
+   Spiritual Mode Illuminated Editorial Posters (3 Core Requirements)
+   ========================================================================== */
+.figma-hero-section {
+  padding: 1.5rem 0 2.75rem;
+  position: relative;
+  z-index: 10;
+}
+
+.sacred-poster-stage {
+  position: relative;
+  border-radius: 30px;
+  overflow: hidden;
+  border: 2px solid #DFB07A;
+  background: #0B3A2C;
+  box-shadow:
+    0 26px 64px -14px rgba(14, 77, 59, 0.34),
+    0 10px 26px rgba(176, 84, 16, 0.16),
+    inset 0 1px 0 rgba(255, 248, 236, 0.35);
+}
+
+body.spiritual-mode .sacred-poster-stage {
+  box-shadow:
+    0 28px 68px -12px rgba(14, 77, 59, 0.38),
+    0 0 38px rgba(242, 159, 61, 0.3),
+    inset 0 1px 0 rgba(254, 240, 199, 0.45);
+}
+
+/* Ornamental Corner Filigree Brackets */
+.poster-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  z-index: 12;
+  pointer-events: none;
+  border-color: rgba(242, 159, 61, 0.72);
+  border-style: solid;
+  border-width: 0;
+}
+
+.poster-corner.tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 10px; }
+.poster-corner.tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 10px; }
+.poster-corner.bl { bottom: 92px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 10px; }
+.poster-corner.br { bottom: 92px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 10px; }
+
+/* Slides Viewport */
+.sacred-slides-viewport {
+  position: relative;
+  min-height: 500px;
+  width: 100%;
+}
+
+/* Individual Sacred Poster Slide (Slow-Motion Cross-Fade) */
+.sacred-poster-slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 2.85rem 4.25rem 2.65rem;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.018);
+  transition: opacity 1.15s cubic-bezier(0.19, 1, 0.22, 1),
+              transform 1.15s cubic-bezier(0.19, 1, 0.22, 1);
+  z-index: 1;
+  overflow: hidden;
+}
+
+.sacred-poster-slide.active {
+  opacity: 1;
+  pointer-events: auto;
+  transform: scale(1);
+  z-index: 2;
+}
+
+/* Override any legacy hero-slide pseudo layers */
+.sacred-poster-slide::before {
+  display: none !important;
+}
+
+/* Theme 1: Deep Temple Emerald Sanctuary */
+.sacred-poster-slide.poster-theme-emerald {
+  background: radial-gradient(ellipse at 25% 25%, #16614A 0%, #0E4D3B 46%, #072B20 100%);
+  color: #FFF8EC;
+}
+
+/* Theme 2: Royal Sacred Saffron & Diya Amber */
+.sacred-poster-slide.poster-theme-saffron {
+  background: radial-gradient(ellipse at 25% 25%, #B84A0B 0%, #8C3306 48%, #471803 100%);
+  color: #FFF8EC;
+}
+
+/* Theme 3: Illuminated Sacred Manuscript Parchment */
+.sacred-poster-slide.poster-theme-parchment {
+  background: radial-gradient(ellipse at 22% 20%, #FFFBF2 0%, #FCECD0 52%, #F3D7A6 100%);
+  color: #0E4D3B;
+}
+
+/* Spiritual Ambient Orbs inside Each Poster */
+.poster-ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+  filter: blur(55px);
+  z-index: 0;
+}
+
+.poster-ambient-orb.orb-1 {
+  width: 340px;
+  height: 340px;
+  top: -110px;
+  left: -80px;
+  background: rgba(242, 159, 61, 0.24);
+  animation: posterOrbBreath 10s ease-in-out infinite;
+}
+
+.poster-ambient-orb.orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -140px;
+  right: 8%;
+  background: rgba(224, 99, 15, 0.22);
+  animation: posterOrbBreath 12s ease-in-out infinite reverse;
+}
+
+.poster-theme-parchment .poster-ambient-orb.orb-1 {
+  background: rgba(242, 159, 61, 0.34);
+}
+
+.poster-theme-parchment .poster-ambient-orb.orb-2 {
+  background: rgba(14, 77, 59, 0.12);
+}
+
+@keyframes posterOrbBreath {
+  0%, 100% { transform: scale(1); opacity: 0.65; }
+  50% { transform: scale(1.14); opacity: 1; }
+}
+
+/* Split Layout Grid */
+.poster-split-grid {
+  display: grid;
+  grid-template-columns: 1.18fr 0.92fr;
+  gap: 3rem;
+  align-items: center;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+}
+
+/* Left Story Column */
+.poster-story-col {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+.poster-eyebrow-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.38rem 0.95rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  background: rgba(255, 248, 236, 0.12);
+  border: 1px solid rgba(242, 159, 61, 0.52);
+  color: #FDE6B8;
+  backdrop-filter: blur(8px);
+  margin-bottom: 1.05rem;
+}
+
+.poster-theme-parchment .poster-eyebrow-pill {
+  background: rgba(217, 96, 18, 0.11);
+  border-color: rgba(217, 96, 18, 0.36);
+  color: #C24B08;
+}
+
+.eyebrow-pulse-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #F29F3D;
+  box-shadow: 0 0 10px rgba(242, 159, 61, 0.9);
+  animation: eyebrowDotPulse 2.8s ease-in-out infinite;
+}
+
+.poster-theme-parchment .eyebrow-pulse-dot {
+  background: #D96012;
+}
+
+@keyframes eyebrowDotPulse {
+  0%, 100% { transform: scale(1); opacity: 0.85; }
+  50% { transform: scale(1.35); opacity: 1; }
+}
+
+.poster-headline {
+  font-family: var(--font-serif);
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  margin: 0;
+  color: #FFF8EC;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.32);
+}
+
+.poster-gold-word {
+  color: #F7B74E;
+}
+
+.poster-theme-parchment .poster-headline {
+  color: #0E4D3B;
+  text-shadow: none;
+}
+
+.poster-theme-parchment .poster-gold-word {
+  color: #D96012;
+}
+
+/* Signature Diamond Ornament Rule inside Poster */
+.poster-ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 210px;
+  margin: 1rem 0 1rem;
+}
+
+.poster-ornament-rule .p-bar {
+  flex: 1;
+  height: 1.5px;
+  background: linear-gradient(90deg, #F29F3D 0%, rgba(242, 159, 61, 0.25) 100%);
+}
+
+.poster-ornament-rule .p-bar.short {
+  flex: 0.45;
+  background: linear-gradient(90deg, rgba(242, 159, 61, 0.8) 0%, transparent 100%);
+}
+
+.poster-ornament-rule .p-diamond {
+  width: 9px;
+  height: 9px;
+  background: #F29F3D;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px rgba(242, 159, 61, 0.7);
+}
+
+.poster-theme-parchment .poster-ornament-rule .p-bar {
+  background: linear-gradient(90deg, #D96012 0%, rgba(217, 96, 18, 0.2) 100%);
+}
+
+.poster-theme-parchment .poster-ornament-rule .p-diamond {
+  background: #D96012;
+}
+
+.poster-lead-text {
+  font-size: 0.98rem;
+  line-height: 1.65;
+  color: rgba(255, 248, 236, 0.9);
+  max-width: 550px;
+  margin: 0 0 1.25rem 0;
+}
+
+.poster-theme-parchment .poster-lead-text {
+  color: #3B4E43;
+}
+
+/* Sacred Pillar Chips */
+.poster-pillars-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-bottom: 1.55rem;
+}
+
+.poster-pillar-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  padding: 0.38rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(255, 248, 236, 0.1);
+  border: 1px solid rgba(254, 240, 199, 0.24);
+  color: #FFF6E5;
+  backdrop-filter: blur(6px);
+}
+
+.poster-theme-parchment .poster-pillar-chip {
+  background: rgba(255, 253, 248, 0.85);
+  border-color: #DFB07A;
+  color: #0E4D3B;
+}
+
+/* Poster CTAs */
+.poster-cta-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.poster-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(135deg, #E0630F 0%, #D96012 55%, #F29F3D 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.82rem 1.65rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1px solid rgba(254, 240, 199, 0.45);
+  box-shadow: 0 10px 24px rgba(217, 96, 18, 0.42);
+  transition: transform 0.4s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.4s ease;
+  cursor: pointer;
+}
+
+.poster-cta-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(217, 96, 18, 0.56), 0 0 18px rgba(242, 159, 61, 0.45);
+}
+
+.poster-cta-primary .cta-arrow {
+  transition: transform 0.35s ease;
+}
+
+.poster-cta-primary:hover .cta-arrow {
+  transform: translateX(4px);
+}
+
+.poster-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 248, 236, 0.12);
+  color: #FFF8EC;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  padding: 0.8rem 1.4rem;
+  border-radius: 9999px;
+  text-decoration: none;
+  border: 1.5px solid rgba(254, 240, 199, 0.42);
+  backdrop-filter: blur(8px);
+  cursor: pointer;
+  transition: all 0.35s ease;
+}
+
+.poster-cta-secondary:hover {
+  background: rgba(255, 248, 236, 0.22);
+  border-color: #FDE6B8;
+  transform: translateY(-2px);
+}
+
+.poster-theme-parchment .poster-cta-secondary {
+  background: #0E4D3B;
+  color: #FFF8EC;
+  border-color: #0E4D3B;
+}
+
+.poster-theme-parchment .poster-cta-secondary:hover {
+  background: #093528;
+  border-color: #093528;
+}
+
+/* Right Column: Sculpted Temple Arch Visual Stage */
+.poster-arch-col {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+}
+
+/* Rotating Golden Mandala Halo Behind the Arch */
+.arch-mandala-halo {
+  position: absolute;
+  width: 480px;
+  height: 480px;
+  border-radius: 50%;
+  background-image: url("assets/sri-yantra-gold.svg");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  opacity: 0.48;
+  animation: archMandalaRotate 48s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.spiritual-mode .arch-mandala-halo {
+  opacity: 0.72;
+  filter: drop-shadow(0 0 18px rgba(242, 159, 61, 0.45));
+}
+
+/* On the light parchment poster use the maroon Sri Yantra for contrast */
+.poster-theme-parchment .arch-mandala-halo {
+  background-image: url("assets/sri-yantra.svg");
+}
+
+@keyframes archMandalaRotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Sculpted Gopuram / Sanctuary Arch Frame */
+.sacred-temple-arch {
+  position: relative;
+  width: 320px;
+  height: 390px;
+  border-radius: 170px 170px 26px 26px;
+  overflow: hidden;
+  border: 2.5px solid #F29F3D;
+  box-shadow:
+    0 22px 52px rgba(0, 0, 0, 0.38),
+    0 0 0 6px rgba(242, 159, 61, 0.16),
+    inset 0 0 0 2px rgba(255, 248, 236, 0.25);
+  background: #0B3529;
+  z-index: 2;
+}
+
+.poster-theme-parchment .sacred-temple-arch {
+  border-color: #D96012;
+  box-shadow:
+    0 22px 48px rgba(168, 92, 24, 0.24),
+    0 0 0 6px rgba(217, 96, 18, 0.12);
+}
+
+.arch-hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1);
+  transition: transform 1.2s ease;
+}
+
+.sacred-poster-slide.active .arch-hero-photo {
+  animation: kenBurnsSlow 16s ease-in-out infinite alternate;
+}
+
+.arch-photo-tint {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 77, 59, 0.12) 0%, rgba(0, 0, 0, 0.04) 45%, rgba(8, 34, 26, 0.84) 100%);
+  pointer-events: none;
+}
+
+.poster-theme-saffron .arch-photo-tint {
+  background: linear-gradient(180deg, rgba(140, 51, 6, 0.15) 0%, rgba(0, 0, 0, 0.05) 45%, rgba(65, 22, 4, 0.86) 100%);
+}
+
+/* Sacred Crown Emblem Nestled at Arch Peak */
+.arch-crown-emblem {
+  position: absolute;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(14, 77, 59, 0.78);
+  border: 1.5px solid #F29F3D;
+  color: #FEF3C7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-family: serif;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32), 0 0 14px rgba(242, 159, 61, 0.5);
+  z-index: 3;
+}
+
+.arch-bottom-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 3;
+  text-align: center;
+  background: rgba(11, 46, 35, 0.72);
+  border: 1px solid rgba(242, 159, 61, 0.45);
+  border-radius: 14px;
+  padding: 0.65rem 0.85rem;
+  backdrop-filter: blur(10px);
+}
+
+.arch-cap-kicker {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  color: #F7B74E;
+  margin-bottom: 0.15rem;
+}
+
+.arch-cap-title {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #FFF8EC;
+}
+
+/* Floating Sacred Metric Badges Overlapping the Arch */
+.arch-float-badge {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.65rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgba(255, 249, 238, 0.96) 0%, rgba(252, 239, 216, 0.94) 100%);
+  border: 1.5px solid #DFB07A;
+  color: #0E4D3B;
+  box-shadow: 0 12px 28px rgba(7, 36, 27, 0.28), 0 0 14px rgba(242, 159, 61, 0.24);
+  backdrop-filter: blur(10px);
+  text-align: left;
+}
+
+.arch-float-badge .float-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #FDEBD2;
+  border: 1px solid #E2B47E;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.arch-float-badge strong {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  line-height: 1.2;
+}
+
+.arch-float-badge span {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #5A655C;
+}
+
+.arch-float-badge.top-left {
+  top: 26px;
+  left: -8px;
+  animation: sacredFloatBadgeA 6.5s ease-in-out infinite;
+}
+
+.arch-float-badge.bottom-right {
+  bottom: 34px;
+  right: -8px;
+  animation: sacredFloatBadgeB 7.5s ease-in-out infinite;
+}
+
+@keyframes sacredFloatBadgeA {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+@keyframes sacredFloatBadgeB {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(7px); }
+}
+
+/* Previous / Next Subtle Sanctuary Arrows */
+.sacred-nav-arrow {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 248, 236, 0.18);
+  border: 1.5px solid rgba(242, 159, 61, 0.55);
+  color: #FFF8EC;
+  font-size: 1.65rem;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.sacred-nav-arrow:hover {
+  background: #D96012;
+  border-color: #FFF8EC;
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.08);
+  box-shadow: 0 0 18px rgba(242, 159, 61, 0.55);
+}
+
+.sacred-nav-arrow.prev { left: 1rem; }
+.sacred-nav-arrow.next { right: 1rem; }
+
+/* Unique Bottom 3-Poster Interactive Story Tabs Strip */
+.poster-story-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background: linear-gradient(180deg, #FFF9EE 0%, #FCECD2 100%);
+  border-top: 1.5px solid #DFB07A;
+  position: relative;
+  z-index: 10;
+}
+
+.poster-tab-btn {
+  appearance: none;
+  border: none;
+  border-right: 1px solid rgba(217, 96, 18, 0.2);
+  background: transparent;
+  padding: 0.95rem 1.35rem 1.05rem;
+  text-align: left;
+  cursor: pointer;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+  transition: background 0.35s ease;
+}
+
+.poster-tab-btn:last-child {
+  border-right: none;
+}
+
+.poster-tab-btn:hover {
+  background: rgba(217, 96, 18, 0.08);
+}
+
+.poster-tab-btn.active {
+  background: linear-gradient(180deg, #FFFDF7 0%, #FDEBD2 100%);
+  width: 100%;
+  box-shadow: none;
+}
+
+.poster-tab-top {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
+.poster-tab-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(14, 77, 59, 0.12);
+  color: #0E4D3B;
+  flex-shrink: 0;
+  transition: all 0.35s ease;
+}
+
+.poster-tab-btn.active .poster-tab-num {
+  background: #D96012;
+  color: #FFFFFF;
+  box-shadow: 0 0 10px rgba(217, 96, 18, 0.45);
+}
+
+.poster-tab-title {
+  font-family: var(--font-serif);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  line-height: 1.25;
+}
+
+.poster-tab-sub {
+  font-size: 0.76rem;
+  color: #5A655C;
+  padding-left: 2.05rem;
+  font-weight: 500;
+}
+
+.poster-tab-progress {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: rgba(217, 96, 18, 0.14);
+  overflow: hidden;
+}
+
+.poster-tab-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0E4D3B 0%, #D96012 55%, #F29F3D 100%);
+}
+
+/* Responsive Adjustments for 3-Poster Sanctuary Showcase */
+@media (max-width: 1080px) {
+  .sacred-poster-slide {
+    padding: 2.5rem 3.25rem;
+  }
+  .poster-split-grid {
+    gap: 2rem;
+  }
+  .poster-headline {
+    font-size: 2.25rem;
+  }
+  .sacred-temple-arch {
+    width: 280px;
+    height: 350px;
+  }
+  .arch-float-badge.top-left { left: -14px; }
+  .arch-float-badge.bottom-right { right: -14px; }
+}
+
+@media (max-width: 860px) {
+  .sacred-slides-viewport {
+    min-height: 760px;
+  }
+  .sacred-poster-slide {
+    padding: 2.25rem 1.75rem 2rem;
+  }
+  .poster-split-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .poster-story-col {
+    align-items: center;
+    text-align: center;
+  }
+  .poster-ornament-rule {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .poster-pillars-row,
+  .poster-cta-bar {
+    justify-content: center;
+  }
+  .sacred-temple-arch {
+    width: 260px;
+    height: 310px;
+  }
+  .arch-float-badge {
+    display: none;
+  }
+  .poster-story-tabs {
+    grid-template-columns: 1fr;
+  }
+  .poster-tab-btn {
+    border-right: none;
+    border-bottom: 1px solid rgba(217, 96, 18, 0.18);
+    padding: 0.78rem 1rem;
+  }
+  .poster-tab-btn:last-child {
+    border-bottom: none;
+  }
+  .sacred-nav-arrow {
+    top: 30%;
+  }
+}
+
+@media (max-width: 576px) {
+  .sacred-slides-viewport {
+    min-height: 790px;
+  }
+  .poster-headline {
+    font-size: 1.9rem;
+  }
+  .sacred-nav-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 1.35rem;
+  }
+}
+
+/* ==========================================================================
+   SHOP BY CATEGORY — circular gold-ring strip above the product cards
+   ========================================================================== */
+.shop-cat-block {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.shop-cat-title {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.shop-cat-underline {
+  display: block;
+  width: 54px;
+  height: 3px;
+  margin: 0.6rem auto 1.9rem;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #D96012, #F29F3D);
+}
+
+.shop-cat-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2.15rem 2.25rem;
+  max-width: 1060px;
+  margin: 0 auto;
+  align-items: flex-start;
+}
+
+.shop-cat-item {
+  appearance: none;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.35rem 0.25rem;
+  flex: 0 0 176px;
+  font-family: inherit;
+  color: #0E4D3B;
+}
+
+.shop-cat-circle {
+  width: 138px;
+  height: 138px;
+  border-radius: 50%;
+  border: 3.5px solid #F29F3D;
+  padding: 5px;
+  background: #FFF9EE;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(168, 92, 24, 0.16), 0 0 12px rgba(242, 159, 61, 0.14);
+  transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.55s cubic-bezier(0.19, 1, 0.22, 1),
+              border-color 0.35s ease;
+}
+
+.shop-cat-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.shop-cat-img-yantra {
+  object-fit: contain;
+  padding: 12px;
+  background: radial-gradient(circle at 35% 30%, #4A1C08, #140804);
+}
+
+.shop-cat-item:hover .shop-cat-img {
+  transform: scale(1.08);
+}
+
+.shop-cat-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #0E4D3B;
+  max-width: 152px;
+  transition: color 0.3s ease;
+}
+
+.shop-cat-item:hover .shop-cat-circle,
+.shop-cat-item:focus-visible .shop-cat-circle {
+  transform: translateY(-6px) scale(1.05);
+  border-color: #D96012;
+  box-shadow: 0 18px 34px rgba(176, 84, 16, 0.28), 0 0 22px rgba(242, 159, 61, 0.42);
+}
+
+.shop-cat-item:hover .shop-cat-name,
+.shop-cat-item.active .shop-cat-name {
+  color: #D96012;
+}
+
+.shop-cat-item.active .shop-cat-circle {
+  border-color: #D96012;
+  box-shadow: 0 0 0 5px rgba(242, 159, 61, 0.3), 0 14px 28px rgba(176, 84, 16, 0.24);
+}
+
+@media (max-width: 1100px) {
+  .shop-cat-item {
+    flex: 0 0 156px;
+  }
+  .shop-cat-circle {
+    width: 122px;
+    height: 122px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shop-cat-row {
+    gap: 1.35rem 1rem;
+  }
+  .shop-cat-item {
+    flex: 0 0 108px;
+  }
+  .shop-cat-circle {
+    width: 94px;
+    height: 94px;
+  }
+  .shop-cat-name {
+    font-size: 0.9rem;
+  }
+  .shop-cat-title {
+    font-size: 1.75rem;
+  }
+}
+
+
+/* ==========================================================================
+   UNIFIED SITE-WIDE SECTION HEADER SYSTEM (100% Consistent Centered UI)
+   ========================================================================== */
+.section-header,
+.product-section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  margin: 0 auto 2.5rem;
+  max-width: 820px;
+}
+
+.shop-cat-block .section-header {
+  margin-bottom: 1.85rem;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 2.35rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  line-height: 1.2;
+  margin: 0;
+  letter-spacing: -0.01em;
+  text-align: center;
+}
+
+.section-title-light {
+  color: #FFF8EC;
+}
+
+.section-badge-dark {
+  background: rgba(242, 159, 61, 0.16);
+  color: #FDE6B8;
+  border: 1.5px solid rgba(242, 159, 61, 0.5);
+  box-shadow: 0 0 14px rgba(242, 159, 61, 0.2);
+}
+
+.section-ornament {
+  max-width: 190px;
+  margin: 0.75rem auto 0.95rem;
+}
+
+.section-ornament-light .orn-bar {
+  background: linear-gradient(90deg, rgba(242, 159, 61, 0.15) 0%, #F29F3D 50%, rgba(242, 159, 61, 0.15) 100%);
+}
+
+.section-ornament-light .orn-diamond {
+  background: #F29F3D;
+  box-shadow: 0 0 10px rgba(242, 159, 61, 0.65);
+}
+
+.section-subtitle {
+  font-size: 0.98rem;
+  color: #4D5E52;
+  max-width: 680px;
+  margin: 0 auto;
+  line-height: 1.65;
+  text-align: center;
+}
+
+.product-see-all-link {
+  margin-top: 0.9rem;
+  padding: 0.35rem 1rem;
+  border-radius: 9999px;
+  background: #FFF9EE;
+  border: 1.5px solid #DFB07A;
+  color: #D96012;
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  transition: all 0.25s ease;
+}
+
+.product-see-all-link:hover {
+  background: #D96012;
+  border-color: #D96012;
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+.tourism-filter-pills {
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .section-title {
+    font-size: 1.85rem;
+  }
+}
+
+
+/* ==========================================================================
+   ALL-IN-ONE SPIRITUAL TRAVEL PLATFORM (Divine Bharat Temple-Arch Cards)
+   Adapted to our Parchment, Saffron-Gold & Deep Temple Green UI
+   ========================================================================== */
+.travel-platform-block {
+  margin-bottom: 4rem;
+}
+
+.travel-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.travel-arch-card {
+  background: linear-gradient(160deg, #FFF9EE 0%, #FEF4E1 60%, #FCEBD0 100%);
+  border: 1.5px solid #DFB07A;
+  border-radius: 24px;
+  padding: 1.15rem 1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 24px rgba(168, 92, 24, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+              border-color 0.45s ease;
+}
+
+.travel-arch-card:hover {
+  transform: translateY(-7px);
+  border-color: #D96012;
+  box-shadow: 0 20px 42px rgba(176, 84, 16, 0.19), 0 0 22px rgba(242, 159, 61, 0.26);
+}
+
+/* Sculpted Temple Arch Photo Frame (Adapts the reference into our Sanctum Arch UI) */
+.travel-arch-frame {
+  position: relative;
+  width: 100%;
+  height: 158px;
+  border-radius: 120px 120px 18px 18px;
+  overflow: hidden;
+  border: 2px solid #F29F3D;
+  background: #0E4D3B;
+  margin-bottom: 1.05rem;
+  box-shadow: 0 8px 18px rgba(14, 77, 59, 0.16);
+}
+
+.travel-arch-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.travel-arch-card:hover .travel-arch-img {
+  transform: scale(1.09);
+}
+
+.travel-arch-icon {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(14, 77, 59, 0.84);
+  border: 1.5px solid #F29F3D;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.92rem;
+  backdrop-filter: blur(6px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+}
+
+.travel-arch-title {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  margin: 0 0 0.22rem 0;
+  line-height: 1.25;
+}
+
+.travel-arch-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #5A655C;
+  margin: 0;
+}
+
+.travel-arch-orn {
+  max-width: 110px;
+  margin: 0.65rem auto 0.9rem;
+}
+
+/* Divine Bharat Book Now Pill with Saffron Arrow Circle */
+.travel-book-pill {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.5rem 0.42rem 1.05rem;
+  border-radius: 9999px;
+  background: #FFFDF8;
+  border: 1.5px solid #DFB07A;
+  color: #0E4D3B;
+  font-family: var(--font-sans);
+  font-size: 0.84rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.travel-arrow-circle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D96012, #F29F3D);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.travel-arch-card:hover .travel-book-pill {
+  background: #0E4D3B;
+  border-color: #0E4D3B;
+  color: #FFF8EC;
+  box-shadow: 0 6px 16px rgba(14, 77, 59, 0.25);
+}
+
+.travel-arch-card:hover .travel-arrow-circle {
+  transform: translateX(3px);
+}
+
+@media (max-width: 1120px) {
+  .travel-platform-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .travel-platform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+  .travel-arch-frame {
+    height: 138px;
+  }
+}
+
+@media (max-width: 440px) {
+  .travel-platform-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   CHOOSE YOUR PILGRIMAGE DESTINATION — 4-Column Divine Bharat Parchment Cards
+   Adapted to our Parchment, Saffron-Gold & Deep Temple Green UI
+   ========================================================================== */
+.pilgrimage-dest-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.pilgrimage-card {
+  padding: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(165deg, #FFF9EE 0%, #FEF4E2 60%, #FCECD2 100%);
+  border: 1.5px solid #DFB07A;
+  box-shadow: 0 10px 26px rgba(168, 92, 24, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.pilgrimage-card:hover {
+  transform: translateY(-7px);
+  border-color: #D96012;
+  box-shadow: 0 22px 44px rgba(176, 84, 16, 0.19), 0 0 22px rgba(242, 159, 61, 0.26);
+}
+
+.pilgrimage-img-box {
+  position: relative;
+  width: 100%;
+  height: 195px;
+  overflow: hidden;
+  background: #0E4D3B;
+}
+
+.pilgrimage-img-box::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(14, 77, 59, 0.08) 0%, rgba(14, 77, 59, 0.04) 45%, rgba(8, 36, 27, 0.72) 100%);
+  pointer-events: none;
+}
+
+.pilgrimage-state-pill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  background: rgba(255, 249, 238, 0.94);
+  color: #0E4D3B;
+  border: 1px solid #DFB07A;
+  font-size: 0.73rem;
+  font-weight: 800;
+  padding: 0.26rem 0.72rem;
+  border-radius: 9999px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(6px);
+}
+
+.pilgrimage-kshetra-tag {
+  position: absolute;
+  bottom: 10px;
+  left: 12px;
+  z-index: 2;
+  color: #FDE6B8;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
+}
+
+.pilgrimage-card-body {
+  padding: 1.15rem 1.2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.pilgrimage-title {
+  font-family: var(--font-serif);
+  font-size: 1.28rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.25;
+}
+
+.pilgrimage-meta {
+  font-size: 0.83rem;
+  color: #4D5E52;
+  line-height: 1.48;
+  margin: 0;
+}
+
+.pilgrimage-orn {
+  max-width: 110px;
+  margin: 0.75rem 0 0.85rem;
+}
+
+.pilgrimage-card-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pilgrimage-service-tag {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #D96012;
+  background: #FDEBD2;
+  border: 1px solid rgba(217, 96, 18, 0.22);
+  padding: 0.24rem 0.65rem;
+  border-radius: 9999px;
+}
+
+.pilgrimage-arrow-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #D96012, #F29F3D);
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(217, 96, 18, 0.32);
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1), background 0.3s ease;
+}
+
+.pilgrimage-card:hover .pilgrimage-arrow-btn {
+  background: #0E4D3B;
+  transform: translateX(4px);
+}
+
+@media (max-width: 1120px) {
+  .pilgrimage-dest-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .pilgrimage-dest-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   DEVOTIONAL STORE PRODUCT CARDS (Matching Reference Design in Divine UI)
+   Padded square image, top-right % OFF badge, title, sale + strikethrough MRP,
+   and full-width rounded saffron "Add To Cart" pill button.
+   ========================================================================== */
+.store-product-card {
+  flex: 0 0 360px;
+  padding: 14px;
+  border-radius: 18px;
+  background: linear-gradient(165deg, #FFFBF3 0%, #FEF5E4 100%);
+  border: 1.5px solid #DFB07A;
+  box-shadow: 0 8px 24px rgba(168, 92, 24, 0.09);
+  display: flex;
+  flex-direction: column;
+}
+
+.store-product-card:hover {
+  transform: translateY(-7px);
+  border-color: #D96012;
+  box-shadow: 0 20px 42px rgba(176, 84, 16, 0.18), 0 0 20px rgba(242, 159, 61, 0.24);
+}
+
+.store-img-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0E4D3B;
+  margin-bottom: 1rem;
+}
+
+.store-discount-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: #5E1410;
+  color: #FFF8EC;
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  padding: 0.32rem 0.72rem;
+  border-bottom-left-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.28);
+  z-index: 2;
+}
+
+.store-card-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  padding: 0 0.15rem 0.15rem;
+}
+
+.store-product-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #0E4D3B;
+  line-height: 1.42;
+  margin: 0 0 0.85rem 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.84em;
+}
+
+.store-price-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+.store-sale-price {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #0E4D3B;
+}
+
+.store-mrp-price {
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #9A8C7D;
+  text-decoration: line-through;
+}
+
+.store-add-btn {
+  margin-top: auto;
+  width: 100%;
+  padding: 0.82rem 1.25rem;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, #D96012 0%, #E0531A 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(217, 96, 18, 0.3);
+  transition: transform 0.35s cubic-bezier(0.19, 1, 0.22, 1),
+              box-shadow 0.35s ease,
+              background 0.3s ease;
+}
+
+.store-add-btn:hover {
+  background: linear-gradient(135deg, #B84A0A 0%, #D96012 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(217, 96, 18, 0.42);
+}
+
+@media (max-width: 640px) {
+  .store-product-card {
+    flex: 0 0 290px;
+  }
+}
+
+
+/* ==========================================================================
+   07. ROYAL DIVINE BHARAT SACRED FOOTER
+   Deep Temple Forest Green (#0E4D3B), Saffron-Gold (#F29F3D), Warm Cream (#FFF8EC)
+   ========================================================================== */
+.divine-footer {
+  position: relative;
+  z-index: 10;
+  background: linear-gradient(170deg, #0E4D3B 0%, #093528 58%, #06241B 100%);
+  color: #FEF6E6;
+  padding: 4rem 0 2.25rem;
+  margin-top: 2rem;
+  overflow: hidden;
+}
+
+.divine-footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 12% 15%, rgba(242, 159, 61, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 88% 85%, rgba(217, 96, 18, 0.14) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+.divine-footer-top-border {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, rgba(217, 96, 18, 0.25) 0%, #D96012 30%, #F29F3D 50%, #D96012 70%, rgba(217, 96, 18, 0.25) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.footer-border-diamond {
+  background: #0E4D3B;
+  color: #F29F3D;
+  font-size: 0.95rem;
+  padding: 0 0.7rem;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(242, 159, 61, 0.8);
+}
+
+/* Newsletter / Daily Panchangam Strip */
+.footer-newsletter-banner {
+  position: relative;
+  z-index: 2;
+  background: rgba(255, 248, 236, 0.06);
+  border: 1.5px solid rgba(242, 159, 61, 0.34);
+  border-radius: 22px;
+  padding: 1.85rem 2.25rem;
+  margin-bottom: 3.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  flex-wrap: wrap;
+  backdrop-filter: blur(8px);
+}
+
+.footer-news-text {
+  max-width: 560px;
+}
+
+.footer-news-eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #F7B74E;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+
+.footer-news-title {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: #FFF8EC;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.28;
+}
+
+.footer-news-sub {
+  font-size: 0.86rem;
+  color: #CBE0D2;
+  margin: 0;
+}
+
+.footer-news-form {
+  display: flex;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 280px;
+  max-width: 440px;
+}
+
+.footer-news-input {
+  flex: 1;
+  padding: 0.78rem 1.15rem;
+  border-radius: 9999px;
+  border: 1.5px solid rgba(242, 159, 61, 0.42);
+  background: rgba(255, 248, 236, 0.1);
+  color: #FFF8EC;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.footer-news-input::placeholder {
+  color: rgba(254, 246, 230, 0.62);
+}
+
+.footer-news-input:focus {
+  border-color: #F29F3D;
+  background: rgba(255, 248, 236, 0.16);
+}
+
+.footer-news-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.78rem 1.45rem;
+  border-radius: 9999px;
+  border: none;
+  background: linear-gradient(135deg, #D96012 0%, #F29F3D 100%);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(217, 96, 18, 0.4);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.footer-news-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(217, 96, 18, 0.55);
+}
+
+/* Main 4-Column Footer Grid */
+.divine-footer-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 1fr 1.1fr;
+  gap: 2.5rem;
+  padding-bottom: 2.75rem;
+  border-bottom: 1px solid rgba(242, 159, 61, 0.22);
+}
+
+.footer-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  margin-bottom: 1rem;
+}
+
+.footer-lotus-svg {
+  width: 54px;
+  height: 44px;
+  flex-shrink: 0;
+  filter: drop-shadow(0 4px 10px rgba(242, 159, 61, 0.3));
+}
+
+.footer-brand-name {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #FFF8EC;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.footer-brand-tagline {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #F7B74E;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-top: 2px;
+}
+
+.footer-brand-desc {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  color: #CBE0D2;
+  margin: 0 0 1.25rem 0;
+}
+
+.footer-contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.footer-contact-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  color: #FDE6B8;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+a.footer-contact-item:hover {
+  color: #FFFFFF;
+}
+
+.footer-col-heading {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: #F7B74E;
+  margin: 0 0 1.1rem 0;
+  letter-spacing: 0.02em;
+}
+
+.footer-link-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.62rem;
+}
+
+.footer-link-list a {
+  color: #DCECE1;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.25s ease, transform 0.25s ease;
+  display: inline-block;
+}
+
+.footer-link-list a:hover {
+  color: #F7B74E;
+  transform: translateX(4px);
+}
+
+.footer-trust-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin-top: 1.2rem;
+}
+
+.footer-trust-pill {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #FEF3C7;
+  background: rgba(242, 159, 61, 0.14);
+  border: 1px solid rgba(242, 159, 61, 0.35);
+  padding: 0.26rem 0.65rem;
+  border-radius: 9999px;
+}
+
+/* Bottom Bar */
+.divine-footer-bottom {
+  position: relative;
+  z-index: 2;
+  padding-top: 1.65rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.footer-copy {
+  font-size: 0.82rem;
+  color: #B4CEBC;
+  margin: 0;
+}
+
+.footer-copy strong {
+  color: #F7B74E;
+}
+
+.footer-quick-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.footer-ctrl-btn {
+  padding: 0.36rem 0.85rem;
+  border-radius: 9999px;
+  background: rgba(255, 248, 236, 0.08);
+  border: 1px solid rgba(242, 159, 61, 0.38);
+  color: #FEF3C7;
+  font-family: var(--font-sans);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.footer-ctrl-btn:hover {
+  background: #D96012;
+  border-color: #F29F3D;
+  color: #FFFFFF;
+}
+
+@media (max-width: 1024px) {
+  .divine-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .divine-footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-newsletter-banner {
+    padding: 1.35rem 1.25rem;
+  }
+  .footer-news-form {
+    flex-direction: column;
+    min-width: 100%;
+  }
+  .divine-footer-bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+
+/* ==========================================================================
+   MOST ASKED QUESTIONS — DIVINE BHARAT PARCHMENT FAQ ACCORDION
+   ========================================================================== */
+.divine-faq-section {
+  padding: 4rem 0 4.5rem;
+  position: relative;
+  z-index: 10;
+  border-top: 1.5px solid rgba(217, 96, 18, 0.22);
+}
+
+.divine-faq-list {
+  max-width: 980px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.divine-faq-item {
+  background: linear-gradient(155deg, #FFF9EE 0%, #FEF4E2 65%, #FCECD2 100%);
+  border: 1.5px solid #DFB07A;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 16px rgba(168, 92, 24, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: border-color 0.35s ease, box-shadow 0.4s ease, transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.divine-faq-item:hover {
+  border-color: #D96012;
+  box-shadow: 0 10px 24px rgba(176, 84, 16, 0.14);
+}
+
+.divine-faq-item.open {
+  border-color: #D96012;
+  background: linear-gradient(155deg, #FFFBF4 0%, #FEF5E4 100%);
+  box-shadow: 0 12px 28px rgba(176, 84, 16, 0.16), 0 0 16px rgba(242, 159, 61, 0.2);
+}
+
+.divine-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 1.25rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.faq-q-text {
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0E4D3B;
+  line-height: 1.4;
+  transition: color 0.25s ease;
+}
+
+.divine-faq-item.open .faq-q-text,
+.divine-faq-trigger:hover .faq-q-text {
+  color: #D96012;
+}
+
+.faq-chevron {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #FDEBD2;
+  border: 1px solid #DFB07A;
+  color: #0E4D3B;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.45s cubic-bezier(0.19, 1, 0.22, 1), background 0.3s ease, color 0.3s ease;
+}
+
+.divine-faq-item.open .faq-chevron {
+  transform: rotate(180deg);
+  background: #D96012;
+  border-color: #D96012;
+  color: #FFFFFF;
+}
+
+.divine-faq-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.55s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.45s ease;
+  opacity: 0;
+}
+
+.divine-faq-item.open .divine-faq-panel {
+  max-height: 320px;
+  opacity: 1;
+}
+
+.divine-faq-answer {
+  padding: 0 1.5rem 1.35rem;
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: #425449;
+  border-top: 1px dashed rgba(217, 96, 18, 0.22);
+  padding-top: 0.95rem;
+}
+
+@media (max-width: 640px) {
+  .divine-faq-trigger {
+    padding: 1.05rem 1.15rem;
+  }
+  .faq-q-text {
+    font-size: 0.94rem;
+  }
+  .divine-faq-answer {
+    padding: 0.85rem 1.15rem 1.15rem;
+    font-size: 0.88rem;
+  }
+}
+
+
+/* ==========================================================================
+   SIMPLIFIED VEDIC JOTHIDAM SINGLE-CARD PORTAL
+   Clean, calm, minimal parchment card — effortless 15-second submission
+   ========================================================================== */
+.jothidam-simple-card {
+  max-width: 760px;
+  margin: 0 auto;
+  background: linear-gradient(160deg, #FFFBF3 0%, #FEF5E4 100%);
+  border: 1.5px solid #DFB07A;
+  border-radius: 24px;
+  padding: 2rem 2.25rem 1.85rem;
+  box-shadow: 0 14px 38px rgba(168, 92, 24, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.jothidam-mini-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.65rem;
+  padding-bottom: 1.35rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px dashed rgba(217, 96, 18, 0.25);
+  font-size: 0.8rem;
+  color: #4D5E52;
+  font-weight: 600;
+}
+
+.mini-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.mini-step strong {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #FDEBD2;
+  color: #D96012;
+  font-size: 0.72rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mini-step.active {
+  color: #0E4D3B;
+}
+
+.mini-step.active strong {
+  background: #0E4D3B;
+  color: #FFF8EC;
+}
+
+.mini-step-sep {
+  color: #DFB07A;
+  font-weight: 700;
+}
+
+.jothidam-simple-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem 1.25rem;
+}
+
+.jothidam-simple-submit {
+  width: 100%;
+  margin-top: 1.35rem;
+  border-radius: 9999px;
+}
+
+.jothidam-simple-tracker {
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px dashed rgba(217, 96, 18, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.simple-tracker-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4D5E52;
+}
+
+.simple-tracker-input {
+  width: 195px;
+  padding: 0.48rem 0.85rem;
+  border-radius: 9999px;
+  border: 1.5px solid #DFB07A;
+  background: #FFFDF8;
+  color: #0E4D3B;
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.simple-tracker-input:focus {
+  border-color: #D96012;
+}
+
+.simple-tracker-btn {
+  padding: 0.48rem 1.05rem;
+  border-radius: 9999px;
+  border: none;
+  background: #0E4D3B;
+  color: #FFF8EC;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.simple-tracker-btn:hover {
+  background: #D96012;
+}
+
+.simple-ticket-status {
+  margin-top: 0.85rem;
+  padding: 0.75rem 1rem;
+  border-radius: 12px;
+  background: #FDEBD2;
+  border: 1px solid #DFB07A;
+  color: #0E4D3B;
+  font-size: 0.84rem;
+  text-align: center;
+}
+
+@media (max-width: 640px) {
+  .jothidam-simple-card {
+    padding: 1.5rem 1.25rem;
+  }
+  .jothidam-simple-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   UPGRADED 18 SACRED CATEGORY CARDS — HIGH VISIBILITY & ENGAGING UI
+   Larger card scale, luminous framed sacred icon medallions, crisp hierarchy,
+   1-line scannable taglines, subtle vertical index & interactive arrow cue.
+   ========================================================================== */
+.divine-cat-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.6rem 1.75rem;
+}
+
+.divine-cat-card {
+  min-height: 158px;
+  padding: 1.4rem 1.5rem 1.4rem 1.35rem;
+  gap: 1.3rem;
+  border-radius: 24px;
+  border: 1.8px solid #DFB07A;
+  background: linear-gradient(155deg, #FFFBF3 0%, #FEF5E4 55%, #FCECD2 100%);
+  box-shadow:
+    0 10px 26px rgba(168, 92, 24, 0.11),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  text-align: left;
+  align-items: center;
+}
+
+.divine-cat-card:hover {
+  transform: translateY(-7px) scale(1.015);
+  border-color: #D96012;
+  background: linear-gradient(155deg, #FFFDF8 0%, #FEF3DE 60%, #FDE4BC 100%);
+  box-shadow:
+    0 22px 44px rgba(176, 84, 16, 0.2),
+    0 0 26px rgba(242, 159, 61, 0.32),
+    inset 0 1px 0 #FFFFFF;
+}
+
+/* Larger Luminous Icon Medallion for Crystal-Clear Visibility */
+.divine-cat-icon {
+  width: 104px;
+  height: 104px;
+  border-radius: 22px;
+  background: radial-gradient(circle at 35% 30%, #FFFDF8 40%, #FDEBD2 100%);
+  border: 1.5px solid rgba(224, 99, 15, 0.28);
+  box-shadow: 0 6px 16px rgba(168, 92, 24, 0.12), inset 0 1px 0 #FFFFFF;
+  flex-shrink: 0;
+  transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1),
+              border-color 0.4s ease,
+              box-shadow 0.4s ease;
+}
+
+.divine-cat-icon svg {
+  width: 88px;
+  height: 88px;
+  filter: drop-shadow(0 4px 8px rgba(168, 92, 24, 0.16));
+}
+
+.divine-cat-card:hover .divine-cat-icon {
+  transform: scale(1.06) rotate(-1.5deg);
+  border-color: #E0630F;
+  box-shadow: 0 10px 22px rgba(217, 96, 18, 0.24), 0 0 16px rgba(242, 159, 61, 0.35);
+}
+
+.divine-cat-vsep {
+  height: 88px;
+  width: 1.5px;
+  background: linear-gradient(180deg, rgba(217, 96, 18, 0.08) 0%, rgba(217, 96, 18, 0.48) 50%, rgba(217, 96, 18, 0.08) 100%);
+}
+
+.divine-cat-content {
+  align-items: flex-start;
+  text-align: left;
+  padding: 0.2rem 1.4rem 0.2rem 0.1rem;
+}
+
+.divine-cat-title {
+  font-size: 1.32rem;
+  font-weight: 800;
+  line-height: 1.25;
+  color: #0E4D3B;
+  margin: 0 0 0.35rem 0;
+}
+
+.divine-cat-sub {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #54665A;
+  line-height: 1.4;
+  margin: 0;
+}
+
+.divine-cat-content .divine-ornament-line {
+  margin: 0.65rem 0 0;
+  max-width: 120px;
+  justify-content: flex-start;
+}
+
+/* Subtle Top-Right Vertical Index Pill */
+.divine-cat-num {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: #C8520E;
+  background: rgba(253, 235, 210, 0.9);
+  border: 1px solid rgba(223, 176, 122, 0.7);
+  padding: 0.15rem 0.5rem;
+  border-radius: 9999px;
+  transition: all 0.35s ease;
+}
+
+.divine-cat-card:hover .divine-cat-num {
+  background: #0E4D3B;
+  border-color: #0E4D3B;
+  color: #FEF3C7;
+}
+
+/* Engaging Bottom-Right Saffron Arrow Indicator */
+.divine-cat-arrow {
+  position: absolute;
+  bottom: 12px;
+  right: 14px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #FDEBD2;
+  border: 1px solid #DFB07A;
+  color: #D96012;
+  font-size: 0.92rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.divine-cat-card:hover .divine-cat-arrow {
+  background: linear-gradient(135deg, #D96012, #F29F3D);
+  border-color: #D96012;
+  color: #FFFFFF;
+  transform: translateX(4px);
+  box-shadow: 0 4px 12px rgba(217, 96, 18, 0.35);
+}
+
+@media (max-width: 1180px) {
+  .divine-cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .divine-cat-grid {
+    grid-template-columns: 1fr;
+  }
+  .divine-cat-card {
+    min-height: 136px;
+    padding: 1.15rem 1.15rem;
+    gap: 1rem;
+  }
+  .divine-cat-icon {
+    width: 86px;
+    height: 86px;
+  }
+  .divine-cat-icon svg {
+    width: 74px;
+    height: 74px;
+  }
+  .divine-cat-title {
+    font-size: 1.16rem;
+  }
+}
+
+
+/* ==========================================================================
+   DEDICATED CATALOG PAGES: DIVINE STORE (store.html) & TRIPS (trips.html)
+   Left Sticky Category & Filter Sidebar + Center Product/Trip Catalog Grid
+   ========================================================================== */
+.catalog-page-hero {
+  padding: 2.25rem 0 1.75rem;
+  position: relative;
+  z-index: 10;
+}
+
+.catalog-breadcrumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #54665A;
+  margin-bottom: 0.9rem;
+}
+
+.catalog-breadcrumb a {
+  color: #0E4D3B;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.catalog-breadcrumb a:hover {
+  color: #D96012;
+}
+
+.catalog-main-section {
+  padding: 0.5rem 0 4.5rem;
+  position: relative;
+  z-index: 10;
+}
+
+.catalog-layout {
+  display: grid;
+  grid-template-columns: 285px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+/* Left Sticky Category & Filter Sidebar */
+.catalog-sidebar {
+  position: sticky;
+  top: 132px;
+  background: linear-gradient(165deg, #FFFBF3 0%, #FEF5E4 100%);
+  border: 1.5px solid #DFB07A;
+  border-radius: 22px;
+  padding: 1.35rem 1.25rem;
+  box-shadow: 0 10px 28px rgba(168, 92, 24, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+}
+
+.sidebar-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.85rem;
+  border-bottom: 1.5px dashed rgba(217, 96, 18, 0.25);
+}
+
+.sidebar-heading {
+  font-family: var(--font-serif);
+  font-size: 1.18rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  margin: 0;
+}
+
+.sidebar-reset-btn {
+  background: none;
+  border: none;
+  color: #D96012;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.sidebar-group-title {
+  font-size: 0.78rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #D96012;
+  margin: 0 0 0.65rem 0;
+}
+
+.sidebar-cat-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sidebar-cat-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.56rem 0.8rem;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #0E4D3B;
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.22s ease;
+}
+
+.sidebar-cat-btn:hover {
+  background: #FDEBD2;
+  color: #D96012;
+}
+
+.sidebar-cat-btn.active {
+  background: #0E4D3B;
+  color: #FFF8EC;
+  border-color: #0E4D3B;
+  box-shadow: 0 4px 12px rgba(14, 77, 59, 0.22);
+}
+
+.sidebar-cat-count {
+  font-size: 0.73rem;
+  font-weight: 700;
+  padding: 0.12rem 0.48rem;
+  border-radius: 9999px;
+  background: rgba(217, 96, 18, 0.12);
+  color: #D96012;
+}
+
+.sidebar-cat-btn.active .sidebar-cat-count {
+  background: rgba(242, 159, 61, 0.28);
+  color: #FEF3C7;
+}
+
+.sidebar-filter-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.sidebar-pill-btn {
+  padding: 0.36rem 0.72rem;
+  border-radius: 9999px;
+  border: 1px solid #DFB07A;
+  background: #FFFDF8;
+  color: #0E4D3B;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.sidebar-pill-btn:hover {
+  border-color: #D96012;
+  color: #D96012;
+}
+
+.sidebar-pill-btn.active {
+  background: #D96012;
+  border-color: #D96012;
+  color: #FFFFFF;
+}
+
+/* Center Catalog Toolbar & Grid */
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  background: linear-gradient(155deg, #FFFBF3 0%, #FEF5E4 100%);
+  border: 1.5px solid #DFB07A;
+  border-radius: 16px;
+  padding: 0.85rem 1.15rem;
+  margin-bottom: 1.5rem;
+}
+
+.catalog-search-box {
+  flex: 1;
+  min-width: 210px;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  background: #FFFDF8;
+  border: 1px solid #DFB07A;
+  border-radius: 9999px;
+  padding: 0.45rem 0.95rem;
+}
+
+.catalog-search-box input {
+  flex: 1;
+  border: none;
+  background: transparent;
+  outline: none;
+  font-size: 0.88rem;
+  color: #0E4D3B;
+}
+
+.catalog-toolbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.catalog-result-count {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #0E4D3B;
+}
+
+.catalog-sort-select {
+  padding: 0.46rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid #DFB07A;
+  background: #FFFDF8;
+  color: #0E4D3B;
+  font-size: 0.84rem;
+  font-weight: 600;
+  outline: none;
+  cursor: pointer;
+}
+
+/* Center Product Grid (3 Columns) */
+.catalog-products-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+}
+
+.catalog-products-grid .store-product-card {
+  flex: none;
+  width: 100%;
+}
+
+.store-card-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: #54665A;
+  margin-bottom: 0.4rem;
+}
+
+.store-rating-pill {
+  color: #D96012;
+}
+
+.store-card-btn-row {
+  margin-top: auto;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.store-quick-btn {
+  padding: 0.78rem 0.9rem;
+  border-radius: 9999px;
+  border: 1.5px solid #DFB07A;
+  background: #FFFDF8;
+  color: #0E4D3B;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.25s ease;
+}
+
+.store-quick-btn:hover {
+  border-color: #0E4D3B;
+  background: #0E4D3B;
+  color: #FFF8EC;
+}
+
+/* Center Trip Packages Grid (2 Columns for Rich Itinerary Cards) */
+.catalog-trips-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.trip-catalog-card {
+  background: linear-gradient(165deg, #FFFBF3 0%, #FEF5E4 100%);
+  border: 1.5px solid #DFB07A;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 26px rgba(168, 92, 24, 0.09);
+  transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.5s ease, border-color 0.35s ease;
+}
+
+.trip-catalog-card:hover {
+  transform: translateY(-6px);
+  border-color: #D96012;
+  box-shadow: 0 20px 42px rgba(176, 84, 16, 0.18), 0 0 20px rgba(242, 159, 61, 0.24);
+}
+
+.trip-card-img-wrap {
+  position: relative;
+  height: 215px;
+  overflow: hidden;
+  background: #0E4D3B;
+}
+
+.trip-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.trip-catalog-card:hover .trip-card-img-wrap img {
+  transform: scale(1.07);
+}
+
+.trip-duration-badge {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(14, 77, 59, 0.9);
+  color: #FEF3C7;
+  border: 1px solid #F29F3D;
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 0.28rem 0.72rem;
+  border-radius: 9999px;
+}
+
+.trip-card-content {
+  padding: 1.35rem 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.trip-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  margin: 0 0 0.35rem 0;
+  line-height: 1.26;
+}
+
+.trip-card-desc {
+  font-size: 0.86rem;
+  color: #4D5E52;
+  line-height: 1.55;
+  margin: 0 0 0.9rem 0;
+}
+
+.trip-inclusions-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.1rem;
+}
+
+.trip-inc-pill {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #0E4D3B;
+  background: #E7F0EA;
+  padding: 0.22rem 0.6rem;
+  border-radius: 9999px;
+}
+
+.trip-card-footer {
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px dashed rgba(217, 96, 18, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.trip-price-block strong {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0E4D3B;
+  line-height: 1.1;
+}
+
+.trip-price-block span {
+  font-size: 0.74rem;
+  color: #5A655C;
+}
+
+.trip-card-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Quantity Stepper & Checkout Flow Helpers */
+.qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid #DFB07A;
+  border-radius: 9999px;
+  background: #FFFDF8;
+  overflow: hidden;
+}
+
+.qty-stepper button {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  color: #0E4D3B;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.qty-stepper button:hover {
+  background: #FDEBD2;
+  color: #D96012;
+}
+
+.qty-stepper span {
+  min-width: 28px;
+  text-align: center;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0E4D3B;
+}
+
+.empty-catalog-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: #FFFBF3;
+  border: 1.5px dashed #DFB07A;
+  border-radius: 20px;
+  color: #4D5E52;
+}
+
+@media (max-width: 1120px) {
+  .catalog-products-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 920px) {
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+  .catalog-sidebar {
+    position: static;
+  }
+  .catalog-trips-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 580px) {
+  .catalog-products-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* ==========================================================================
+   COMMON SINGLE-ROW HEADER (Unified Across index.html, store.html, trips.html)
+   Logo | 5 Nav Links | Compact Pill Search | Bell, Om, Profile & Cart
+   ========================================================================== */
+.figma-header.common-single-header {
+  padding: 0.72rem 0;
+}
+
+.common-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 0;
+}
+
+.common-header-row .figma-brand {
+  flex-shrink: 0;
+}
+
+.common-header-row .figma-categories-bar {
+  padding: 0;
+  gap: 1.15rem;
+  margin: 0;
+  flex-shrink: 0;
+}
+
+.common-header-row .figma-search-wrap {
+  flex: 1;
+  min-width: 180px;
+  max-width: 280px;
+}
+
+.common-header-row .figma-search-pill {
+  padding: 0.42rem 0.9rem;
+}
+
+.common-header-row .figma-search-input {
+  font-size: 0.84rem;
+}
+
+@media (max-width: 1180px) {
+  .common-header-row {
+    flex-wrap: wrap;
+    row-gap: 0.65rem;
+  }
+  .common-header-row .figma-categories-bar {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    padding-top: 0.35rem;
+    border-top: 1px dashed rgba(217, 96, 18, 0.2);
+  }
+  .common-header-row .figma-search-wrap {
+    max-width: 340px;
+  }
+}

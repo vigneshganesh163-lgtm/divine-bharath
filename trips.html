@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sacred Pilgrimages &amp; Spiritual Trips | DIVINE BHARAT</title>
+  <meta name="description" content="Book curated Char Dham Yatras, 12 Jyotirlingam circuits, Shakti Peetha pilgrimages, sanctified temple stays, and Himalayan yoga retreats with Divine Bharat.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+Tamil:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="spiritual-mode">
+  <div id="site-scroll-progress" class="site-scroll-progress-bar"></div>
+  <canvas id="sacred-canvas"></canvas>
+  <div class="vedic-bg-pattern"></div>
+  <div class="spiritual-mandala-bg" aria-hidden="true"></div>
+  <div class="spiritual-ambient-glow" aria-hidden="true"></div>
+
+  <!-- Common Divine Bharat Header (Matching index.html with Search & Categories Bar) -->
+  <header class="figma-header common-single-header">
+    <div class="container">
+      <div class="figma-top-row common-header-row">
+        <!-- Brand Logo -->
+        <a href="index.html" class="figma-brand" title="DIVINE BHARAT — Unified Spiritual Ecosystem">
+          <svg class="figma-logo-icon divine-lotus-emblem" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hdrSaffron" x1="15" y1="8" x2="95" y2="70" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F29F3D"/>
+                <stop offset="50%" stop-color="#E0630F"/>
+                <stop offset="100%" stop-color="#C84B09"/>
+              </linearGradient>
+              <linearGradient id="hdrGreen" x1="20" y1="60" x2="90" y2="82" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#14634C"/>
+                <stop offset="100%" stop-color="#0B4333"/>
+              </linearGradient>
+            </defs>
+            <path d="M55 4 C58 10 60 14 55 19 C50 14 52 10 55 4Z" fill="url(#hdrSaffron)"/>
+            <path d="M53 64 C32 62 18 48 12 31 C24 32 36 42 44 56 Z" fill="url(#hdrSaffron)"/>
+            <path d="M57 64 C78 62 92 48 98 31 C86 32 74 42 66 56 Z" fill="url(#hdrSaffron)"/>
+            <path d="M54 62 C36 52 29 34 32 18 C42 25 49 38 54 54 Z" fill="url(#hdrSaffron)" opacity="0.92"/>
+            <path d="M56 62 C74 52 81 34 78 18 C68 25 61 38 56 54 Z" fill="url(#hdrSaffron)" opacity="0.92"/>
+            <text x="55" y="54" text-anchor="middle" font-family="serif" font-weight="900" font-size="35" fill="#C84B09" stroke="#FFF8EC" stroke-width="1.4" paint-order="stroke">ॐ</text>
+            <path d="M54 68 C39 67 27 61 20 55 C28 69 40 75 54 74 Z" fill="url(#hdrGreen)"/>
+            <path d="M56 68 C71 67 83 61 90 55 C82 69 70 75 56 74 Z" fill="url(#hdrGreen)"/>
+            <circle cx="55" cy="80" r="2.6" fill="#E0630F"/>
+          </svg>
+          <div class="figma-brand-text">
+            <span class="figma-brand-title">DIVINE BHARAT</span>
+            <span class="figma-brand-sub">Sanatana · Wellness · Heritage</span>
+          </div>
+        </a>
+
+        <!-- Single-Row Main Navigation -->
+        <ul class="figma-categories-bar">
+          <li class="figma-cat-item"><a href="index.html" class="figma-cat-link ">Home</a></li>
+          <li class="figma-cat-item"><a href="store.html" class="figma-cat-link ">Divine Store</a></li>
+          <li class="figma-cat-item"><a href="trips.html" class="figma-cat-link active">Pilgrimages &amp; Trips</a></li>
+          <li class="figma-cat-item"><a href="index.html#jothidam-portal" class="figma-cat-link">Vedic Jothidam</a></li>
+          <li class="figma-cat-item"><a href="index.html#faq-section" class="figma-cat-link">FAQs</a></li>
+        </ul>
+
+        <!-- Compact Pill Search Bar -->
+        <div class="figma-search-wrap">
+          <form id="header-search-form" class="figma-search-pill" onsubmit="event.preventDefault(); renderTripsCatalog();">
+            <svg class="figma-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input type="text" id="header-search-input" class="figma-search-input" placeholder="Search" autocomplete="off" oninput="document.getElementById('trip-search-input').value = this.value; renderTripsCatalog();">
+          </form>
+        </div>
+
+        <!-- Right Utilities -->
+        <div class="figma-right-actions">
+          <button id="bell-btn" class="figma-audio-btn" title="Chime Temple Bell" onclick="playTripBell();"><span>🔔</span></button>
+          
+          
+          <button type="button" class="figma-cart-btn" title="My Reserved Yatras" onclick="openMyBookingsModal();"><span style="font-size:1.05rem;">🎫</span><span id="my-yatra-count" class="figma-cart-badge">0</span></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Centered Consistent Page Hero -->
+  <section class="catalog-page-hero">
+    <div class="container">
+      <div class="section-header text-center" style="margin-bottom: 1.5rem;">
+        <div class="catalog-breadcrumb">
+          <a href="index.html">Home</a> <span>›</span> <span>Pilgrimages &amp; Trips</span>
+        </div>
+        <span class="section-badge">✨ ALL-IN-ONE SPIRITUAL TRAVEL PLATFORM</span>
+        <h1 class="section-title">Choose Your Sacred Pilgrimage &amp; Retreat</h1>
+        <div class="divine-ornament-line section-ornament" aria-hidden="true"><span class="orn-bar"></span><span class="orn-diamond"></span><span class="orn-bar"></span></div>
+        <p class="section-subtitle">
+          Browse verified Char Dham yatras, Jyotirlingam circuits, Shakti Peethas, sanctified temple stays, and serene yoga retreats across Bharat.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Trips Layout: Left Sidebar (Categories, States, Budget) + Center Trips Grid -->
+  <section class="catalog-main-section">
+    <div class="container">
+      <div class="catalog-layout">
+
+        <!-- LEFT SIDEBAR: Trip Categories, States & Budget -->
+        <aside class="catalog-sidebar" aria-label="Trip Categories & Filters">
+          <div class="sidebar-header-row">
+            <h2 class="sidebar-heading">Filter Yatras</h2>
+            <button type="button" class="sidebar-reset-btn" onclick="resetTripFilters();">Reset All</button>
+          </div>
+
+          <div>
+            <h3 class="sidebar-group-title">Trip Category</h3>
+            <ul class="sidebar-cat-list" id="trip-cat-sidebar"></ul>
+          </div>
+
+          <div>
+            <h3 class="sidebar-group-title">State / Destination</h3>
+            <div class="sidebar-filter-pills" id="trip-state-filters"></div>
+          </div>
+
+          <div>
+            <h3 class="sidebar-group-title">Budget Per Yatri</h3>
+            <div class="sidebar-filter-pills" id="trip-budget-filters">
+              <button type="button" class="sidebar-pill-btn active" data-budget="all" onclick="setTripBudget('all', this);">All</button>
+              <button type="button" class="sidebar-pill-btn" data-budget="under9000" onclick="setTripBudget('under9000', this);">Under ₹9,000</button>
+              <button type="button" class="sidebar-pill-btn" data-budget="9000to14000" onclick="setTripBudget('9000to14000', this);">₹9K – ₹14K</button>
+              <button type="button" class="sidebar-pill-btn" data-budget="above14000" onclick="setTripBudget('above14000', this);">Above ₹14K</button>
+            </div>
+          </div>
+
+          <div style="background: #FDEBD2; border: 1px dashed #DFB07A; border-radius: 14px; padding: 0.9rem; font-size: 0.8rem; color: #0E4D3B; line-height: 1.5;">
+            <strong>🛕 Guided Yatra Assurance</strong><br>
+            All journeys include Kshetra Purohit assistance, priority darshan coordination, clean sattvic dining &amp; 24/7 helpline.
+          </div>
+        </aside>
+
+        <!-- CENTER AREA: Search/Sort Toolbar + Trip Cards Grid -->
+        <div>
+          <div class="catalog-toolbar">
+            <div class="catalog-search-box">
+              <span>🔍</span>
+              <input type="text" id="trip-search-input" placeholder="Search Srisailam, Dwarka, Haridwar, Rameshwaram, Ujjain..." oninput="renderTripsCatalog();">
+            </div>
+            <div class="catalog-toolbar-right">
+              <span class="catalog-result-count" id="trip-result-count">10 Sacred Trips</span>
+              <select id="trip-sort-select" class="catalog-sort-select" onchange="renderTripsCatalog();">
+                <option value="popular">Sort: Popular</option>
+                <option value="price-asc">Budget: Low to High</option>
+                <option value="price-desc">Budget: High to Low</option>
+                <option value="duration">Duration: Shortest First</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="catalog-trips-grid" id="trips-catalog-grid">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Trip Itinerary & Details Modal -->
+  <div id="trip-detail-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 640px;">
+      <button class="modal-close-btn" onclick="closeTripModal('trip-detail-modal');">&times;</button>
+      <div id="trip-detail-body"></div>
+    </div>
+  </div>
+
+  <!-- Trip Booking Flow Modal (Date, Yatris, Stay Tier, Gotra Sankalpam, Live Total) -->
+  <div id="trip-booking-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 580px;">
+      <button class="modal-close-btn" onclick="closeTripModal('trip-booking-modal');">&times;</button>
+      <div class="cat-modal-badge">🏔️ SACRED YATRA RESERVATION</div>
+      <h3 class="cat-modal-title" id="book-trip-title" style="margin-bottom: 0.85rem;">Book Pilgrimage</h3>
+
+      <form id="trip-booking-form" onsubmit="confirmTripBooking(event);">
+        <div class="form-grid" style="margin-bottom: 0.9rem;">
+          <div>
+            <label class="form-label">Preferred Start Date *</label>
+            <input type="date" id="bk-date" class="form-control" required>
+          </div>
+          <div>
+            <label class="form-label">Number of Yatris *</label>
+            <div class="qty-stepper" style="width:100%; justify-content:space-between; padding:0.15rem 0.4rem;">
+              <button type="button" onclick="adjustYatris(-1);">−</button>
+              <span id="bk-yatri-val">2</span>
+              <button type="button" onclick="adjustYatris(1);">+</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="margin-bottom: 0.9rem;">
+          <label class="form-label">Stay &amp; Darshan Tier *</label>
+          <select id="bk-tier" class="form-control" onchange="updateBookingTotal();">
+            <option value="1">Standard Sanctified Ashram Stay (Included)</option>
+            <option value="1.25">Heritage Deluxe AC Hotel + VIP Darshan (+25%)</option>
+            <option value="1.6">Royal Private Sanctuary + Dedicated Purohit (+60%)</option>
+          </select>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 0.9rem;">
+          <div>
+            <label class="form-label">Lead Yatri Name *</label>
+            <input type="text" id="bk-name" class="form-control" placeholder="Full name" required>
+          </div>
+          <div>
+            <label class="form-label">WhatsApp Number *</label>
+            <input type="tel" id="bk-phone" class="form-control" placeholder="+91 98765 43210" required>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-bottom: 1rem;">
+          <div>
+            <label class="form-label">Gotra (For Temple Sankalpam)</label>
+            <input type="text" id="bk-gotra" class="form-control" placeholder="e.g. Kashyapa / Bharadwaja">
+          </div>
+          <div>
+            <label class="form-label">Nakshatra (Optional)</label>
+            <input type="text" id="bk-nakshatra" class="form-control" placeholder="e.g. Rohini">
+          </div>
+        </div>
+
+        <div style="background:#FDEBD2; border:1px dashed #DFB07A; border-radius:14px; padding:0.9rem 1.15rem; margin-bottom:1.1rem; display:flex; justify-content:space-between; align-items:center;">
+          <div>
+            <div style="font-size:0.78rem; color:#54665A; font-weight:600;">Estimated Total Package</div>
+            <div style="font-size:0.75rem; color:#166534; font-weight:700;">✓ Includes VIP Darshan, Stay &amp; Sattvic Meals</div>
+          </div>
+          <strong id="bk-total-amt" style="font-size:1.35rem; color:#D96012;">₹0</strong>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+          <span>🪔</span> Confirm Sacred Yatra Booking
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Yatra Confirmation Pass Modal -->
+  <div id="trip-pass-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 540px; text-align: center;">
+      <button class="modal-close-btn" onclick="closeTripModal('trip-pass-modal');">&times;</button>
+      <div style="font-size: 3rem; margin-bottom: 0.35rem;">🏔️</div>
+      <div class="cat-modal-badge">YATRA PASS ISSUED</div>
+      <h3 class="cat-modal-title" style="margin-bottom: 0.45rem;">Your Sacred Journey Is Reserved!</h3>
+      <p style="font-size: 0.88rem; color: #4D5E52; margin-bottom: 1.15rem;">Our Kshetra Yatra Coordinator will share your complete darshan pass &amp; itinerary on WhatsApp.</p>
+      <div id="trip-pass-details" style="background:#FFFDF8; border:1.5px dashed #DFB07A; border-radius:14px; padding:1rem 1.2rem; text-align:left; font-size:0.88rem; line-height:1.8; margin-bottom:1.25rem; color:#0E4D3B;"></div>
+      <button type="button" class="btn-primary" style="width: 100%; justify-content: center;" onclick="closeTripModal('trip-pass-modal');">Done</button>
+    </div>
+  </div>
+
+  <!-- My Booked Yatras Drawer Modal -->
+  <div id="my-bookings-modal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 560px;">
+      <button class="modal-close-btn" onclick="closeTripModal('my-bookings-modal');">&times;</button>
+      <div class="cat-modal-badge">🎫 MY YATRA PASSES</div>
+      <h3 class="cat-modal-title" style="margin-bottom: 1rem;">Your Reserved Pilgrimages</h3>
+      <div id="my-bookings-list" style="max-height: 320px; overflow-y: auto;"></div>
+    </div>
+  </div>
+
+  <!-- Consistent Divine Bharat Footer -->
+  <footer class="divine-footer">
+    <div class="divine-footer-top-border" aria-hidden="true"><span class="footer-border-diamond">◆</span></div>
+    <div class="container">
+      <div class="divine-footer-bottom" style="padding-top: 0;">
+        <p class="footer-copy">© 2026 <strong>DIVINE BHARAT</strong> • Sacred Pilgrimages &amp; Spiritual Travel. <a href="index.html" style="color:#F7B74E; margin-left:0.5rem;">← Back to Home</a></p>
+        <div class="footer-quick-controls">
+          <a href="store.html" class="footer-ctrl-btn" style="text-decoration:none;">🛍️ Divine Store</a>
+          <button type="button" class="footer-ctrl-btn" onclick="toggleSpiritualMode();">✨ Spiritual Mode</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const TRIP_CATEGORIES = [
+      { key: 'all', label: 'All Sacred Trips', icon: '☸️' },
+      { key: 'char-dham', label: 'Char Dham Yatra', icon: '🏔️' },
+      { key: 'jyotirlingam', label: 'Jyotirlingam Circuits', icon: '🔱' },
+      { key: 'shakti-peetha', label: 'Shakti Peetha', icon: '🌺' },
+      { key: 'stays', label: 'Sanctified Stays', icon: '🏡' },
+      { key: 'puja-tours', label: 'Puja & Ritual Tours', icon: '🪔' },
+      { key: 'wellness', label: 'Yoga & Wellness Retreats', icon: '🧘' }
+    ];
+
+    const TRIP_STATES = ['All', 'Uttarakhand', 'Uttar Pradesh', 'Maharashtra', 'Gujarat', 'Tamil Nadu', 'Andhra Pradesh', 'Madhya Pradesh', 'Odisha'];
+
+    const TRIPS_DATA = [
+      {
+        id: 't1', title: 'Srisailam Mallikarjuna Jyotirlingam Yatra', state: 'Andhra Pradesh',
+        cats: ['jyotirlingam', 'shakti-peetha', 'puja-tours'], days: 3, price: 8999, rating: 4.9,
+        img: 'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=750&q=85',
+        desc: 'Seek blessings at one of the rare kshetras uniting both a sacred Jyotirlingam and Bhramaramba Devi Shakti Peetha amid the Nallamala Hills.',
+        inclusions: ['VIP Sparsha Darshan', 'Rudrabhishekam', 'Heritage Stay', 'Sattvic Meals'],
+        itinerary: ['Day 1: Arrival at Srisailam, Patala Ganga Snanam & evening Bhramaramba Kumkumarchana.', 'Day 2: Early morning Mallikarjuna Swamy Abhishekam, Sakshi Ganapathi & Shikhareswaram.', 'Day 3: Morning Maha Mangalarati, Sanctified Prasad kit & departure.']
+      },
+      {
+        id: 't2', title: 'Dwarka & Bet Dwarka West Char Dham', state: 'Gujarat',
+        cats: ['char-dham', 'jyotirlingam'], days: 4, price: 11500, rating: 4.9,
+        img: 'https://images.unsplash.com/photo-1621847468516-1ed5d0df56fe?auto=format&fit=crop&w=750&q=85',
+        desc: 'Complete darshan of Lord Dwarkadhish Jagat Mandir, sacred Gomti Ghat, Bet Dwarka ferry crossing, and Nageshwar Jyotirlingam.',
+        inclusions: ['Dwarkadhish Mangala Aarti', 'Nageshwar Abhishek', 'AC Stay', 'Temple Guide'],
+        itinerary: ['Day 1: Dwarka arrival, Gomti Snanam & Sandhya Aarti at Jagat Mandir.', 'Day 2: Bet Dwarka island darshan, Rukmini Devi Mandir & Nageshwar Jyotirlingam.', 'Day 3: Morning Dwaja Arohanam darshan & coastal meditation.', 'Day 4: Farewell prasadam & departure.']
+      },
+      {
+        id: 't3', title: 'Haridwar, Rishikesh & Char Dham Gateway', state: 'Uttarakhand',
+        cats: ['char-dham', 'wellness', 'stays'], days: 5, price: 14999, rating: 4.95,
+        img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=750&q=85',
+        desc: 'Experience the luminous Har Ki Pauri Ganga Aarti, Rishikesh Parmarth Niketan chants, and guided Himalayan shrine visits.',
+        inclusions: ['Har Ki Pauri Aarti', 'Ashram Stay', 'Sunrise Yoga', 'Sattvic Dining'],
+        itinerary: ['Day 1: Arrival in Haridwar, Mansa Devi & grand evening Ganga Aarti.', 'Day 2: Rishikesh Triveni Ghat, Neelkanth Mahadev & Parmarth Niketan Aarti.', 'Day 3–4: Devprayag Sangam darshan & Himalayan guided Pranayama sessions.', 'Day 5: Closing Havan & departure.']
+      },
+      {
+        id: 't4', title: 'Rameshwaram 22 Theertham & South Char Dham', state: 'Tamil Nadu',
+        cats: ['char-dham', 'jyotirlingam', 'puja-tours'], days: 3, price: 9499, rating: 4.92,
+        img: 'https://images.unsplash.com/photo-1609358905581-e5382c09b533?auto=format&fit=crop&w=750&q=85',
+        desc: 'Sacred Agni Theertham bath, 22-well sanctification, Ramanathaswamy Spatika Linga Darshan, and Dhanushkodi Ram Setu pilgrimage.',
+        inclusions: ['22 Theertham Guide', 'Spatika Darshan', 'Tila Homam Option', 'Deluxe Stay'],
+        itinerary: ['Day 1: Arrival via Pamban Bridge, Agni Theertham & Panchamukhi Hanuman.', 'Day 2: Early 5 AM Spatika Linga Darshan, 22 Sacred Wells & Dhanushkodi.', 'Day 3: Sankalpam Archana, Vibhuti prasad kit & departure.']
+      },
+      {
+        id: 't5', title: 'Jagannath Puri East Char Dham & Konark', state: 'Odisha',
+        cats: ['char-dham', 'puja-tours'], days: 4, price: 12400, rating: 4.88,
+        img: 'https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=750&q=85',
+        desc: 'Witness the divine Shree Jagannath Temple rituals, sacred Anand Bazaar Mahaprasad, Gundicha Mandir, and Konark Sun Temple heritage.',
+        inclusions: ['Panda Guided Darshan', 'Mahaprasad Seva', 'Heritage Stay', 'AC Transport'],
+        itinerary: ['Day 1: Puri arrival, Golden Beach sandhya & Gundicha Mandir.', 'Day 2: Shree Jagannath Mandir VIP Darshan & Ananda Bazaar Mahaprasad.', 'Day 3: Konark Sun Temple, Chandrabhaga & Sakshigopal.', 'Day 4: Morning Mangala Alati & departure.']
+      },
+      {
+        id: 't6', title: 'Somnath Aadi Jyotirlingam & Girnar Circuit', state: 'Gujarat',
+        cats: ['jyotirlingam', 'stays'], days: 3, price: 8499, rating: 4.9,
+        img: 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=750&q=85',
+        desc: 'Worship at the eternal First Jyotirlingam overlooking the Arabian Sea, Triveni Sangam, and Bhalka Tirtha.',
+        inclusions: ['Pratah Aarti', 'Rudrabhishekam', 'Sea-View Stay', 'Sattvic Meals'],
+        itinerary: ['Day 1: Prabhas Patan arrival, Bhalka Tirtha & Somnath Light & Sound Show.', 'Day 2: Early morning Somnath Abhishek, Triveni Sangam & Gita Mandir.', 'Day 3: Sankalpam prasad & departure.']
+      },
+      {
+        id: 't7', title: 'Vrindavan & Mathura Braj Bhoomi Parikrama', state: 'Uttar Pradesh',
+        cats: ['puja-tours', 'stays', 'wellness'], days: 3, price: 7999, rating: 4.93,
+        img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=750&q=85',
+        desc: 'Immerse in Krishna bhakti across Banke Bihari, Prem Mandir, ISKCON Vrindavan, Govardhan Parikrama, and Yamuna Aarti.',
+        inclusions: ['Banke Bihari Darshan', 'Govardhan Guided Walk', 'Ashram Stay', 'Bhajan Sandhya'],
+        itinerary: ['Day 1: Mathura Janmabhoomi & Vishram Ghat Yamuna Aarti.', 'Day 2: Banke Bihari, Radha Raman, Nidhivan & illuminated Prem Mandir.', 'Day 3: Govardhan Parikrama & Barsana darshan.']
+      },
+      {
+        id: 't8', title: 'Ujjain Mahakaleshwar & Omkareshwar Twin Jyotirlingam', state: 'Madhya Pradesh',
+        cats: ['jyotirlingam', 'puja-tours'], days: 4, price: 11999, rating: 4.91,
+        img: 'https://images.unsplash.com/photo-1545205597-3d9d02c29597?auto=format&fit=crop&w=750&q=85',
+        desc: 'Sacred twin Jyotirlingam pilgrimage covering Mahakaleshwar Bhasma Aarti coordination, Mahakal Lok Corridor, and Omkareshwar Island.',
+        inclusions: ['Bhasma Aarti Assistance', 'Narmada Snanam', 'Deluxe Stay', 'AC Coach'],
+        itinerary: ['Day 1: Ujjain arrival, Mahakal Lok Corridor & Shipra Ram Ghat Aarti.', 'Day 2: Pre-dawn Mahakaleshwar Bhasma Aarti & Harsiddhi Shakti Peetha.', 'Day 3: Omkareshwar Jyotirlingam & Mamleshwar darshan.', 'Day 4: Departure with sanctified Vibhuti.']
+      },
+      {
+        id: 't9', title: 'Trimbakeshwar Jyotirlingam & Shirdi Sai Dham', state: 'Maharashtra',
+        cats: ['jyotirlingam', 'stays'], days: 3, price: 8800, rating: 4.89,
+        img: 'https://images.unsplash.com/photo-1506703719100-a0f3a48c0f86?auto=format&fit=crop&w=750&q=85',
+        desc: 'Combined pilgrimage to Trimbakeshwar Jyotirlingam at the origin of Godavari, Panchavati Nashik, and Shirdi Sai Baba Samadhi Mandir.',
+        inclusions: ['VIP Darshan Passes', 'Kushavarta Snanam', 'Clean Stay', 'Sattvic Meals'],
+        itinerary: ['Day 1: Trimbakeshwar Jyotirlingam darshan & Kushavarta Kund.', 'Day 2: Shirdi Samadhi Mandir, Dwarkamai & Chavadi.', 'Day 3: Kakad Aarti & departure.']
+      },
+      {
+        id: 't10', title: 'Himalayan Silent Yoga & Siddha Wellness Retreat', state: 'Uttarakhand',
+        cats: ['wellness', 'stays'], days: 6, price: 16500, rating: 4.96,
+        img: 'https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=750&q=85',
+        desc: 'Six days of classical Hatha Yoga, 432Hz Nada sound healing, Ayurvedic Sattvic cuisine, and silent meditation overlooking the Ganga.',
+        inclusions: ['Yogacharya Guided', 'Ayurvedic Spa', 'River-View Kutir', 'Organic Meals'],
+        itinerary: ['Day 1–2: Prakriti assessment, sunrise Pranayama & Ganga sunset meditation.', 'Day 3–4: Deep Hatha Kriyas, Tibetan Sound Bath & Vedanta discourses.', 'Day 5–6: Silent Atma Vichara, Fire Havan & holistic lifestyle blueprint.']
+      }
+    ];
+
+    let activeTripCat = 'all';
+    let activeTripState = 'All';
+    let activeTripBudget = 'all';
+    let currentBookingTrip = null;
+    let bookingYatris = 2;
+    let myYatras = JSON.parse(localStorage.getItem('divine_my_yatras') || '[]');
+
+    function updateMyYatraBadge() {
+      const el = document.getElementById('my-yatra-count');
+      if (el) el.textContent = myYatras.length;
+    }
+
+    function renderTripSidebars() {
+      const catList = document.getElementById('trip-cat-sidebar');
+      catList.innerHTML = TRIP_CATEGORIES.map(c => {
+        const count = c.key === 'all' ? TRIPS_DATA.length : TRIPS_DATA.filter(t => t.cats.includes(c.key)).length;
+        return `<li>
+          <button type="button" class="sidebar-cat-btn ${activeTripCat === c.key ? 'active' : ''}" onclick="setTripCat('${c.key}');">
+            <span>${c.icon} ${c.label}</span>
+            <span class="sidebar-cat-count">${count}</span>
+          </button>
+        </li>`;
+      }).join('');
+
+      const stateBox = document.getElementById('trip-state-filters');
+      stateBox.innerHTML = TRIP_STATES.map(s => `
+        <button type="button" class="sidebar-pill-btn ${activeTripState === s ? 'active' : ''}" onclick="setTripState('${s}');">${s}</button>
+      `).join('');
+    }
+
+    function setTripCat(cat) {
+      activeTripCat = cat;
+      renderTripSidebars();
+      renderTripsCatalog();
+    }
+
+    function setTripState(st) {
+      activeTripState = st;
+      renderTripSidebars();
+      renderTripsCatalog();
+    }
+
+    function setTripBudget(b, btn) {
+      activeTripBudget = b;
+      document.querySelectorAll('#trip-budget-filters .sidebar-pill-btn').forEach(el => el.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderTripsCatalog();
+    }
+
+    function resetTripFilters() {
+      activeTripCat = 'all';
+      activeTripState = 'All';
+      activeTripBudget = 'all';
+      document.getElementById('trip-search-input').value = '';
+      document.getElementById('trip-sort-select').value = 'popular';
+      document.querySelectorAll('#trip-budget-filters .sidebar-pill-btn').forEach((b, i) => b.classList.toggle('active', i === 0));
+      renderTripSidebars();
+      renderTripsCatalog();
+    }
+
+    function renderTripsCatalog() {
+      const q = (document.getElementById('trip-search-input').value || '').trim().toLowerCase();
+      const sort = document.getElementById('trip-sort-select').value;
+
+      let list = TRIPS_DATA.filter(t => {
+        if (activeTripCat !== 'all' && !t.cats.includes(activeTripCat)) return false;
+        if (activeTripState !== 'All' && t.state !== activeTripState) return false;
+        if (activeTripBudget === 'under9000' && t.price >= 9000) return false;
+        if (activeTripBudget === '9000to14000' && (t.price < 9000 || t.price > 14000)) return false;
+        if (activeTripBudget === 'above14000' && t.price <= 14000) return false;
+        if (q && !t.title.toLowerCase().includes(q) && !t.state.toLowerCase().includes(q) && !t.desc.toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      if (sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (sort === 'duration') list.sort((a, b) => a.days - b.days);
+
+      document.getElementById('trip-result-count').textContent = list.length + (list.length === 1 ? ' Sacred Trip' : ' Sacred Trips');
+      const grid = document.getElementById('trips-catalog-grid');
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="empty-catalog-state"><h3>No matching pilgrimages found</h3><p>Try resetting your state or budget filters to view all sacred yatras.</p><button class="btn-primary" style="margin-top:0.8rem;" onclick="resetTripFilters();">Show All Trips</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(t => `
+        <div class="trip-catalog-card">
+          <div class="trip-card-img-wrap" style="cursor:pointer;" onclick="openTripDetail('${t.id}');">
+            <img src="${t.img}" alt="${t.title}">
+            <span class="pilgrimage-state-pill">📍 ${t.state}</span>
+            <span class="trip-duration-badge">${t.days} Days / ${t.days - 1} Nights</span>
+          </div>
+          <div class="trip-card-content">
+            <div class="store-card-meta-row">
+              <span class="store-rating-pill">★ ${t.rating} Rated Yatra</span>
+              <span>✓ Kshetra Purohit Guided</span>
+            </div>
+            <h3 class="trip-card-title" style="cursor:pointer;" onclick="openTripDetail('${t.id}');">${t.title}</h3>
+            <p class="trip-card-desc">${t.desc}</p>
+            <div class="trip-inclusions-pills">
+              ${t.inclusions.map(inc => `<span class="trip-inc-pill">✓ ${inc}</span>`).join('')}
+            </div>
+            <div class="trip-card-footer">
+              <div class="trip-price-block">
+                <strong>₹${t.price.toLocaleString('en-IN')}</strong>
+                <span>per yatri • all-inclusive</span>
+              </div>
+              <div class="trip-card-actions">
+                <button type="button" class="store-quick-btn" onclick="openTripDetail('${t.id}');">Itinerary</button>
+                <button type="button" class="btn-primary" style="padding:0.65rem 1.1rem; border-radius:9999px; font-size:0.86rem;" onclick="openTripBooking('${t.id}');">Book Yatra →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openTripDetail(id) {
+      const t = TRIPS_DATA.find(x => x.id === id);
+      if (!t) return;
+      document.getElementById('trip-detail-body').innerHTML = `
+        <div style="border-radius:16px; overflow:hidden; height:210px; margin-bottom:1.1rem; border:1.5px solid #DFB07A; position:relative;">
+          <img src="${t.img}" alt="${t.title}" style="width:100%; height:100%; object-fit:cover;">
+          <span class="pilgrimage-state-pill">📍 ${t.state}</span>
+          <span class="trip-duration-badge">${t.days} Days / ${t.days - 1} Nights</span>
+        </div>
+        <h3 class="cat-modal-title" style="font-size:1.45rem; margin-bottom:0.4rem;">${t.title}</h3>
+        <p style="font-size:0.9rem; color:#425449; line-height:1.6; margin-bottom:1rem;">${t.desc}</p>
+        <div style="background:#FFFDF8; border:1px dashed #DFB07A; border-radius:14px; padding:1rem 1.15rem; margin-bottom:1.15rem;">
+          <div style="font-size:0.78rem; font-weight:800; color:#D96012; text-transform:uppercase; margin-bottom:0.55rem;">Sacred Day-by-Day Itinerary</div>
+          <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.5rem; font-size:0.86rem; color:#0E4D3B;">
+            ${t.itinerary.map(day => `<li>🪔 ${day}</li>`).join('')}
+          </ul>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:1rem; flex-wrap:wrap;">
+          <div>
+            <strong style="font-size:1.35rem; color:#0E4D3B;">₹${t.price.toLocaleString('en-IN')}</strong>
+            <span style="font-size:0.8rem; color:#5A655C;"> / yatri</span>
+          </div>
+          <button type="button" class="btn-primary" style="border-radius:9999px;" onclick="closeTripModal('trip-detail-modal'); openTripBooking('${t.id}');">Proceed to Book Yatra →</button>
+        </div>
+      `;
+      document.getElementById('trip-detail-modal').classList.add('open');
+    }
+
+    function openTripBooking(id) {
+      currentBookingTrip = TRIPS_DATA.find(x => x.id === id);
+      if (!currentBookingTrip) return;
+      bookingYatris = 2;
+      document.getElementById('bk-yatri-val').textContent = bookingYatris;
+      document.getElementById('book-trip-title').textContent = currentBookingTrip.title;
+      document.getElementById('bk-tier').value = '1';
+      updateBookingTotal();
+      document.getElementById('trip-booking-modal').classList.add('open');
+    }
+
+    function adjustYatris(delta) {
+      bookingYatris = Math.max(1, Math.min(20, bookingYatris + delta));
+      document.getElementById('bk-yatri-val').textContent = bookingYatris;
+      updateBookingTotal();
+    }
+
+    function updateBookingTotal() {
+      if (!currentBookingTrip) return;
+      const mult = parseFloat(document.getElementById('bk-tier').value || '1');
+      const total = Math.round(currentBookingTrip.price * bookingYatris * mult);
+      document.getElementById('bk-total-amt').textContent = '₹' + total.toLocaleString('en-IN');
+    }
+
+    function confirmTripBooking(e) {
+      e.preventDefault();
+      if (!currentBookingTrip) return;
+      const mult = parseFloat(document.getElementById('bk-tier').value || '1');
+      const total = Math.round(currentBookingTrip.price * bookingYatris * mult);
+      const passId = 'DIV-YAT-' + Math.floor(10000 + Math.random() * 89999);
+      const record = {
+        passId,
+        trip: currentBookingTrip.title,
+        state: currentBookingTrip.state,
+        date: document.getElementById('bk-date').value,
+        yatris: bookingYatris,
+        tier: document.getElementById('bk-tier').selectedOptions[0].text,
+        name: document.getElementById('bk-name').value,
+        phone: document.getElementById('bk-phone').value,
+        gotra: document.getElementById('bk-gotra').value || 'Provided at Darshan',
+        total
+      };
+
+      myYatras.unshift(record);
+      localStorage.setItem('divine_my_yatras', JSON.stringify(myYatras));
+      updateMyYatraBadge();
+
+      document.getElementById('trip-pass-details').innerHTML = `
+        <div><strong>Yatra Pass ID:</strong> <span style="color:#D96012; font-weight:800;">${record.passId}</span></div>
+        <div><strong>Pilgrimage:</strong> ${record.trip} (${record.state})</div>
+        <div><strong>Travel Date:</strong> ${record.date} • <strong>${record.yatris} Yatris</strong></div>
+        <div><strong>Tier:</strong> ${record.tier}</div>
+        <div><strong>Lead Yatri:</strong> ${record.name} (${record.phone})</div>
+        <div><strong>Sankalpam Gotra:</strong> ${record.gotra}</div>
+        <div><strong>Total Package:</strong> <strong style="color:#0E4D3B;">₹${record.total.toLocaleString('en-IN')}</strong></div>
+      `;
+
+      e.target.reset();
+      closeTripModal('trip-booking-modal');
+      document.getElementById('trip-pass-modal').classList.add('open');
+      playTripBell();
+    }
+
+    function openMyBookingsModal() {
+      const box = document.getElementById('my-bookings-list');
+      if (!myYatras.length) {
+        box.innerHTML = '<p style="text-align:center; padding:1.5rem; color:#5A655C;">No yatras reserved yet. Select any pilgrimage to reserve your sacred journey.</p>';
+      } else {
+        box.innerHTML = myYatras.map(y => `
+          <div style="background:#FFFDF8; border:1px solid #DFB07A; border-radius:14px; padding:0.9rem 1rem; margin-bottom:0.75rem; font-size:0.84rem; color:#0E4D3B; line-height:1.6;">
+            <div style="display:flex; justify-content:space-between; font-weight:800;">
+              <span style="color:#D96012;">${y.passId}</span>
+              <span>₹${y.total.toLocaleString('en-IN')}</span>
+            </div>
+            <div><strong>${y.trip}</strong> (${y.state})</div>
+            <div style="color:#54665A;">Date: ${y.date} • ${y.yatris} Yatris • ${y.name}</div>
+          </div>
+        `).join('');
+      }
+      document.getElementById('my-bookings-modal').classList.add('open');
+    }
+
+    function closeTripModal(id) {
+      const m = document.getElementById(id);
+      if (m) m.classList.remove('open');
+    }
+
+    function playTripBell() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(528, ctx.currentTime);
+        g.gain.setValueAtTime(0.18, ctx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 1.4);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 1.4);
+      } catch (e) {}
+    }
+
+    function toggleSpiritualMode() {
+      const on = document.body.classList.toggle('spiritual-mode');
+      const lbl = document.getElementById('spiritual-mode-label');
+      const btn = document.getElementById('spiritual-mode-toggle');
+      if (lbl) lbl.textContent = on ? 'Spiritual Mode: ON' : 'Spiritual Mode: OFF';
+      if (btn) btn.classList.toggle('active', on);
+    }
+
+    // Init
+    updateMyYatraBadge();
+    renderTripSidebars();
+    renderTripsCatalog();
+  </script>
+</body>
+</html>
