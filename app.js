@@ -1916,3 +1916,25 @@ function toggleFaqItem(triggerBtn) {
   }
 }
 window.toggleFaqItem = toggleFaqItem;
+
+
+// ============================================================================
+// TOP DEALS CAROUSEL & WISHLIST TOGGLE
+// ============================================================================
+function scrollTopDeals(direction) {
+  const track = document.getElementById('top-deals-track');
+  if (!track) return;
+  const step = Math.max(280, track.clientWidth * 0.65);
+  track.scrollBy({ left: direction * step, behavior: 'smooth' });
+}
+window.scrollTopDeals = scrollTopDeals;
+
+function toggleDealWishlist(btn, itemName) {
+  if (!btn) return;
+  const wished = btn.classList.toggle('wished');
+  btn.textContent = wished ? '♥' : '♡';
+  if (typeof showToast === 'function') {
+    showToast(wished ? '❤️ Saved "' + itemName + '" to your Sacred Wishlist' : 'Removed "' + itemName + '" from Wishlist');
+  }
+}
+window.toggleDealWishlist = toggleDealWishlist;
