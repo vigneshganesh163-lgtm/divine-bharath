@@ -6776,3 +6776,72 @@ body.spiritual-mode {
 .jothidam-portal-section {
   background: linear-gradient(180deg, rgba(253, 241, 218, 0.65) 0%, rgba(255, 253, 248, 0.92) 100%);
 }
+
+
+/* ==========================================================================
+   RECTANGULAR SHOP BY CATEGORY CARDS & CLEANER 18-VERTICAL CONTENT PADDING
+   ========================================================================== */
+.shop-cat-row {
+  max-width: 1180px;
+  gap: 1.65rem 1.45rem;
+}
+
+.shop-cat-item {
+  flex: 0 0 205px;
+  gap: 0.72rem;
+}
+
+.shop-cat-circle {
+  width: 198px;
+  height: 122px;
+  border-radius: 18px;
+  border: 2.5px solid #F48C06;
+  padding: 5px;
+  background: #FFFFFF;
+  box-shadow:
+    0 10px 24px rgba(10, 73, 55, 0.12),
+    0 0 0 3px rgba(255, 255, 255, 0.85);
+}
+
+.shop-cat-img {
+  border-radius: 12px;
+}
+
+.shop-cat-item:hover .shop-cat-circle,
+.shop-cat-item.active .shop-cat-circle {
+  border-color: #E85D04;
+  transform: translateY(-6px);
+  box-shadow:
+    0 18px 34px rgba(232, 93, 4, 0.24),
+    0 0 0 3px #FFFFFF,
+    0 0 0 6px rgba(244, 140, 6, 0.45);
+}
+
+.shop-cat-name {
+  max-width: 196px;
+}
+
+/* Give 18-category card content full right breathing room now that count & arrow are removed */
+.divine-cat-content {
+  padding: 0.2rem 0.25rem 0.2rem 0.1rem;
+}
+
+@media (max-width: 1100px) {
+  .shop-cat-item {
+    flex: 0 0 180px;
+  }
+  .shop-cat-circle {
+    width: 174px;
+    height: 110px;
+  }
+}
+
+@media (max-width: 640px) {
+  .shop-cat-item {
+    flex: 0 0 150px;
+  }
+  .shop-cat-circle {
+    width: 146px;
+    height: 94px;
+  }
+}
