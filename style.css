@@ -7326,3 +7326,20 @@ body.spiritual-mode {
     justify-content: flex-start;
   }
 }
+
+
+/* Filled Saffron-Gold Add to Cart Button for Top Deals */
+.deal-cart-btn {
+  background: linear-gradient(135deg, #E85D04 0%, #F48C06 100%);
+  border: none;
+  color: #FFFFFF;
+  border-radius: 9999px;
+  padding: 0.78rem 1rem;
+  box-shadow: 0 6px 16px rgba(232, 93, 4, 0.3);
+}
+
+.deal-cart-btn:hover {
+  background: linear-gradient(135deg, #C84404 0%, #E85D04 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(232, 93, 4, 0.44);
+}
