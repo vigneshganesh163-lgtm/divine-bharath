@@ -6441,3 +6441,338 @@ a.footer-contact-item:hover {
     gap: 0.75rem;
   }
 }
+
+
+/* ==========================================================================
+   ROYAL RADIANT VEDIC LUXURY UI UPGRADE
+   Elevates the entire website from flat beige to high-contrast jewel tones:
+   Crisp Pearl-Ivory (#FFFFFF / #FFFDF7), Rich Temple Emerald (#0A4937),
+   Vibrant Saffron-Gold (#E85D04 -> #F59E0B -> #FFD166), Royal Kumkum (#8A1C14),
+   shimmering gold-foil sweeps, layered depth shadows & luminous Spiritual Mode.
+   ========================================================================== */
+
+/* 1. Radiant Sunlit Pearl Canvas (High-Clarity, Never Dull) */
+body,
+body.spiritual-mode {
+  background-color: #FFFBF3;
+  background-image:
+    radial-gradient(circle at 12% 8%, rgba(255, 196, 86, 0.24) 0%, transparent 40%),
+    radial-gradient(circle at 88% 18%, rgba(232, 93, 4, 0.13) 0%, transparent 42%),
+    radial-gradient(circle at 50% 62%, rgba(10, 73, 55, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #FFFDF8 0%, #FFF6E6 45%, #FDEFD5 100%);
+}
+
+/* 2. Crisp Frosted Pearl Sticky Header with Golden Accent Line */
+.figma-header.common-single-header {
+  background: rgba(255, 253, 248, 0.92);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border-bottom: 2px solid transparent;
+  border-image: linear-gradient(90deg, rgba(10, 73, 55, 0.25), #E85D04, #F59E0B, #E85D04, rgba(10, 73, 55, 0.25)) 1;
+  box-shadow: 0 10px 30px rgba(10, 73, 55, 0.08);
+}
+
+.common-header-row .figma-brand-title {
+  background: linear-gradient(135deg, #073B2C 0%, #0E5A44 65%, #166B52 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.common-header-row .figma-cat-link {
+  font-weight: 700;
+  color: #0B4635;
+  padding: 0.42rem 0.85rem;
+}
+
+.common-header-row .figma-cat-link:hover {
+  background: linear-gradient(135deg, #FFF3DB, #FDE3B4);
+  color: #D94E04;
+}
+
+.common-header-row .figma-cat-link.active {
+  background: linear-gradient(135deg, #E85D04 0%, #F48C06 100%);
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 14px rgba(232, 93, 4, 0.34);
+}
+
+.common-header-row .figma-cat-link.active::after {
+  display: none;
+}
+
+.common-header-row .figma-search-pill {
+  background: #FFFFFF;
+  border: 1.5px solid #E5B97C;
+  box-shadow: 0 4px 14px rgba(10, 73, 55, 0.06);
+}
+
+.common-header-row .figma-search-pill:focus-within {
+  border-color: #E85D04;
+  box-shadow: 0 0 0 4px rgba(232, 93, 4, 0.14), 0 6px 18px rgba(232, 93, 4, 0.12);
+}
+
+/* 3. Vibrant Section Badges & Crisp Gradient Serif Titles */
+.section-badge {
+  background: linear-gradient(135deg, #FFF7E4 0%, #FDE3B2 100%);
+  color: #C84404;
+  border: 1.5px solid #F29F3D;
+  box-shadow: 0 4px 14px rgba(232, 93, 4, 0.14);
+}
+
+.section-title {
+  color: #073B2C;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+.section-title-light {
+  color: #FFFDF8;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.3);
+}
+
+/* 4. Hero 3-Poster Sanctuary — Richer Jewel Vibrancy & Shimmer CTAs */
+.sacred-poster-stage {
+  border: 2px solid #F2A93B;
+  box-shadow:
+    0 32px 72px -14px rgba(7, 59, 44, 0.42),
+    0 0 45px rgba(245, 158, 11, 0.28);
+}
+
+.sacred-poster-slide.poster-theme-emerald {
+  background: radial-gradient(ellipse at 22% 20%, #17785B 0%, #0B4A38 48%, #04241B 100%);
+}
+
+.sacred-poster-slide.poster-theme-saffron {
+  background: radial-gradient(ellipse at 22% 20%, #D95308 0%, #992B06 48%, #470E03 100%);
+}
+
+.sacred-poster-slide.poster-theme-parchment {
+  background: radial-gradient(ellipse at 20% 18%, #FFFFFF 0%, #FFF3DC 52%, #F9DFB2 100%);
+}
+
+.sacred-temple-arch {
+  border: 3px solid #FFD166;
+  box-shadow:
+    0 26px 56px rgba(0, 0, 0, 0.42),
+    0 0 36px rgba(255, 209, 102, 0.38),
+    0 0 0 6px rgba(255, 209, 102, 0.18);
+}
+
+.poster-cta-primary,
+.store-add-btn,
+.jothidam-submit-btn,
+.btn-primary {
+  background: linear-gradient(135deg, #E85D04 0%, #F48C06 55%, #FAA307 100%);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 10px 26px rgba(232, 93, 4, 0.38);
+}
+
+.poster-cta-primary::after,
+.store-add-btn::after,
+.jothidam-submit-btn::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.42) 50%, transparent 80%);
+  transition: left 0.75s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+}
+
+.poster-cta-primary:hover::after,
+.store-add-btn:hover::after,
+.jothidam-submit-btn:hover::after {
+  left: 140%;
+}
+
+.poster-cta-primary:hover,
+.store-add-btn:hover,
+.jothidam-submit-btn:hover,
+.btn-primary:hover {
+  background: linear-gradient(135deg, #D04B00 0%, #E85D04 60%, #F48C06 100%);
+  box-shadow: 0 14px 32px rgba(232, 93, 4, 0.5), 0 0 20px rgba(250, 163, 7, 0.35);
+}
+
+.poster-story-tabs {
+  background: #FFFFFF;
+  border-top: 2px solid #F2B863;
+}
+
+.poster-tab-btn.active {
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF1D6 100%);
+}
+
+/* 5. 18 Sacred Verticals — Crisp Pearl-White Jewel Cards with Saffron Spine & Gold Sweep */
+.divine-cat-card {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(229, 179, 110, 0.65);
+  border-left: 4.5px solid #E85D04;
+  box-shadow:
+    0 12px 30px rgba(10, 73, 55, 0.08),
+    0 3px 8px rgba(232, 93, 4, 0.06);
+}
+
+.divine-cat-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent 15%, rgba(255, 214, 128, 0.28) 50%, transparent 85%);
+  transition: left 0.85s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.divine-cat-card:hover::after {
+  left: 150%;
+}
+
+.divine-cat-card:hover {
+  background: linear-gradient(145deg, #FFFFFF 0%, #FFF9EC 100%);
+  border-color: #E85D04;
+  border-left-color: #0A4937;
+  transform: translateY(-8px) scale(1.018);
+  box-shadow:
+    0 24px 48px rgba(10, 73, 55, 0.16),
+    0 0 28px rgba(245, 158, 11, 0.28);
+}
+
+.divine-cat-icon {
+  background: radial-gradient(circle at 32% 28%, #FFFFFF 35%, #FFE8BF 100%);
+  border: 2px solid rgba(244, 140, 6, 0.42);
+  box-shadow: 0 8px 20px rgba(232, 93, 4, 0.14);
+}
+
+.divine-cat-card:hover .divine-cat-icon {
+  background: radial-gradient(circle at 32% 28%, #FFFDF8 30%, #FFD993 100%);
+  border-color: #E85D04;
+  box-shadow: 0 12px 26px rgba(232, 93, 4, 0.28), 0 0 20px rgba(255, 209, 102, 0.45);
+}
+
+/* 6. Shop By Category — Radiant Double-Ring Royal Gold Jewels */
+.shop-cat-circle {
+  border: 3.5px solid #F48C06;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFE7B8 100%);
+  box-shadow:
+    0 12px 28px rgba(10, 73, 55, 0.14),
+    0 0 0 4px rgba(255, 255, 255, 0.85),
+    0 0 0 6px rgba(244, 140, 6, 0.22);
+}
+
+.shop-cat-item:hover .shop-cat-circle,
+.shop-cat-item.active .shop-cat-circle {
+  border-color: #E85D04;
+  box-shadow:
+    0 20px 38px rgba(232, 93, 4, 0.28),
+    0 0 0 4px #FFFFFF,
+    0 0 0 7px rgba(244, 140, 6, 0.55);
+}
+
+/* 7. Crisp Gallery-White Store, Travel Arch & Pilgrimage Cards */
+.store-product-card,
+.travel-arch-card,
+.pilgrimage-card,
+.trip-catalog-card,
+.catalog-sidebar,
+.catalog-toolbar,
+.divine-faq-item {
+  background: #FFFFFF;
+  border: 1.5px solid rgba(229, 179, 110, 0.72);
+  box-shadow:
+    0 12px 30px rgba(10, 73, 55, 0.08),
+    0 2px 8px rgba(168, 92, 24, 0.06);
+}
+
+.store-product-card:hover,
+.travel-arch-card:hover,
+.pilgrimage-card:hover,
+.trip-catalog-card:hover {
+  border-color: #E85D04;
+  box-shadow:
+    0 24px 50px rgba(10, 73, 55, 0.16),
+    0 0 26px rgba(244, 140, 6, 0.24);
+}
+
+.store-discount-badge {
+  background: linear-gradient(135deg, #9B1B12 0%, #C82817 100%);
+  box-shadow: 0 4px 12px rgba(155, 27, 18, 0.35);
+}
+
+/* Travel Platform Arch Accent */
+.travel-arch-frame {
+  border: 3px solid #F48C06;
+  box-shadow: 0 12px 24px rgba(10, 73, 55, 0.2);
+}
+
+/* 8. Jothidam Simple Card — Crisp Jewel Sanctuary Framing */
+.jothidam-simple-card {
+  background: #FFFFFF;
+  border: 2px solid #E8B165;
+  border-top: 6px solid #0A4937;
+  box-shadow:
+    0 22px 54px rgba(10, 73, 55, 0.13),
+    0 0 30px rgba(244, 140, 6, 0.14);
+}
+
+.jothidam-input,
+.jothidam-textarea,
+.phone-input-wrap {
+  background: #FFFDF9;
+  border: 1.5px solid #DFB57C;
+}
+
+.jothidam-input:focus,
+.jothidam-textarea:focus,
+.phone-input-wrap:focus-within {
+  background: #FFFFFF;
+  border-color: #E85D04;
+  box-shadow: 0 0 0 4px rgba(232, 93, 4, 0.14);
+}
+
+/* 9. FAQ Open Highlight */
+.divine-faq-item.open {
+  background: #FFFFFF;
+  border-color: #E85D04;
+  border-left: 5px solid #E85D04;
+  box-shadow: 0 16px 34px rgba(10, 73, 55, 0.12), 0 0 18px rgba(244, 140, 6, 0.18);
+}
+
+/* 10. Value Prop & Footer — Richer Jewel Emerald & Glowing Gold */
+.value-prop-section {
+  background: radial-gradient(ellipse at 50% 0%, #146B51 0%, #0A4937 52%, #05291F 100%);
+  border-top: 3px solid #F48C06;
+  border-bottom: 3px solid #F48C06;
+}
+
+.value-feature-card {
+  background: rgba(255, 253, 248, 0.08);
+  border: 1.5px solid rgba(255, 209, 102, 0.34);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+
+.value-feature-card:hover {
+  background: rgba(255, 253, 248, 0.14);
+  border-color: #FFD166;
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.3), 0 0 26px rgba(255, 209, 102, 0.28);
+}
+
+.divine-footer {
+  background: radial-gradient(ellipse at 50% 0%, #125E47 0%, #083B2C 55%, #041F17 100%);
+}
+
+/* 11. Subtle Alternating Section Contrast (Separates Every Section Visually) */
+.devotional-products-section {
+  background: linear-gradient(180deg, rgba(255, 247, 230, 0.85) 0%, rgba(255, 253, 248, 0.9) 100%);
+}
+
+.spiritual-tourism-section {
+  background: linear-gradient(180deg, rgba(255, 253, 248, 0.92) 0%, rgba(253, 241, 218, 0.78) 100%);
+}
+
+.jothidam-portal-section {
+  background: linear-gradient(180deg, rgba(253, 241, 218, 0.65) 0%, rgba(255, 253, 248, 0.92) 100%);
+}
