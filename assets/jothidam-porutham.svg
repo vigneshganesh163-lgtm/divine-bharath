@@ -1,92 +1,68 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
   <defs>
-    <linearGradient id="goldGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+    <radialGradient id="poruGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D4F2E7" stop-opacity="0.95"/>
+      <stop offset="70%" stop-color="#E6F7F0" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="kalashGold" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#FFE082"/>
-      <stop offset="50%" stop-color="#E8B84B"/>
-      <stop offset="100%" stop-color="#C98A2B"/>
+      <stop offset="50%" stop-color="#F2A93B"/>
+      <stop offset="100%" stop-color="#C86D14"/>
     </linearGradient>
-    <linearGradient id="rosePetal2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FBC3C9"/>
-      <stop offset="100%" stop-color="#E48493"/>
-    </linearGradient>
-    <linearGradient id="crimsonTri2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#C9382B"/>
-      <stop offset="100%" stop-color="#8A1C16"/>
-    </linearGradient>
-    <linearGradient id="saffronTri2" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFB74D"/>
-      <stop offset="100%" stop-color="#E86A17"/>
+    <linearGradient id="emeraldLeaf" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1E8264"/>
+      <stop offset="100%" stop-color="#0A4937"/>
     </linearGradient>
   </defs>
 
-  <g transform="translate(180,180)">
-    <!-- Sacred Bhupura Temple Gate Frame (matching Yantra card aesthetic) -->
-    <g fill="none" stroke="url(#goldGrad2)" stroke-width="2.4" stroke-linejoin="miter">
-      <path d="M-132,-132 H-40 V-148 H40 V-132 H132 V-40 H148 V40 H132 V132 H40 V148 H-40 V132 H-132 V40 H-148 V-40 H-132 Z"/>
-      <path d="M-123,-123 H-33 V-139 H33 V-123 H123 V-33 H139 V33 H123 V123 H33 V139 H-33 V123 H-123 V33 H-139 V-33 H-123 Z" stroke-width="1.4" opacity="0.85"/>
-    </g>
+  <!-- Soft Emerald Aura -->
+  <circle cx="160" cy="134" r="110" fill="url(#poruGlow)"/>
 
-    <!-- 4 Corner Auspicious Stars (Shubha Nakshatras) -->
-    <g fill="#F8C4BA">
-      <g transform="translate(-98,-98) scale(0.8)">
-        <path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z"/>
-        <circle r="3.5" fill="#F2B84B"/>
-      </g>
-      <g transform="translate(98,-98) scale(0.8)">
-        <path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z"/>
-        <circle r="3.5" fill="#F2B84B"/>
-      </g>
-      <g transform="translate(-98,98) scale(0.8)">
-        <path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z"/>
-        <circle r="3.5" fill="#F2B84B"/>
-      </g>
-      <g transform="translate(98,98) scale(0.8)">
-        <path d="M0,-16 L4,-4 L16,0 L4,4 L0,16 L-4,4 L-16,0 L-4,-4 Z"/>
-        <circle r="3.5" fill="#F2B84B"/>
-      </g>
-    </g>
-
-    <!-- Outer Sacred Circle -->
-    <circle r="112" fill="#073128" stroke="url(#goldGrad2)" stroke-width="2"/>
-    <circle r="104" fill="none" stroke="url(#goldGrad2)" stroke-width="1.2" opacity="0.7"/>
-
-    <!-- 12 Rose Lotus Petals -->
-    <g>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(30)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(60)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(90)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(120)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(150)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(180)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(210)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(240)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(270)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(300)"/>
-      <path d="M0,-108 C15,-88 18,-68 0,-56 C-18,-68 -15,-88 0,-108 Z" fill="url(#rosePetal2)" stroke="#073128" stroke-width="1.4" transform="rotate(330)"/>
-    </g>
-
-    <!-- Inner Crimson 8-Petal Harmony Ring -->
-    <g transform="rotate(22.5)">
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2"/>
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2" transform="rotate(45)"/>
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2" transform="rotate(90)"/>
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2" transform="rotate(135)"/>
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2" transform="rotate(180)"/>
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2" transform="rotate(225)"/>
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2" transform="rotate(270)"/>
-      <path d="M0,-82 C15,-68 15,-52 0,-42 C-15,-52 -15,-68 0,-82 Z" fill="url(#crimsonTri2)" stroke="#073128" stroke-width="1.2" transform="rotate(315)"/>
-    </g>
-
-    <!-- Warm Cream Sanctuary Circle -->
-    <circle r="60" fill="#FFF7E6" stroke="url(#goldGrad2)" stroke-width="2.2"/>
-
-    <!-- Interlocking Shatkona (Sacred Union of Shiva & Shakti / Porutham) -->
-    <polygon points="0,-52 46,28 -46,28" fill="url(#saffronTri2)" opacity="0.88" stroke="#8A1C16" stroke-width="1.2"/>
-    <polygon points="0,52 46,-28 -46,-28" fill="url(#crimsonTri2)" opacity="0.82" stroke="#FFE082" stroke-width="1.2"/>
-    <polygon points="0,24 22,-14 -22,-14" fill="#FFF7E6" stroke="#8A1C16" stroke-width="1.5"/>
-    <!-- Sacred Center Bindu -->
-    <circle r="5.5" fill="#8A1C16"/>
-    <circle r="2.2" fill="#FFE082"/>
+  <!-- 10-Star Porutham Auspicious Nakshatra Arc -->
+  <path d="M54,128 A106,106 0 0,1 266,128" fill="none" stroke="#0A4937" stroke-width="1.6" stroke-dasharray="4 7" opacity="0.45"/>
+  <g fill="#E85D04">
+    <circle cx="62" cy="100" r="3.6"/>
+    <circle cx="80" cy="70" r="4"/>
+    <circle cx="108" cy="48" r="4.2"/>
+    <circle cx="142" cy="36" r="4.5"/>
+    <circle cx="178" cy="36" r="4.5"/>
+    <circle cx="212" cy="48" r="4.2"/>
+    <circle cx="240" cy="70" r="4"/>
+    <circle cx="258" cy="100" r="3.6"/>
   </g>
+
+  <!-- Twin Interlocked Golden Mangalya / Marriage Harmony Rings -->
+  <g transform="translate(160,116)">
+    <circle cx="-38" cy="0" r="46" fill="rgba(255,255,255,0.55)" stroke="#0A4937" stroke-width="4.5"/>
+    <circle cx="38" cy="0" r="46" fill="rgba(255,246,232,0.55)" stroke="#E85D04" stroke-width="4.5"/>
+    <circle cx="-38" cy="0" r="39" fill="none" stroke="#F2B84B" stroke-width="1.5" stroke-dasharray="3 4"/>
+    <circle cx="38" cy="0" r="39" fill="none" stroke="#F2B84B" stroke-width="1.5" stroke-dasharray="3 4"/>
+  </g>
+
+  <!-- Sacred Purna Kalash in Center of Union -->
+  <g transform="translate(160,136)">
+    <!-- Mango Leaves -->
+    <path d="M-24,-18 C-42,-36 -46,-54 -28,-56 C-16,-50 -14,-32 -16,-18 Z" fill="url(#emeraldLeaf)"/>
+    <path d="M24,-18 C42,-36 46,-54 28,-56 C16,-50 14,-32 16,-18 Z" fill="url(#emeraldLeaf)"/>
+    <path d="M-12,-24 C-22,-48 -14,-68 0,-72 C14,-68 22,-48 12,-24 Z" fill="url(#emeraldLeaf)"/>
+    <!-- Coconut -->
+    <ellipse cx="0" cy="-26" rx="18" ry="22" fill="#8D4A1F" stroke="#F2B84B" stroke-width="1.6"/>
+    <path d="M-9,-38 C-4,-42 4,-42 9,-38" fill="none" stroke="#FFE082" stroke-width="1.8" stroke-linecap="round"/>
+    <!-- Kalash Neck & Rim -->
+    <rect x="-20" y="-12" width="40" height="8" rx="4" fill="url(#kalashGold)" stroke="#8A440B" stroke-width="1.5"/>
+    <!-- Kalash Pot Body -->
+    <path d="M-18,-4 C-34,12 -34,44 -14,56 L14,56 C34,44 34,12 18,-4 Z" fill="url(#kalashGold)" stroke="#8A440B" stroke-width="1.8"/>
+    <!-- Sacred Tilak / Swastik Emblem on Kalash -->
+    <circle cx="0" cy="24" r="10" fill="#FFFBF3" stroke="#E85D04" stroke-width="1.6"/>
+    <circle cx="0" cy="24" r="4" fill="#E85D04"/>
+    <!-- Base Stand -->
+    <path d="M-20,56 L20,56 L25,65 L-25,65 Z" fill="#0A4937"/>
+  </g>
+
+  <!-- Subtle Lotus Garland Base -->
+  <path d="M84,208 Q160,232 236,208" fill="none" stroke="#E85D04" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="160" cy="220" r="6" fill="#F48C06" stroke="#FFF" stroke-width="2"/>
+  <circle cx="122" cy="215" r="4.5" fill="#0A4937" stroke="#FFF" stroke-width="1.5"/>
+  <circle cx="198" cy="215" r="4.5" fill="#0A4937" stroke="#FFF" stroke-width="1.5"/>
 </svg>

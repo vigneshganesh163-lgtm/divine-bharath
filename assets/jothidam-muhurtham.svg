@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
+  <defs>
+    <radialGradient id="muhGlow" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#FCE7B2" stop-opacity="0.9"/>
+      <stop offset="68%" stop-color="#F6E8D5" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sunGold4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE082"/>
+      <stop offset="55%" stop-color="#F48C06"/>
+      <stop offset="100%" stop-color="#E85D04"/>
+    </linearGradient>
+    <linearGradient id="dialEmerald" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14634C"/>
+      <stop offset="100%" stop-color="#083528"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Soft Dawn Aura -->
+  <circle cx="160" cy="130" r="112" fill="url(#muhGlow)"/>
+
+  <!-- Celestial Panchangam Time Dial -->
+  <g transform="translate(160,130)">
+    <!-- Outer Gold Ring with 12 Auspicious Hour Ticks -->
+    <circle r="96" fill="#FFFBF3" stroke="url(#sunGold4)" stroke-width="3.2"/>
+    <circle r="84" fill="url(#dialEmerald)" stroke="#F2B84B" stroke-width="1.6"/>
+    <circle r="74" fill="none" stroke="#FFE082" stroke-width="1.2" stroke-dasharray="2 7" opacity="0.75"/>
+
+    <!-- 12 Golden Compass Rays -->
+    <g stroke="#FFE082" stroke-width="2" stroke-linecap="round">
+      <line x1="0" y1="-82" x2="0" y2="-70"/>
+      <line x1="0" y1="82" x2="0" y2="70"/>
+      <line x1="-82" y1="0" x2="-70" y2="0"/>
+      <line x1="82" y1="0" x2="70" y2="0"/>
+      <line x1="-58" y1="-58" x2="-50" y2="-50"/>
+      <line x1="58" y1="-58" x2="50" y2="-50"/>
+      <line x1="-58" y1="58" x2="-50" y2="50"/>
+      <line x1="58" y1="58" x2="50" y2="50"/>
+    </g>
+
+    <!-- Inner Sun & Crescent Moon (Surya + Chandra Panchangam) -->
+    <!-- Rising Radiant Sun (Top Half) -->
+    <path d="M-46,8 A46,46 0 0,1 46,8 Z" fill="url(#sunGold4)"/>
+    <circle cx="0" cy="-6" r="18" fill="#FFE8A3"/>
+    <!-- Sunburst Rays -->
+    <g stroke="#FFE082" stroke-width="2.2" stroke-linecap="round">
+      <line x1="0" y1="-56" x2="0" y2="-44"/>
+      <line x1="-30" y1="-48" x2="-22" y2="-38"/>
+      <line x1="30" y1="-48" x2="22" y2="-38"/>
+      <line x1="-50" y1="-26" x2="-38" y2="-20"/>
+      <line x1="50" y1="-26" x2="38" y2="-20"/>
+    </g>
+
+    <!-- Horizon Line -->
+    <line x1="-60" y1="8" x2="60" y2="8" stroke="#FFE082" stroke-width="2"/>
+
+    <!-- Auspicious Waxing Crescent Moon & Stars (Bottom Half) -->
+    <path d="M-8,24 A18,18 0 1,0 16,44 A14,14 0 1,1 -8,24 Z" fill="#FFE082"/>
+    <circle cx="26" cy="30" r="2.8" fill="#FFF"/>
+    <circle cx="-28" cy="34" r="2.4" fill="#FFF"/>
+    <circle cx="14" cy="54" r="2.2" fill="#FFE082"/>
+
+    <!-- Golden Muhurtham Pointer Needle -->
+    <polygon points="0,-64 5,8 0,18 -5,8" fill="#FFFBF3" stroke="#E85D04" stroke-width="1.4"/>
+    <circle r="7" fill="#E85D04" stroke="#FFE082" stroke-width="2.2"/>
+  </g>
+</svg>

@@ -1,113 +1,73 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 260" width="320" height="260">
   <defs>
-    <radialGradient id="bgGlow1" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#4A0A0C"/>
-      <stop offset="100%" stop-color="#2D0607"/>
+    <radialGradient id="jathGlow" cx="50%" cy="48%" r="50%">
+      <stop offset="0%" stop-color="#FFE8B6" stop-opacity="0.9"/>
+      <stop offset="70%" stop-color="#FDE2B8" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFBF3" stop-opacity="0"/>
     </radialGradient>
-    <linearGradient id="goldGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#FFE082"/>
-      <stop offset="50%" stop-color="#F2B84B"/>
-      <stop offset="100%" stop-color="#D98A1E"/>
+    <linearGradient id="palmLeaf" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF5DC"/>
+      <stop offset="55%" stop-color="#F6DFB0"/>
+      <stop offset="100%" stop-color="#E7C27D"/>
     </linearGradient>
-    <linearGradient id="petalPink1" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F9B8C0"/>
-      <stop offset="100%" stop-color="#E27D8C"/>
-    </linearGradient>
-    <linearGradient id="petalTeal1" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#4BB5A4"/>
-      <stop offset="100%" stop-color="#237568"/>
-    </linearGradient>
-    <linearGradient id="outerFlame1" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#FFD166"/>
-      <stop offset="100%" stop-color="#E86A17"/>
+    <linearGradient id="saffronStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E85D04"/>
+      <stop offset="100%" stop-color="#B8410B"/>
     </linearGradient>
   </defs>
 
-  <!-- Outer Golden Scalloped Solar/Zodiac Ring (24 petals) -->
-  <g transform="translate(180,180)">
-    <circle r="158" fill="none" stroke="url(#goldGrad1)" stroke-width="2" opacity="0.9"/>
-    <circle r="142" fill="#46090B" stroke="url(#goldGrad1)" stroke-width="1.5"/>
-    <!-- 24 outer saffron-gold lotus petals -->
-    <g id="outerRing">
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(15)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(30)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(45)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(60)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(75)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(90)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(105)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(120)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(135)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(150)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(165)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(180)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(195)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(210)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(225)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(240)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(255)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(270)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(285)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(300)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(315)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(330)"/>
-      <path d="M0,-158 C8,-148 11,-142 0,-138 C-11,-142 -8,-148 0,-158 Z" fill="url(#outerFlame1)" stroke="#5C0C0F" stroke-width="1" transform="rotate(345)"/>
+  <!-- Soft Celestial Halo -->
+  <circle cx="160" cy="130" r="112" fill="url(#jathGlow)"/>
+  <!-- Orbit Ring with Planets -->
+  <ellipse cx="160" cy="130" rx="116" ry="52" fill="none" stroke="#E85D04" stroke-width="1.3" stroke-dasharray="4 6" opacity="0.45" transform="rotate(-14 160 130)"/>
+  <circle cx="52" cy="154" r="6" fill="#E85D04"/>
+  <circle cx="268" cy="105" r="5" fill="#0A4937"/>
+  <circle cx="240" cy="56" r="4" fill="#F48C06"/>
+
+  <!-- Sacred Palm-Leaf Scroll Backing -->
+  <rect x="34" y="42" width="252" height="176" rx="18" fill="url(#palmLeaf)" stroke="#C98A2B" stroke-width="2.2"/>
+  <rect x="42" y="50" width="236" height="160" rx="12" fill="none" stroke="#D99B38" stroke-width="1.2" stroke-dasharray="3 4"/>
+  <!-- Scroll Bind Holes -->
+  <circle cx="56" cy="130" r="6" fill="#FFFBF3" stroke="#B87314" stroke-width="2"/>
+  <circle cx="264" cy="130" r="6" fill="#FFFBF3" stroke="#B87314" stroke-width="2"/>
+
+  <!-- Authentic South Indian 12-House Rasi Chakra Grid -->
+  <g transform="translate(88,58)">
+    <rect x="0" y="0" width="144" height="144" rx="6" fill="#FFFBF3" stroke="url(#saffronStroke)" stroke-width="2.6"/>
+    <!-- Outer 12 Houses Grid -->
+    <line x1="36" y1="0" x2="36" y2="144" stroke="#E85D04" stroke-width="1.6"/>
+    <line x1="72" y1="0" x2="72" y2="36" stroke="#E85D04" stroke-width="1.6"/>
+    <line x1="72" y1="108" x2="72" y2="144" stroke="#E85D04" stroke-width="1.6"/>
+    <line x1="108" y1="0" x2="108" y2="144" stroke="#E85D04" stroke-width="1.6"/>
+
+    <line x1="0" y1="36" x2="144" y2="36" stroke="#E85D04" stroke-width="1.6"/>
+    <line x1="0" y1="72" x2="36" y2="72" stroke="#E85D04" stroke-width="1.6"/>
+    <line x1="108" y1="72" x2="144" y2="72" stroke="#E85D04" stroke-width="1.6"/>
+    <line x1="0" y1="108" x2="144" y2="108" stroke="#E85D04" stroke-width="1.6"/>
+
+    <!-- Center Sanctuary Box -->
+    <rect x="36" y="36" width="72" height="72" fill="#FFF3D9" stroke="#0A4937" stroke-width="1.8"/>
+    <!-- Radiant Sun inside Center -->
+    <circle cx="72" cy="72" r="16" fill="#F48C06"/>
+    <circle cx="72" cy="72" r="10" fill="#FFE082"/>
+    <g stroke="#E85D04" stroke-width="2" stroke-linecap="round">
+      <line x1="72" y1="47" x2="72" y2="52"/>
+      <line x1="72" y1="92" x2="72" y2="97"/>
+      <line x1="47" y1="72" x2="52" y2="72"/>
+      <line x1="92" y1="72" x2="97" y2="72"/>
+      <line x1="54" y1="54" x2="58" y2="58"/>
+      <line x1="86" y1="86" x2="90" y2="90"/>
+      <line x1="90" y1="54" x2="86" y2="58"/>
+      <line x1="58" y1="86" x2="54" y2="90"/>
     </g>
 
-    <!-- Dotted Nakshatra Ring -->
-    <circle r="133" fill="none" stroke="#F4D58D" stroke-width="2.2" stroke-dasharray="2.5 7.5" stroke-linecap="round"/>
-
-    <!-- 12 Turquoise Secondary Lotus Petals (12 Rasis) -->
-    <g transform="rotate(15)">
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(30)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(60)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(90)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(120)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(150)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(180)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(210)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(240)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(270)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(300)"/>
-      <path d="M0,-124 C16,-106 18,-86 0,-72 C-18,-86 -16,-106 0,-124 Z" fill="url(#petalTeal1)" stroke="#46090B" stroke-width="1.2" transform="rotate(330)"/>
-    </g>
-
-    <!-- 12 Rose-Pink Main Lotus Petals -->
-    <g>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(30)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(60)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(90)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(120)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(150)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(180)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(210)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(240)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(270)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(300)"/>
-      <path d="M0,-128 C18,-105 20,-82 0,-66 C-20,-82 -18,-105 0,-128 Z" fill="url(#petalPink1)" stroke="#5C0C0F" stroke-width="1.4" transform="rotate(330)"/>
-    </g>
-
-    <!-- Central Sacred Jathagam Medallion -->
-    <circle r="72" fill="url(#bgGlow1)" stroke="url(#goldGrad1)" stroke-width="2.5"/>
-    <circle r="63" fill="none" stroke="#F4D58D" stroke-width="1.6" stroke-dasharray="2.5 5.5" stroke-linecap="round"/>
-
-    <!-- Vedic Janma Kundali / Diamond Chart Inside Medallion -->
-    <g stroke="url(#goldGrad1)" stroke-width="1.8" fill="none">
-      <rect x="-36" y="-36" width="72" height="72" rx="3"/>
-      <polygon points="0,-36 36,0 0,36 -36,0"/>
-      <line x1="-36" y1="-36" x2="36" y2="36"/>
-      <line x1="36" y1="-36" x2="-36" y2="36"/>
-    </g>
-    <!-- Glowing Planetary Bindu & Sun Emblem in Center -->
-    <circle r="13" fill="#4A0A0C" stroke="url(#goldGrad1)" stroke-width="1.8"/>
-    <circle r="6.5" fill="url(#goldGrad1)"/>
-    <!-- 4 Cardinal Graha Stars -->
-    <circle cx="0" cy="-23" r="2.6" fill="#FFE082"/>
-    <circle cx="23" cy="0" r="2.6" fill="#FFE082"/>
-    <circle cx="0" cy="23" r="2.6" fill="#FFE082"/>
-    <circle cx="-23" cy="0" r="2.6" fill="#FFE082"/>
+    <!-- Graha Markers in Houses -->
+    <circle cx="18" cy="18" r="4" fill="#0A4937"/>
+    <circle cx="54" cy="18" r="3.5" fill="#E85D04"/>
+    <circle cx="126" cy="54" r="4" fill="#0A4937"/>
+    <circle cx="90" cy="126" r="3.5" fill="#E85D04"/>
+    <circle cx="18" cy="90" r="3.5" fill="#C98A2B"/>
+    <!-- Lagna diagonal corner mark -->
+    <line x1="0" y1="12" x2="12" y2="0" stroke="#0A4937" stroke-width="2"/>
   </g>
 </svg>
