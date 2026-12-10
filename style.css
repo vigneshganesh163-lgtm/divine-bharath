@@ -6182,3 +6182,262 @@ a.footer-contact-item:hover {
     max-width: 340px;
   }
 }
+
+
+/* ==========================================================================
+   SECTION SEGREGATION & BETWEEN-SECTION SACRED INTERLUDE POSTERS
+   Inspired by the reference banner: Brand | Headline + Gold Accent | CTA Pill
+   + 5 Rounded Showcase Tiles, harmonized to Divine Bharat Spiritual Mode.
+   ========================================================================== */
+.explore-category-section,
+.devotional-products-section,
+.spiritual-tourism-section,
+.jothidam-portal-section,
+.divine-faq-section {
+  padding-top: 4.25rem;
+  padding-bottom: 4.5rem;
+}
+
+.devotional-products-section {
+  background: linear-gradient(180deg, rgba(255, 249, 238, 0.72) 0%, rgba(252, 239, 216, 0.55) 100%);
+  border-top: 1.5px solid rgba(217, 96, 18, 0.2);
+  border-bottom: 1.5px solid rgba(217, 96, 18, 0.2);
+}
+
+.spiritual-tourism-section {
+  background: linear-gradient(180deg, rgba(250, 234, 206, 0.45) 0%, rgba(255, 248, 236, 0.65) 100%);
+  border-top: 1.5px solid rgba(217, 96, 18, 0.2);
+  border-bottom: 1.5px solid rgba(217, 96, 18, 0.2);
+}
+
+.sacred-interlude-wrap {
+  padding: 2.25rem 0;
+  position: relative;
+  z-index: 10;
+}
+
+.sacred-interlude-poster {
+  border-radius: 26px;
+  padding: 1.85rem 2.25rem 2.15rem;
+  border: 2px solid #DFB07A;
+  color: #FFF8EC;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 20px 48px rgba(14, 77, 59, 0.22),
+    0 6px 18px rgba(168, 92, 24, 0.16),
+    inset 0 1px 0 rgba(255, 248, 236, 0.28);
+}
+
+.sacred-interlude-poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 15% 20%, rgba(242, 159, 61, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 85% 80%, rgba(254, 240, 199, 0.12) 0%, transparent 48%);
+  pointer-events: none;
+}
+
+/* 3 Distinct Royal Divine Bharat Poster Moods */
+.interlude-crimson {
+  background: radial-gradient(ellipse at 50% 25%, #9B210B 0%, #6D1408 55%, #460B04 100%);
+}
+
+.interlude-emerald {
+  background: radial-gradient(ellipse at 50% 25%, #166049 0%, #0E4D3B 55%, #072A20 100%);
+}
+
+.interlude-saffron {
+  background: radial-gradient(ellipse at 50% 25%, #A8410A 0%, #7C2B05 55%, #471702 100%);
+}
+
+/* Top Banner Header Strip (Brand | Vertical Rule | Headline | Vertical Rule | Right CTA) */
+.interlude-top-bar {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.interlude-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-shrink: 0;
+}
+
+.interlude-lotus-icon {
+  width: 52px;
+  height: 42px;
+  filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.35));
+}
+
+.interlude-brand-name {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #FFF8EC;
+  letter-spacing: 0.06em;
+}
+
+.interlude-vrule {
+  width: 1px;
+  height: 46px;
+  background: rgba(254, 240, 199, 0.3);
+  flex-shrink: 0;
+}
+
+.interlude-headline-group {
+  flex: 1;
+  text-align: center;
+  min-width: 240px;
+}
+
+.interlude-lead {
+  font-family: var(--font-serif);
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.2;
+}
+
+.interlude-accent {
+  font-family: var(--font-serif);
+  font-size: 1.48rem;
+  font-weight: 800;
+  color: #F7B74E;
+  line-height: 1.25;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+}
+
+.interlude-right-cta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  flex-shrink: 0;
+}
+
+.interlude-small-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: rgba(255, 248, 236, 0.88);
+}
+
+.interlude-pill-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.36rem 1.05rem;
+  border-radius: 9999px;
+  background: rgba(255, 248, 236, 0.16);
+  border: 1px solid rgba(254, 240, 199, 0.48);
+  color: #FFF8EC;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: none;
+  backdrop-filter: blur(6px);
+  transition: all 0.3s ease;
+}
+
+.interlude-pill-link:hover {
+  background: #F29F3D;
+  border-color: #FEF3C7;
+  color: #2A1002;
+  transform: translateY(-2px);
+}
+
+/* 5 Rounded Showcase Photo Tiles Row */
+.interlude-tiles-row {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1.05rem;
+}
+
+.interlude-tile {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 1 / 0.92;
+  border: 1.5px solid rgba(254, 240, 199, 0.36);
+  background: #140804;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+  transition: transform 0.55s cubic-bezier(0.19, 1, 0.22, 1),
+              border-color 0.35s ease,
+              box-shadow 0.45s ease;
+}
+
+.interlude-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.78) 100%);
+  pointer-events: none;
+}
+
+.interlude-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.interlude-tile:hover {
+  transform: translateY(-5px) scale(1.02);
+  border-color: #F7B74E;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.42), 0 0 16px rgba(242, 159, 61, 0.35);
+}
+
+.interlude-tile:hover img {
+  transform: scale(1.09);
+}
+
+.interlude-tile-label {
+  position: absolute;
+  left: 10px;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  color: #FFF8EC;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-align: center;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
+}
+
+@media (max-width: 1024px) {
+  .interlude-vrule {
+    display: none;
+  }
+  .interlude-top-bar {
+    justify-content: center;
+    text-align: center;
+  }
+  .interlude-tiles-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .sacred-interlude-poster {
+    padding: 1.35rem 1.15rem 1.5rem;
+  }
+  .interlude-lead,
+  .interlude-accent {
+    font-size: 1.2rem;
+  }
+  .interlude-tiles-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+}
