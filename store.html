@@ -18,10 +18,10 @@
   <div class="spiritual-ambient-glow" aria-hidden="true"></div>
 
   <!-- Common Divine Bharat Header (Matching index.html with Search & Categories Bar) -->
-  <header class="figma-header common-single-header">
+  <header class="figma-header sunlit-royal-header">
     <div class="container">
-      <div class="figma-top-row common-header-row">
-        <!-- Brand Logo -->
+      <!-- Top Row: Brand | Wide Centered White Pill Search | Seva Pill + Clean Icons -->
+      <div class="sunlit-top-row">
         <a href="index.html" class="figma-brand" title="DIVINE BHARAT — Unified Spiritual Ecosystem">
           <svg class="figma-logo-icon divine-lotus-emblem" viewBox="0 0 110 86" fill="none" xmlns="http://www.w3.org/2000/svg">
             <defs>
@@ -51,34 +51,46 @@
           </div>
         </a>
 
-        <!-- Single-Row Main Navigation -->
-        <ul class="figma-categories-bar">
-          <li class="figma-cat-item"><a href="index.html" class="figma-cat-link ">Home</a></li>
-          <li class="figma-cat-item"><a href="store.html" class="figma-cat-link active">Divine Store</a></li>
-          <li class="figma-cat-item"><a href="trips.html" class="figma-cat-link ">Pilgrimages &amp; Trips</a></li>
-          <li class="figma-cat-item"><a href="index.html#jothidam-portal" class="figma-cat-link">Vedic Jothidam</a></li>
-          <li class="figma-cat-item"><a href="index.html#faq-section" class="figma-cat-link">FAQs</a></li>
-        </ul>
-
-        <!-- Compact Pill Search Bar -->
-        <div class="figma-search-wrap">
-          <form id="header-search-form" class="figma-search-pill" onsubmit="event.preventDefault(); renderStoreCatalog();">
-            <svg class="figma-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <!-- Wide Pure White Floating Search Pill -->
+        <div class="sunlit-search-wrap">
+          <form id="header-search-form" class="sunlit-search-pill" onsubmit="event.preventDefault(); renderStoreCatalog();">
+            <svg class="sunlit-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input type="text" id="header-search-input" class="figma-search-input" placeholder="Search" autocomplete="off" oninput="document.getElementById('store-search-input').value = this.value; renderStoreCatalog();">
+            <input type="text" id="header-search-input" class="sunlit-search-input" placeholder="Search" autocomplete="off" oninput="document.getElementById('store-search-input').value = this.value; renderStoreCatalog();">
+            <span class="sunlit-search-sep" aria-hidden="true"></span>
+            <button type="button" class="sunlit-mic-btn" title="Voice Search" onclick="playStoreBell();">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                <line x1="12" y1="19" x2="12" y2="23"></line>
+                <line x1="8" y1="23" x2="16" y2="23"></line>
+              </svg>
+            </button>
           </form>
         </div>
 
-        <!-- Right Utilities -->
-        <div class="figma-right-actions">
-          <button id="bell-btn" class="figma-audio-btn" title="Chime Temple Bell" onclick="playStoreBell();"><span>🔔</span></button>
-          
-          
-          <button id="store-cart-btn" class="figma-cart-btn" title="Open Devotional Cart" onclick="openStoreCart();"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg><span id="store-cart-badge" class="figma-cart-badge">0</span></button>
+        <!-- Right CTA Pill + Clean Utilities -->
+        <div class="sunlit-right-actions">
+          <button type="button" class="sunlit-seva-pill" onclick="window.location.href='index.html#explore-categories';">
+            <span>🙏</span>
+            <span>Donation / Seva</span>
+          </button>
+          <button type="button" id="bell-btn" class="sunlit-icon-btn" title="Chime Temple Bell" onclick="playStoreBell();"><span>🔔</span></button>
+          <a href="index.html#jothidam-portal" class="sunlit-icon-btn" title="Devotee Portal"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg></a>
+          <button type="button" id="store-cart-btn" class="sunlit-icon-btn sunlit-cart-icon" title="Open Devotional Cart" onclick="openStoreCart();"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg><span id="store-cart-badge" class="sunlit-cart-badge">0</span></button>
         </div>
       </div>
+
+      <!-- Bottom Row: Clean Centered Navigation Bar (Same Content) -->
+      <ul class="sunlit-nav-bar">
+        <li class="sunlit-nav-item"><a href="index.html" class="sunlit-nav-link ">Home</a></li>
+        <li class="sunlit-nav-item"><a href="store.html" class="sunlit-nav-link active">Divine Store</a></li>
+        <li class="sunlit-nav-item"><a href="trips.html" class="sunlit-nav-link ">Pilgrimages &amp; Trips</a></li>
+        <li class="sunlit-nav-item"><a href="index.html#jothidam-portal" class="sunlit-nav-link">Vedic Jothidam</a></li>
+        <li class="sunlit-nav-item"><a href="index.html#faq-section" class="sunlit-nav-link">FAQs</a></li>
+      </ul>
     </div>
   </header>
 
