@@ -7605,9 +7605,8 @@ body.spiritual-mode {
   font-size: 0.85rem;
   font-weight: 500;
   color: #4A5A53;
-  margin: 0 0 1.05rem;
+  margin: 0;
   line-height: 1.45;
-  flex-grow: 1;
 }
 
 .jothidam-trio-pill {
