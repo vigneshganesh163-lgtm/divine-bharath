@@ -1938,3 +1938,27 @@ function toggleDealWishlist(btn, itemName) {
   }
 }
 window.toggleDealWishlist = toggleDealWishlist;
+
+
+// ============================================================================
+// JOTHIDAM SACRED TRIO CARD SELECTOR
+// ============================================================================
+function selectJothidamPillar(pillarName, el) {
+  document.querySelectorAll('.jothidam-trio-card').forEach(card => card.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  const descField = document.getElementById('jot-desc');
+  if (descField) {
+    descField.placeholder = `Selected: ${pillarName} — add any specific question (career, marriage, dosha, remedies)...`;
+  }
+
+  const formCard = document.getElementById('jothidam-form-card');
+  if (formCard) {
+    formCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+  if (typeof playTempleBell === 'function') playTempleBell();
+  if (typeof showToast === 'function') {
+    showToast(`✨ ${pillarName} selected — enter your birth details below`, 'info');
+  }
+}
+window.selectJothidamPillar = selectJothidamPillar;

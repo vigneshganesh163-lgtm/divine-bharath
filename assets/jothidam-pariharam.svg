@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 360" width="360" height="360">
+  <defs>
+    <linearGradient id="flameGrad3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFD166"/>
+      <stop offset="55%" stop-color="#F48C06"/>
+      <stop offset="100%" stop-color="#B8410B"/>
+    </linearGradient>
+    <linearGradient id="tealPetal3" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#58C4B2"/>
+      <stop offset="100%" stop-color="#1E6B5E"/>
+    </linearGradient>
+    <linearGradient id="goldLamp3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFE699"/>
+      <stop offset="55%" stop-color="#E5B75B"/>
+      <stop offset="100%" stop-color="#B88428"/>
+    </linearGradient>
+    <radialGradient id="diyaHalo3" cx="50%" cy="42%" r="50%">
+      <stop offset="0%" stop-color="#FF9F1C" stop-opacity="0.55"/>
+      <stop offset="60%" stop-color="#E85D04" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#1C1311" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <g transform="translate(180,180)">
+    <!-- 16 Sweeping Solar Flame Petals (matching Tantra card radiant aura) -->
+    <g>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(22.5)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(45)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(67.5)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(90)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(112.5)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(135)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(157.5)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(180)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(202.5)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(225)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(247.5)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(270)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(292.5)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(315)"/>
+      <path d="M0,-156 C18,-132 24,-108 10,-94 C-10,-102 -12,-128 0,-156 Z" fill="url(#flameGrad3)" stroke="#1B1211" stroke-width="1.2" transform="rotate(337.5)"/>
+    </g>
+
+    <!-- Deep Temple Obsidian Ring with Golden Dots -->
+    <circle r="108" fill="#1E1615" stroke="#F4D58D" stroke-width="1.6"/>
+    <circle r="101" fill="none" stroke="#F4D58D" stroke-width="2" stroke-dasharray="2 9" stroke-linecap="round"/>
+
+    <!-- 12 Turquoise Lotus Petals -->
+    <g>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(30)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(60)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(90)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(120)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(150)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(180)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(210)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(240)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(270)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(300)"/>
+      <path d="M0,-96 C15,-78 16,-60 0,-48 C-16,-60 -15,-78 0,-96 Z" fill="url(#tealPetal3)" stroke="#1E1615" stroke-width="1.5" transform="rotate(330)"/>
+    </g>
+
+    <!-- Central Sanctuary Medallion -->
+    <circle r="54" fill="#181110" stroke="url(#goldLamp3)" stroke-width="2.2"/>
+    <circle r="48" fill="url(#diyaHalo3)"/>
+
+    <!-- Sacred Temple Diya & Glowing Flame -->
+    <!-- Flame outer -->
+    <path d="M0,-39 C13,-22 15,-8 0,0 C-15,-8 -13,-22 0,-39 Z" fill="#F48C06"/>
+    <!-- Flame inner -->
+    <path d="M0,-28 C7,-16 8,-7 0,-1 C-8,-7 -7,-16 0,-28 Z" fill="#FFE699"/>
+    <!-- Lamp bowl -->
+    <path d="M-28,6 C-26,22 -14,28 0,28 C14,28 26,22 28,6 Z" fill="url(#goldLamp3)"/>
+    <!-- Lamp stem & base -->
+    <rect x="-5" y="27" width="10" height="7" rx="1.5" fill="url(#goldLamp3)"/>
+    <path d="M-19,37 C-14,33 14,33 19,37 L21,40 L-21,40 Z" fill="url(#goldLamp3)"/>
+  </g>
+</svg>
