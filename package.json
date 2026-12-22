@@ -3,8 +3,33 @@
   "version": "1.0.0",
   "description": "SANVAYA — Unified Sanatana Spiritual Ecosystem for Bharat (Tamil Nadu first, nationwide expansion)",
   "main": "server.js",
+  "workspaces": [
+    "backend",
+    "admin"
+  ],
   "scripts": {
-    "start": "node server.js"
+    "start": "node server.js",
+    "dev:public": "node server.js",
+    "dev:backend": "npm --workspace backend run dev",
+    "dev:admin": "npm --workspace admin run dev",
+    "build:public": "node scripts/build-public.js",
+    "build:backend": "npm --workspace backend run build",
+    "build:admin": "npm --workspace admin run build",
+    "build": "npm run build:public && npm run build:backend && npm run build:admin",
+    "start:public": "node server.js --dist",
+    "start:backend": "npm --workspace backend run start",
+    "typecheck": "npm --workspace backend run typecheck && npm --workspace admin run typecheck",
+    "test": "npm --workspace backend run test",
+    "prisma:generate": "npm --workspace backend run prisma:generate",
+    "prisma:migrate:deploy": "npm --workspace backend run prisma:migrate:deploy",
+    "prisma:seed": "npm --workspace backend run prisma:seed",
+    "bootstrap:super-admin": "npm --workspace backend run bootstrap:super-admin",
+    "bootstrap:super-admin:prod": "npm --workspace backend run bootstrap:super-admin:prod",
+    "job:sync-panjangam": "npm --workspace backend run job:sync-panjangam",
+    "job:sync-panjangam:prod": "npm --workspace backend run job:sync-panjangam:prod"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "keywords": [
     "sanvaya",
