@@ -14,6 +14,9 @@
 # (PostgreSQL, Backend API, and Admin Portal) without creating a duplicate public
 # website or modifying any unrelated workspace service (such as Escapde Travels).
 
+previews:
+  generation: "off"
+
 databases:
   # 1. Production PostgreSQL (Render Free Database — 30-day trial, Singapore)
   # Separate database — never connected to local dev/test or unrelated projects.
@@ -42,7 +45,8 @@ services:
     buildCommand: npm ci --include=dev && npm run prisma:generate && npm run build:backend
     startCommand: npm run prisma:migrate:deploy && npm run start:backend
     healthCheckPath: /api/v1/health
-    pullRequestPreviewsEnabled: false
+    previews:
+      generation: "off"
     envVars:
       - key: NODE_ENV
         value: production
@@ -81,7 +85,8 @@ services:
     runtime: static
     buildCommand: npm ci --include=dev && npm run build:admin
     staticPublishPath: admin/dist
-    pullRequestPreviewsEnabled: false
+    previews:
+      generation: "off"
     envVars:
       # Must be set to the production Backend API base URL ending in /api/v1
       # Example: https://divine-bharat-api.onrender.com/api/v1
