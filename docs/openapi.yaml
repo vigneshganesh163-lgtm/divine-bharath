@@ -1,0 +1,318 @@
+openapi: 3.1.0
+info:
+  title: Divine Bharat Release 1 API
+  version: 0.5.0-step5
+  description: >
+    Divine Bharat Release 1 API contract — Step 5 (Public Services, Public Enquiries, Public Website
+    Content, Health, Admin Auth, Dashboard, Website Management, Service Management, Enquiries,
+    Follow-ups, Verified Customers, User Management, Roles & Permissions, Activity Logs, and Settings).
+servers:
+  - url: http://localhost:4000/api/v1
+    description: Local development server
+paths:
+  /health:
+    get:
+      summary: Service and PostgreSQL health check
+      responses:
+        '200': { description: Healthy (or degraded in dev/test) }
+        '503': { description: Degraded in production (database unreachable) }
+
+  /public/services:
+    get:
+      summary: Read-only list of publicly visible Divine Bharat official services (ordered by displayOrder; excludes HIDDEN services and internal admin fields)
+      responses:
+        '200': { description: Publicly visible services list }
+
+  /public/services/{slug}:
+    get:
+      summary: Read-only detail for a single publicly visible service (returns 404 for unknown or HIDDEN services)
+      responses:
+        '200': { description: Public service details }
+        '404': { description: Service not found or hidden }
+
+  /public/enquiries:
+    post:
+      summary: Submit a public guest enquiry for any visible enquiry-enabled service (structured validation for Astrology & Yoga & Wellness; rate-limited; idempotent via Idempotency-Key; never returns birth details)
+      parameters:
+        - name: Idempotency-Key
+          in: header
+          required: false
+          schema: { type: string, minLength: 8, maxLength: 100 }
+      responses:
+        '201': { description: Enquiry created; returns referenceCode confirmation }
+        '200': { description: Idempotent retry matched an existing enquiry }
+        '400': { description: Validation error or service enquiries disabled }
+        '404': { description: Service not found or hidden }
+        '409': { description: Duplicate enquiry or conflicting Idempotency-Key }
+        '413': { description: Payload too large (>16 KB) }
+        '429': { description: Rate limit exceeded }
+
+  /public/website-content:
+    get:
+      summary: Read-only published configurable website content (returns 404 when unpublished)
+      responses:
+        '200': { description: Published website content }
+        '404': { description: Unpublished or unavailable }
+
+  /admin/dashboard:
+    get:
+      summary: Real database-backed dashboard KPIs, follow-up counts, 11-service breakdown, and recent activity (requires dashboard:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Dashboard summary }
+
+  /admin/auth/login:
+    post:
+      summary: Admin email + password login (Argon2id, rate-limited, sets HttpOnly refresh cookie)
+      parameters:
+        - name: X-Requested-With
+          in: header
+          required: true
+          schema: { type: string, const: DivineBharatAdmin }
+      responses:
+        '200': { description: Authenticated; returns accessToken and admin profile with permissions }
+        '401': { description: Invalid credentials }
+        '423': { description: Account temporarily locked }
+        '429': { description: Login rate limit exceeded }
+
+  /admin/auth/refresh:
+    post:
+      summary: Rotate Admin HttpOnly refresh cookie and issue new short-lived access JWT
+      parameters:
+        - name: X-Requested-With
+          in: header
+          required: true
+          schema: { type: string, const: DivineBharatAdmin }
+      responses:
+        '200': { description: Rotated session; returns fresh accessToken and live permissions }
+        '401': { description: Missing, expired, invalid, or reused refresh session }
+
+  /admin/auth/logout:
+    post:
+      summary: Revoke Admin session family and clear HttpOnly refresh cookie
+      parameters:
+        - name: X-Requested-With
+          in: header
+          required: true
+          schema: { type: string, const: DivineBharatAdmin }
+      responses:
+        '200': { description: Logged out }
+
+  /admin/auth/me:
+    get:
+      summary: Get current authenticated Admin profile, roles, and live permissions
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Active admin profile }
+        '401': { description: Unauthenticated or session revoked }
+
+  /admin/permissions:
+    get:
+      summary: List all database permission definitions (requires roles_permissions:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Permission list }
+        '403': { description: Insufficient permissions }
+
+  /admin/roles:
+    get:
+      summary: List roles with assigned permissions (requires roles_permissions:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Role list }
+    post:
+      summary: Create a custom role with database permissions (requires roles_permissions:create)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '201': { description: Role created }
+        '409': { description: Duplicate role slug or name }
+
+  /admin/roles/{id}:
+    patch:
+      summary: Edit role details and permission assignments (requires roles_permissions:edit)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Role updated }
+        '400': { description: Protected system role or invalid permissions }
+    delete:
+      summary: Delete an unused custom role (requires roles_permissions:delete; system roles protected)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Role deleted }
+        '400': { description: System role protected }
+        '409': { description: Role still assigned to users }
+
+  /admin/users:
+    get:
+      summary: List Admin users without password hashes (requires user_management:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Admin user list }
+    post:
+      summary: Create an Admin user directly (requires user_management:create; email invite not yet integrated)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '201': { description: Admin user created }
+        '409': { description: Duplicate email }
+
+  /admin/users/{id}:
+    patch:
+      summary: Update Admin user profile, active status, or roles (requires user_management:edit)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Admin user updated }
+
+  /admin/services:
+    get:
+      summary: List all 11 official Divine Bharat services (requires service_management:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Service list ordered by displayOrder }
+
+  /admin/services/reorder:
+    put:
+      summary: Update displayOrder across official services (requires service_management:manage)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Reordered service list }
+
+  /admin/services/{id}:
+    get:
+      summary: Get single service detail and offerings (requires service_management:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Service detail }
+    patch:
+      summary: Update service copy (service_management:edit) or visibility/status/enquiryEnabled/displayOrder (service_management:manage)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Service updated }
+        '400': { description: Invalid status/enquiry combination or Release 1 scope rule violation }
+
+  /admin/enquiries/assignees:
+    get:
+      summary: List active admin users eligible for enquiry assignment (requires enquiries:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Active assignee list }
+
+  /admin/enquiries:
+    get:
+      summary: List enquiries with pagination, search (name/phone/ref), and filters (service/status/date range) (requires enquiries:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Paginated enquiry list (birth details omitted from list view) }
+    post:
+      summary: Log a guest enquiry with isolated unverified contact details and Astrology or Yoga & Wellness structured details (requires enquiries:create)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '201': { description: Guest enquiry created }
+
+  /admin/enquiries/{id}:
+    get:
+      summary: View complete enquiry details, status history, notes, follow-ups, and permission-gated Astrology birth details (requires enquiries:view; birth details require enquiries:view_astrology)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Complete enquiry detail }
+
+  /admin/enquiries/{id}/status:
+    patch:
+      summary: Update enquiry status/priority and append EnquiryStatusHistory (requires enquiries:edit)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Status updated }
+
+  /admin/enquiries/{id}/assign:
+    patch:
+      summary: Assign or unassign an enquiry to an active admin user (requires enquiries:manage)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Assignment updated }
+
+  /admin/enquiries/{id}/notes:
+    post:
+      summary: Add an internal note to an enquiry (requires enquiries:edit)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '201': { description: Internal note created }
+
+  /admin/follow-ups:
+    get:
+      summary: List follow-ups with overdue/upcoming/completed queue buckets and summary counts (requires follow_ups:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Paginated follow-ups queue }
+
+  /admin/enquiries/{enquiryId}/follow-ups:
+    post:
+      summary: Create a follow-up entry on an enquiry (requires follow_ups:create)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '201': { description: Follow-up created }
+
+  /admin/follow-ups/{id}:
+    patch:
+      summary: Mark a follow-up completed/reopened or reschedule (requires follow_ups:edit)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Follow-up updated }
+
+  /admin/customers:
+    get:
+      summary: List verified customer accounts only (requires customers:view; unverified guest enquiries stay isolated)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Paginated verified customer list }
+
+  /admin/customers/{id}:
+    get:
+      summary: View verified customer details, related enquiries, and enquiry history (requires customers:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Verified customer profile with enquiry history }
+        '404': { description: Verified customer not found }
+
+  /admin/website-content:
+    get:
+      summary: View configurable website content and honest public sync status (requires website_management:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Website content configuration }
+    patch:
+      summary: Edit hero, tagline, intro, about, footer, contact, social links, and visibility toggles (requires website_management:edit)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Website content updated }
+
+  /admin/website-content/publish:
+    patch:
+      summary: Publish or unpublish configurable website content for /api/v1/public/website-content (requires website_management:publish)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Publish status updated }
+
+  /admin/settings:
+    get:
+      summary: View Release 1 platform settings and safe read-only runtime info (requires settings:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Platform settings without secrets }
+    patch:
+      summary: Update branding/contact (settings:edit) or operational settings (settings:manage)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Settings updated }
+
+  /admin/activity-logs:
+    get:
+      summary: List Admin audit activity logs (requires activity_logs:view)
+      security: [{ AdminBearerAuth: [] }]
+      responses:
+        '200': { description: Paginated activity logs }
+
+components:
+  securitySchemes:
+    AdminBearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
